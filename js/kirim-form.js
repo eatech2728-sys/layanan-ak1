@@ -123,7 +123,7 @@ function lanjutkanValidasiFormBaru_() {
         file_foto: fileFoto
       };
 
-      const response = await fetchWithTimeout(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
+      const response = await fetchWithTimeout(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) }, REGISTRASI_TIMEOUT_MS);
       const result = await response.json();
 
       if (result.status === "success" && !result.no_reg) {
@@ -134,7 +134,9 @@ function lanjutkanValidasiFormBaru_() {
           'Kemungkinan besar data Anda SUDAH tersimpan di server, hanya nomor registrasinya gagal tampil di layar karena koneksi terputus sesaat. Coba klik "Periksa & Kirim Data" sekali lagi dengan NIK yang sama — jika sudah tersimpan, sistem akan langsung menunjukkan nomor registrasi Anda tanpa mengirim data dua kali. Jika masih bermasalah, hubungi admin dengan menyebutkan NIK dan waktu pengiriman.',
           12000
         );
-      } else if (result.status === "success") {
+      } else if (result.status === "success" || (result.status === "duplicate" && dianggapKirimanSendiri_('Baru', result))) {
+        // (status duplicate + sebelumnya timeout = data kita sendiri yang ternyata sudah tersimpan)
+        kirimMungkinTersimpan_ = '';
         mulaiAlurSetelahSukses(result.no_reg, 'Data Berhasil Terkirim!', 'Registrasi AK.1 Anda telah kami terima.', 'BERKAS DITERIMA', 'Baru');
 
         resetSeksiPendidikanVisual();
@@ -167,12 +169,13 @@ function lanjutkanValidasiFormBaru_() {
       }
     } catch (error) {
       console.error("Error submitting form:", error);
+      kirimMungkinTersimpan_ = 'Baru';   // respons tidak sampai: data bisa saja sudah tersimpan di server
       const isTimeout = error && error.message === 'TIMEOUT';
       toast(
         'error',
         isTimeout ? 'Waktu tunggu habis' : 'Masalah jaringan',
         isTimeout
-          ? 'Server tidak merespons dalam waktu yang wajar. Data isian Anda tetap tersimpan otomatis di perangkat ini — silakan coba lagi.'
+          ? 'Server belum merespons. Data isian Anda tetap aman di perangkat ini, dan jawaban survei tidak perlu diisi ulang — tekan "Periksa & Kirim Data" lagi untuk mencoba kembali (data tidak akan terkirim dobel).'
           : 'Terjadi kendala koneksi atau server saat mengirim data berkas. Data isian Anda tetap tersimpan otomatis di perangkat ini — silakan coba lagi.',
         7000
       );
@@ -251,7 +254,7 @@ function lanjutkanValidasiFormPerpanjangan_() {
         file_foto: fileFoto
       };
 
-      const response = await fetchWithTimeout(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
+      const response = await fetchWithTimeout(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) }, REGISTRASI_TIMEOUT_MS);
       const result = await response.json();
 
       if (result.status === "success" && !result.no_reg) {
@@ -261,7 +264,8 @@ function lanjutkanValidasiFormPerpanjangan_() {
           'Kemungkinan besar pengajuan Anda SUDAH tersimpan di server, hanya nomor registrasinya gagal tampil di layar karena koneksi terputus sesaat. Coba kirim ulang dengan NIK yang sama, atau hubungi admin dengan menyebutkan NIK dan waktu pengiriman.',
           12000
         );
-      } else if (result.status === "success") {
+      } else if (result.status === "success" || (result.status === "duplicate" && dianggapKirimanSendiri_('Perpanjangan', result))) {
+        kirimMungkinTersimpan_ = '';
         mulaiAlurSetelahSukses(result.no_reg, 'Pengajuan Perpanjangan Terkirim!', 'Permohonan perpanjangan AK-1 Anda telah kami terima.', 'PENGAJUAN DITERIMA', 'Perpanjangan');
 
         document.querySelectorAll('#modePerpanjanganWrap .file-drop').forEach(d => {
@@ -291,6 +295,7 @@ function lanjutkanValidasiFormPerpanjangan_() {
       }
     } catch (error) {
       console.error("Error submitting perpanjangan form:", error);
+      kirimMungkinTersimpan_ = 'Perpanjangan';
       const isTimeout = error && error.message === 'TIMEOUT';
       toast(
         'error',
