@@ -5,6 +5,8 @@
 
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyXmh0laoRlJx1GkeyWUGp6HF4pQTqIggUzSQ6u-ye2WletvIsFLQFLukH_5VBBiR0C/exec";
   const FETCH_TIMEOUT_MS = 30000;
+  const REGISTRASI_TIMEOUT_MS = 90000;   // kirim data + berkas ke Drive bisa lama, terlebih saat banyak pendaftar bersamaan
+  const SURVEI_TIMEOUT_MS = 25000;       // survei ringan; dicoba ulang otomatis bila gagal
 
   /**
    * fetchWithTimeout — pembungkus fetch() dengan batas waktu tunggu.
