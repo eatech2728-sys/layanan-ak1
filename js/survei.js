@@ -158,6 +158,12 @@
   let skmPraKirim = null;         // { jenis, jawaban, saran }
   let skmLanjutFn = null;         // fungsi kirim pendaftaran yang dijalankan setelah survei diisi
   const SKM_ANTRIAN_KEY = 'ak1_skm_antrian_v1';
+  let kirimMungkinTersimpan_ = '';   // 'Baru' / 'Perpanjangan' bila pengiriman terakhir putus di tengah jalan
+
+  /** Server menjawab "duplikat" padahal pengiriman sebelumnya putus (timeout)? Berarti itu data kita sendiri. */
+  function dianggapKirimanSendiri_(jenis, result) {
+    return kirimMungkinTersimpan_ === jenis && !!skmPraKirim && skmPraKirim.jenis === jenis && !!(result && result.no_reg);
+  }
 
   const SKM_INTRO_PASCA = document.getElementById('skmIntro') ? document.getElementById('skmIntro').innerHTML : '';
 
@@ -197,7 +203,7 @@
   async function kirimPayloadSurvei_(payload, percobaan) {
     for (let i = 0; i < percobaan; i++) {
       try {
-        const res = await fetchWithTimeout(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const res = await fetchWithTimeout(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) }, SURVEI_TIMEOUT_MS);
         const hasil = await res.json();
         if (hasil && hasil.status === 'success') return true;
       } catch (err) { /* coba lagi */ }
@@ -357,18 +363,19 @@
         saran: document.getElementById('skmSaran').value || ''
       };
 
-      const response = await fetchWithTimeout(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
-      const result = await response.json();
-
-      if (result.status === 'success') {
-        skmSudahDiisi = true;
-        document.getElementById('skmModal').classList.remove('show');
+      // Dicoba 3x. Kalau jaringan tetap bermasalah, penilaian DISIMPAN di perangkat & dikirim otomatis nanti,
+      // sehingga peserta yang sudah mengisi tidak tertahan di layar survei.
+      const ok = await kirimPayloadSurvei_(payload, 3);
+      skmSudahDiisi = true;
+      document.getElementById('skmModal').classList.remove('show');
+      if (ok) {
         toast('success', 'Terima kasih!', 'Penilaian Anda terhadap layanan AK-1 sudah kami terima.', 4500);
-        tampilkanNotifikasiSuksesFinal();
-        updateScrollLock();
       } else {
-        toast('error', 'Gagal mengirim survei', result.message || 'Silakan coba kirim kembali beberapa saat lagi.', 7000);
+        tulis_antrian_(baca_antrian_().concat([{ payload, gagal: 0 }]));
+        toast('info', 'Penilaian tersimpan', 'Koneksi sedang lambat. Penilaian Anda sudah tersimpan di perangkat dan akan dikirim otomatis saat koneksi membaik.', 8000);
       }
+      tampilkanNotifikasiSuksesFinal();
+      updateScrollLock();
     } catch (err) {
       console.error('Error mengirim survei SKM:', err);
       const isTimeout = err && err.message === 'TIMEOUT';
