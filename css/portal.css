@@ -53,6 +53,16 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,9
 .pt-dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:8px 12px;font-size:14px}
 .pt-dl dt{color:var(--ink-soft)} .pt-dl dd{margin:0;font-weight:600;word-break:break-word}
 @media (max-width:420px){.pt-dl{grid-template-columns:1fr}.pt-dl dd{margin-bottom:6px}}
+select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+select{min-height:48px} textarea{min-height:84px;resize:vertical}
+select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,95,168,.18)}
+.pt-btn-ghost{background:none;color:var(--blue);border:1.5px solid var(--blue)}
+.pt-sub-form{margin-top:8px;padding-top:4px;border-top:1px dashed var(--line)}
+.pt-ok{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:rgba(18,128,92,.12);color:var(--ok);font-size:14px}
+.pt-up{margin-top:10px;padding:12px;border:1.5px dashed var(--warn);border-radius:12px;background:rgba(178,106,0,.06)}
+.pt-up p{margin:0 0 8px;font-size:14px}
+.pt-up input[type=file]{min-height:0;padding:8px;font-size:13px}
+.pt-up .pt-btn{margin-top:10px;min-height:44px}
 .pt-bukti{display:none}
 @media print{
   body{background:#fff;color:#000}
