@@ -1,0 +1,13 @@
+// Tautan dari Portal Pemohon: index.html#perpanjang langsung membuka formulir perpanjangan,
+// melewati halaman pilihan awal ("Daftar Baru" / "Perpanjang"). Dimuat PALING AKHIR di index.html.
+(function () {
+  'use strict';
+  function jalankan() {
+    if (location.hash !== '#perpanjang') return;
+    if (typeof entryMulaiPerpanjang === 'function') {
+      try { entryMulaiPerpanjang(); } catch (e) { console.error(e); }
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(jalankan, 0);
+  else window.addEventListener('load', function () { setTimeout(jalankan, 0); });
+})();
