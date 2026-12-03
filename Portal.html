@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pemohon — Layanan AK-1 Wakatobi</title>
+<meta name="theme-color" content="#0A2E52" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06111A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<header class="pt-top">
+  <div class="pt-wrap pt-top-in">
+    <a class="pt-brand" href="index.html">Layanan AK-1 <span>Wakatobi</span></a>
+    <button id="btnKeluar" class="pt-link" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+<main class="pt-wrap">
+
+  <!-- ===== MASUK ===== -->
+  <section id="viewMasuk" class="pt-card pt-login">
+    <h1>Portal Pemohon</h1>
+    <p class="pt-sub">Lihat status pengajuan AK-1 Anda, masa berlaku kartu, dan unduh bukti pendaftaran.</p>
+    <form id="formMasuk" novalidate>
+      <label for="inNik">NIK (16 digit)</label>
+      <input id="inNik" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="Contoh: 7405xxxxxxxxxxxx">
+      <label for="inTgl">Tanggal lahir</label>
+      <input id="inTgl" type="date" autocomplete="bday">
+      <p id="pesanMasuk" class="pt-err" role="alert" hidden></p>
+      <button id="btnMasuk" class="pt-btn" type="submit">Masuk</button>
+    </form>
+    <p class="pt-note">Data Anda hanya bisa dibuka dengan NIK dan tanggal lahir yang sesuai. Belum mendaftar? <a href="index.html">Daftar AK-1</a></p>
+  </section>
+
+  <!-- ===== DASBOR ===== -->
+  <section id="viewDasbor" hidden>
+    <div class="pt-card pt-hello">
+      <div>
+        <p class="pt-eyebrow">Selamat datang</p>
+        <h1 id="hNama">-</h1>
+        <p class="pt-sub" id="hMeta">-</p>
+      </div>
+    </div>
+
+    <div id="kartuMasa" class="pt-card pt-masa" hidden>
+      <p class="pt-eyebrow">Masa berlaku kartu</p>
+      <p class="pt-big" id="masaBig">-</p>
+      <div class="pt-bar" aria-hidden="true"><i id="masaBar"></i></div>
+      <p class="pt-sub" id="masaKet">-</p>
+      <a id="btnPerpanjang" class="pt-btn" href="index.html" hidden>Ajukan perpanjangan</a>
+    </div>
+
+    <div class="pt-card">
+      <h2>Riwayat pengajuan</h2>
+      <ul id="daftarPengajuan" class="pt-list"></ul>
+    </div>
+
+    <div class="pt-card">
+      <h2>Data saya</h2>
+      <dl id="dataSaya" class="pt-dl"></dl>
+      <p class="pt-note">Ada data yang salah? Sampaikan ke petugas saat mengambil kartu, atau hubungi layanan.</p>
+    </div>
+
+    <div class="pt-actions">
+      <button id="btnCetak" class="pt-btn" type="button">Unduh / Cetak Bukti Pendaftaran</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Lembar bukti (hanya tampil saat dicetak) ===== -->
+<section id="bukti" class="pt-bukti" aria-hidden="true"></section>
+
+<script src="js/portal.js"></script>
+</body>
+</html>
