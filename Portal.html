@@ -61,7 +61,23 @@
     <div class="pt-card">
       <h2>Data saya</h2>
       <dl id="dataSaya" class="pt-dl"></dl>
-      <p class="pt-note">Ada data yang salah? Sampaikan ke petugas saat mengambil kartu, atau hubungi layanan.</p>
+      <button id="btnBukaPerbaikan" class="pt-btn pt-btn-ghost" type="button">Ajukan perbaikan data</button>
+
+      <form id="formPerbaikan" class="pt-sub-form" hidden novalidate>
+        <label for="pbKolom">Data yang ingin diperbaiki</label>
+        <select id="pbKolom"></select>
+        <div id="pbIsian"></div>
+        <label for="pbAlasan">Alasan perbaikan</label>
+        <textarea id="pbAlasan" maxlength="300" placeholder="Contoh: salah ketik saat mendaftar"></textarea>
+        <p id="pbPesan" class="pt-err" role="alert" hidden></p>
+        <button id="pbKirim" class="pt-btn" type="submit">Kirim permintaan</button>
+        <p class="pt-note">Data baru berlaku setelah disetujui petugas. NIK tidak bisa diubah dari sini; hubungi petugas bila NIK salah.</p>
+      </form>
+    </div>
+
+    <div class="pt-card" id="kartuPermintaan" hidden>
+      <h2>Permintaan perbaikan saya</h2>
+      <ul id="daftarPermintaan" class="pt-list"></ul>
     </div>
 
     <div class="pt-actions">
