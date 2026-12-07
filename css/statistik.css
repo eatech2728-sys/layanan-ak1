@@ -1,0 +1,49 @@
+/* Halaman Statistik publik — memakai variabel warna dari portal.css (mode gelap otomatis). */
+:root{--l:#0A5FA8;--p:#E08A00}
+@media (prefers-color-scheme:dark){:root{--l:#5BB0F0;--p:#F0B050}}
+.st-wrap{max-width:960px}
+.st-back{text-decoration:none}
+.st-head{padding:8px 0 4px}
+.st-pilih{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.st-pilih label{margin:0}
+.st-pilih select{width:auto;min-width:110px}
+.st-muat{padding:40px 0;text-align:center;color:var(--ink-soft)}
+.st-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.st-kpi .k{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.st-kpi .n{font-size:30px;font-weight:800;line-height:1.1;color:var(--blue-deep)}
+.st-kpi .t{font-size:13px;color:var(--ink-soft);margin-top:4px}
+.st-dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.st-judul{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.st-legenda{font-size:13px;color:var(--ink-soft)}
+.st-legenda i,.st-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:baseline}
+.st-legenda i:first-child{margin-left:0}
+.st-legenda .l,.st-sw.l{background:var(--l)} .st-legenda .p,.st-sw.p{background:var(--p)}
+.st-baris{margin-bottom:12px}
+.st-baris-atas{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.st-baris-atas b{font-variant-numeric:tabular-nums}
+.st-baris-atas .m{color:var(--ink-soft);font-size:13px;text-align:right}
+.st-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--chip-bg);margin-top:5px}
+.st-bar i{display:block;height:100%}
+.st-bar .l{background:var(--l)} .st-bar .p{background:var(--p)} .st-bar .t{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.st-bulan{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:6px}
+.st-bulan .c{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.st-bulan .v{font-size:12px;color:var(--ink-soft);height:16px;font-variant-numeric:tabular-nums}
+.st-bulan .b{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden;background:var(--chip-bg)}
+.st-bulan .b .l{background:var(--l)} .st-bulan .b .p{background:var(--p)}
+.st-bulan .x{font-size:11px;color:var(--ink-soft);margin-top:4px}
+.st-donat{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.st-donat .d{width:120px;height:120px;border-radius:50%;position:relative;flex:none}
+.st-donat .d span{position:absolute;inset:26px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.st-donat ul{list-style:none;margin:0;padding:0;font-size:14px}
+.st-donat li{margin:5px 0}
+.st-tabel-wrap{overflow-x:auto;margin-top:12px;border-radius:10px}
+.st-tabel-wrap:focus{outline:2px solid var(--blue);outline-offset:2px}
+#kecTabel{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+#kecTabel th,#kecTabel td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+#kecTabel th{font-size:12px;color:var(--ink-soft);font-weight:700}
+#kecTabel th:first-child,#kecTabel td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600;white-space:nowrap}
+#kecTabel td.tot{font-weight:800}
+.st-foot{margin-top:6px}
+.st-kosong{color:var(--ink-soft);font-size:14px}
+@media (max-width:480px){.st-kpi .n{font-size:26px}.st-bulan{gap:3px}.st-bulan .v{font-size:10px}}
+@media (prefers-reduced-motion:no-preference){.st-bar i{transition:width .6s ease}}
