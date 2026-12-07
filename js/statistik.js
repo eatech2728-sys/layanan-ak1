@@ -67,6 +67,22 @@
     donat($('donatJk'), [{ l: 'Laki-laki', n: D.jk.L, c: 'var(--l)' }, { l: 'Perempuan', n: D.jk.P, c: 'var(--p)' }]);
     donat($('donatJenis'), [{ l: 'Baru', n: D.jenis.baru, c: 'var(--blue-deep)' }, { l: 'Perpanjangan', n: D.jenis.perpanjangan, c: 'var(--cyan)' }]);
 
+    // Perbandingan antar tahun
+    const B = D.banding, n = B.tahun.length;
+    const WARNA = ['#0A5FA8', '#E08A00', '#0FA3B1', '#8A6FD1', '#6B7C8C', '#B26A00'];
+    const wr = (i) => WARNA[(n - 1 - i) % WARNA.length];   // tahun terbaru = warna pertama
+    $('bdLegenda').innerHTML = B.tahun.map((t, i) => '<span><i class="st-sw" style="background:' + wr(i) + '"></i>' + esc(t) + '</span>').join('');
+    const mxB = Math.max.apply(null, [].concat.apply([], B.bulan).concat([1]));
+    $('bdBulan').innerHTML = BLN.map((b, m) => '<div class="g"><div class="bars" role="img" aria-label="' + b + ': ' + B.tahun.map((t, i) => t + ' ' + B.bulan[i][m]).join(', ') + '">' +
+      B.tahun.map((t, i) => '<i title="' + esc(t) + ' ' + b + ': ' + B.bulan[i][m] + '" style="height:' + Math.round(B.bulan[i][m] / mxB * 140) + 'px;background:' + wr(i) + '"></i>').join('') + '</div><div class="x">' + b + '</div></div>').join('');
+    const selisih = (a, c) => { const d = a - c, p = c ? Math.round(d / c * 100) : null; return '<span class="' + (d > 0 ? 'st-naik' : d < 0 ? 'st-turun' : '') + '">' + (d > 0 ? '+' : '') + rb(d) + (p === null ? '' : ' (' + (d > 0 ? '+' : '') + p + '%)') + '</span>'; };
+    const totTh = D.per_tahun;
+    $('bdTabel').innerHTML = '<thead><tr><th scope="col">Tahun</th><th scope="col">Total</th><th scope="col">Selisih vs tahun lalu</th></tr></thead><tbody>' +
+      totTh.map((x, i) => '<tr><th scope="row" style="text-align:left;color:inherit;font-size:13px">' + esc(x.tahun) + '</th><td><b>' + rb(x.total) + '</b></td><td>' + (i ? selisih(x.total, totTh[i - 1].total) : '—') + '</td></tr>').join('') + '</tbody>';
+
+    $('bdKec').innerHTML = '<thead><tr><th scope="col">Kecamatan</th>' + B.tahun.map((t) => '<th scope="col">' + esc(t) + '</th>').join('') + '<th scope="col">Selisih</th></tr></thead><tbody>' +
+      B.kecamatan.map((k) => '<tr><th scope="row" style="text-align:left;color:inherit;font-size:13px">' + esc(judulKec(k.nama)) + '</th>' + k.per.map((v) => '<td>' + rb(v) + '</td>').join('') + '<td>' + (n > 1 ? selisih(k.per[n - 1], k.per[n - 2]) : '—') + '</td></tr>').join('') + '</tbody>';
+
     // Kecamatan: seluruh 8 kecamatan Wakatobi, diurutkan dari terbanyak.
     $('jdKec').textContent = 'Pelamar per kecamatan — ' + D.tahun;
     const kec = D.kecamatan.slice().sort((a, b) => b.total - a.total);
