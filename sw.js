@@ -26,13 +26,15 @@
  * =====================================================================
  */
 
-const CACHE_NAME = 'ak1-wakatobi-v10';
+const CACHE_NAME = 'ak1-wakatobi-v11';
 
 // Sesuaikan daftar ini dengan nama file HTML utama Anda yang
 // sebenarnya di server (path relatif terhadap lokasi sw.js ini).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './portal.html',
+  './statistik.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -58,6 +60,8 @@ const ASSETS_TO_CACHE = [
   './css/status-survei.css',
   './css/suara.css',
   './css/intro.css',
+  './css/portal.css',
+  './css/statistik.css',
   // --- JavaScript (urutan sama dengan index.html) ---
   './js/intro.js',
   './js/pwa.js',
@@ -84,7 +88,10 @@ const ASSETS_TO_CACHE = [
   './js/review.js',
   './js/bukti.js',
   './js/a11y.js',
-  './js/suara.js'
+  './js/suara.js',
+  './js/tautan-portal.js',
+  './js/portal.js',
+  './js/statistik.js'
 ];
 
 // Domain backend yang TIDAK BOLEH di-cache sama sekali — selalu network.
