@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistik Layanan AK-1 — Wakatobi</title>
+<meta name="description" content="Jumlah pelamar kartu AK-1 per tahun, per bulan, dan per kecamatan di Kabupaten Wakatobi.">
+<meta name="theme-color" content="#0A2E52" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06111A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/statistik.css">
+</head>
+<body>
+<header class="pt-top">
+  <div class="pt-wrap st-wrap pt-top-in">
+    <a class="pt-brand" href="index.html">Layanan AK-1 <span>Wakatobi</span></a>
+    <a class="pt-link st-back" href="index.html">← Beranda</a>
+  </div>
+</header>
+
+<main class="pt-wrap st-wrap">
+  <section class="st-head">
+    <p class="pt-eyebrow">Layanan dalam angka</p>
+    <h1>Statistik Layanan AK-1</h1>
+    <p class="pt-sub">Jumlah pelamar kartu pencari kerja (AK-1) di Kabupaten Wakatobi. Hanya angka gabungan, tanpa data pribadi.</p>
+    <div class="st-pilih">
+      <label for="selTahun">Tahun</label>
+      <select id="selTahun" aria-label="Pilih tahun" disabled></select>
+      <span id="diperbarui" class="pt-meta" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p id="pesan" class="pt-err" role="alert" hidden></p>
+  <div id="muat" class="st-muat" role="status">Memuat statistik…</div>
+
+  <div id="isi" hidden>
+    <div class="st-kpi" id="kpi"></div>
+
+    <section class="pt-card">
+      <h2>Pelamar per tahun</h2>
+      <div id="perTahun"></div>
+    </section>
+
+    <section class="pt-card">
+      <div class="st-judul"><h2 id="jdBulan">Pelamar per bulan</h2><span class="st-legenda"><i class="l"></i>Laki-laki <i class="p"></i>Perempuan</span></div>
+      <div id="perBulan" class="st-bulan"></div>
+    </section>
+
+    <div class="st-dua">
+      <section class="pt-card"><h2>Jenis kelamin</h2><div id="donatJk"></div></section>
+      <section class="pt-card"><h2>Jenis pengajuan</h2><div id="donatJenis"></div></section>
+    </div>
+
+    <section class="pt-card">
+      <h2 id="jdKec">Pelamar per kecamatan</h2>
+      <div id="kecBar"></div>
+      <div class="st-tabel-wrap" tabindex="0" aria-label="Tabel pelamar per kecamatan dan bulan, dapat digeser"><table id="kecTabel"></table></div>
+    </section>
+
+    <div class="st-dua">
+      <section class="pt-card"><h2>Jenjang pendidikan</h2><p class="pt-meta">Kumulatif: lulusan jenjang lebih tinggi juga terhitung di jenjang di bawahnya.</p><div id="pend"></div></section>
+      <section class="pt-card"><h2>Kelompok usia</h2><div id="usia"></div></section>
+    </div>
+
+    <p class="pt-note st-foot">Sumber: rekapan layanan AK-1 Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi (gabungan rekap manual dan pendaftaran daring). Angka diperbarui berkala, dapat tertunda beberapa menit.</p>
+  </div>
+</main>
+<script src="js/statistik.js"></script>
+</body>
+</html>
