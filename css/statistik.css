@@ -45,5 +45,19 @@
 #kecTabel td.tot{font-weight:800}
 .st-foot{margin-top:6px}
 .st-kosong{color:var(--ink-soft);font-size:14px}
+/* Perbandingan antar tahun */
+.st-bd-leg{margin:10px 0 6px}
+.st-bd-leg span{margin-right:14px;white-space:nowrap}
+.st-bd-leg i{margin:0 5px 0 0}
+.st-grup{display:flex;gap:4px;align-items:flex-end;margin-top:8px}
+.st-grup .g{flex:1;min-width:0;text-align:center}
+.st-grup .bars{display:flex;align-items:flex-end;justify-content:center;gap:1px;height:150px}
+.st-grup .bars i{flex:1;max-width:14px;border-radius:3px 3px 0 0;display:block}
+.st-grup .x{font-size:11px;color:var(--ink-soft);margin-top:4px}
+.st-tbl{border-collapse:collapse;width:100%;min-width:420px;font-size:13px;margin-top:6px}
+.st-tbl th,.st-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.st-tbl th{font-size:12px;color:var(--ink-soft);font-weight:700}
+.st-tbl th:first-child,.st-tbl td:first-child{text-align:left;font-weight:600}
+.st-naik{color:var(--ok)} .st-turun{color:var(--red)}
 @media (max-width:480px){.st-kpi .n{font-size:26px}.st-bulan{gap:3px}.st-bulan .v{font-size:10px}}
 @media (prefers-reduced-motion:no-preference){.st-bar i{transition:width .6s ease}}
