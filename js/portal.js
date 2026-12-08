@@ -148,7 +148,7 @@
 
   function keluar() {
     dataTerakhir = null; kred = null;
-    $('formPerbaikan').hidden = true; $('formPerbaikan').reset();
+    $('formPerbaikan').hidden = true; $('formPerbaikan').reset(); renderPilihan();
     $('viewDasbor').hidden = true; $('viewMasuk').hidden = false; $('btnKeluar').hidden = true;
     $('bukti').innerHTML = ''; $('daftarPengajuan').innerHTML = ''; $('dataSaya').innerHTML = '';
     tampilkanPesan('');
@@ -211,37 +211,59 @@
   // ---------- Permintaan perbaikan data ----------
   const KOLOM_PERBAIKAN = [
     ['Nama Lengkap', 'Nama lengkap'], ['Tempat, Tanggal Lahir', 'Tempat & tanggal lahir'], ['Jenis Kelamin', 'Jenis kelamin'],
-    ['Domisili (Kecamatan)', 'Domisili (kecamatan)'], ['Kontak WhatsApp', 'Nomor WhatsApp'], ['Email', 'Email']
+    ['Domisili (Kecamatan)', 'Domisili (kecamatan)'], ['Kontak WhatsApp', 'Nomor WhatsApp'], ['Email', 'Email'],
+    ['NIK', 'NIK (wajib foto KTP)']
   ];
-  function renderIsian() {
-    const k = $('pbKolom').value;
-    let h;
+  function isianKolom(k, i) {
     if (k === 'Tempat, Tanggal Lahir') {
-      h = '<label for="pbTempat">Tempat lahir yang benar</label><input id="pbTempat" maxlength="60">' +
-          '<label for="pbTanggal">Tanggal lahir yang benar</label><input id="pbTanggal" type="date">';
-    } else if (k === 'Jenis Kelamin') {
-      h = '<label for="pbNilai">Jenis kelamin yang benar</label><select id="pbNilai"><option>Laki-Laki</option><option>Perempuan</option></select>';
-    } else {
-      const tipe = k === 'Email' ? 'email' : (k === 'Kontak WhatsApp' ? 'tel' : 'text');
-      h = '<label for="pbNilai">Isian yang benar</label><input id="pbNilai" type="' + tipe + '" maxlength="120" autocomplete="off">';
+      return '<label for="pbTempat">Tempat lahir yang benar</label><input id="pbTempat" maxlength="60">' +
+             '<label for="pbTanggal">Tanggal lahir yang benar</label><input id="pbTanggal" type="date">';
     }
-    $('pbIsian').innerHTML = h;
+    if (k === 'Jenis Kelamin') {
+      return '<label for="pbNilai' + i + '">Jenis kelamin yang benar</label><select id="pbNilai' + i + '"><option>Laki-Laki</option><option>Perempuan</option></select>';
+    }
+    if (k === 'NIK') {
+      return '<label for="pbNilai' + i + '">NIK yang benar (16 digit)</label><input id="pbNilai' + i + '" type="text" inputmode="numeric" maxlength="16" autocomplete="off">' +
+             '<label for="pbKtp">Foto KTP (JPG/PNG atau PDF)</label><input id="pbKtp" type="file" accept="image/jpeg,image/png,application/pdf">' +
+             '<p class="pt-note">Foto KTP dipakai petugas untuk mencocokkan NIK, hanya disimpan di berkas pendaftaran Anda. Setelah NIK disetujui, masuk ke portal dengan NIK baru.</p>';
+    }
+    const tipe = k === 'Email' ? 'email' : (k === 'Kontak WhatsApp' ? 'tel' : 'text');
+    return '<label for="pbNilai' + i + '">Isian yang benar</label><input id="pbNilai' + i + '" type="' + tipe + '" maxlength="120" autocomplete="off">';
+  }
+  function renderPilihan() {
+    $('pbPilih').innerHTML = KOLOM_PERBAIKAN.map((k, i) =>
+      '<div class="pt-pilih"><label class="pt-chk"><input type="checkbox" data-pb="' + i + '"> ' + esc(k[1]) + '</label>' +
+      '<div class="pt-isian" id="pbIsian' + i + '" hidden>' + isianKolom(k[0], i) + '</div></div>').join('');
   }
   function pesanPerbaikan(t, sukses) {
     const el = $('pbPesan'); el.textContent = t || ''; el.hidden = !t; el.className = sukses ? 'pt-ok' : 'pt-err';
   }
   async function kirimPerbaikan(e) {
     e.preventDefault();
-    const k = $('pbKolom').value;
-    const payload = { tipe_submit: 'portal_ajukan_perbaikan', no_reg: (dataTerakhir.profil || {}).no_reg_terbaru, kolom: k, alasan: $('pbAlasan').value };
-    if (k === 'Tempat, Tanggal Lahir') { payload.tempat = $('pbTempat').value; payload.tanggal = $('pbTanggal').value; payload.nilai_baru = payload.tempat; }
-    else payload.nilai_baru = $('pbNilai').value;
-    const btn = $('pbKirim'); btn.disabled = true; btn.textContent = 'Mengirim…'; pesanPerbaikan('');
+    const perubahan = [];
+    let berkasKtp = null;
+    const btn = $('pbKirim');
+    pesanPerbaikan('');
+    const tercentang = Array.from(document.querySelectorAll('#pbPilih input[data-pb]:checked')).map((c) => +c.getAttribute('data-pb'));
+    if (!tercentang.length) { pesanPerbaikan('Centang minimal satu data yang ingin diperbaiki.'); return; }
+    for (const i of tercentang) {
+      const k = KOLOM_PERBAIKAN[i][0];
+      if (k === 'Tempat, Tanggal Lahir') perubahan.push({ kolom: k, tempat: $('pbTempat').value, tanggal: $('pbTanggal').value, nilai_baru: $('pbTempat').value });
+      else perubahan.push({ kolom: k, nilai_baru: $('pbNilai' + i).value });
+    }
+    btn.disabled = true; btn.textContent = 'Mengirim…';
     try {
+      if (perubahan.some((p) => p.kolom === 'NIK')) {
+        const f = $('pbKtp').files[0];
+        if (!f) throw new Error('Unggah foto KTP untuk memperbaiki NIK.');
+        berkasKtp = await siapkanBerkas(f);
+      }
+      const payload = { tipe_submit: 'portal_ajukan_perbaikan', no_reg: (dataTerakhir.profil || {}).no_reg_terbaru, perubahan: perubahan, alasan: $('pbAlasan').value };
+      if (berkasKtp) payload.ktp = berkasKtp;
       const hasil = await kirim(Object.assign(payload, kred));
       if (hasil.status === 'success') {
         renderPermintaan(hasil.perbaikan || []);
-        $('formPerbaikan').reset(); renderIsian();
+        $('formPerbaikan').reset(); renderPilihan();
         pesanPerbaikan(hasil.message, true);
       } else pesanPerbaikan(hasil.message || 'Gagal mengirim permintaan.');
     } catch (err) { pesanPerbaikan(err.message); }
@@ -256,8 +278,11 @@
       (x.catatan ? '<p class="pt-catatan">' + esc(x.catatan) + '</p>' : '') + '</li>').join('');
   }
 
-  $('pbKolom').innerHTML = KOLOM_PERBAIKAN.map((k) => '<option value="' + esc(k[0]) + '">' + esc(k[1]) + '</option>').join('');
-  $('pbKolom').addEventListener('change', renderIsian); renderIsian();
+  renderPilihan();
+  $('pbPilih').addEventListener('change', (e) => {
+    const c = e.target.closest('input[data-pb]'); if (!c) return;
+    $('pbIsian' + c.getAttribute('data-pb')).hidden = !c.checked;
+  });
   $('btnBukaPerbaikan').addEventListener('click', () => { const f = $('formPerbaikan'); f.hidden = !f.hidden; });
   $('formPerbaikan').addEventListener('submit', kirimPerbaikan);
   $('daftarPengajuan').addEventListener('click', (e) => { const b = e.target.closest('[data-aksi="unggah"]'); if (b) unggah(b); });
