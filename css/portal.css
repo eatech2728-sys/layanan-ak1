@@ -75,3 +75,11 @@ select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0
   .pt-bukti td:first-child{width:36%;background:#f1f1f1}
   .pt-bukti .cat{margin-top:16px;font-size:12px}
 }
+.pt-fs{border:0;margin:12px 0 0;padding:0}
+.pt-fs legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.pt-pilih{border:1.5px solid var(--line);border-radius:12px;padding:4px 14px;margin:8px 0}
+.pt-chk{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:600;cursor:pointer}
+.pt-chk input{width:20px;height:20px;flex:none;margin:0}
+.pt-isian{padding-bottom:10px}
+.pt-isian label{margin-top:10px}
+.pt-isian input:not([type=checkbox]),.pt-isian input[type=file]{width:100%}
