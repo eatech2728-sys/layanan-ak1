@@ -95,6 +95,7 @@
         return '<td style="background:rgba(10,95,168,' + a + ');' + (v / mxC > 0.6 ? 'color:#fff' : '') + '">' + (v || '') + '</td>';
       }).join('') + '<td class="tot">' + rb(k.total) + '</td></tr>').join('') + '</tbody>';
 
+    daftarLP($('pendTertinggi'), (D.pendidikan_tertinggi || []).map((r) => ({ label: r.label, L: r.L, P: r.P })));
     daftarLP($('pend'), D.pendidikan.map((r) => ({ label: r.label, L: r.L, P: r.P })));
     daftarLP($('usia'), D.usia.map((r) => ({ label: r.label, L: r.L, P: r.P })));
   }
