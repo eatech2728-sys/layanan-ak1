@@ -211,13 +211,26 @@
   // ---------- Permintaan perbaikan data ----------
   const KOLOM_PERBAIKAN = [
     ['Nama Lengkap', 'Nama lengkap'], ['Tempat, Tanggal Lahir', 'Tempat & tanggal lahir'], ['Jenis Kelamin', 'Jenis kelamin'],
+    ['Status', 'Status hubungan'], ['Agama', 'Agama'],
     ['Domisili (Kecamatan)', 'Domisili (kecamatan)'], ['Kontak WhatsApp', 'Nomor WhatsApp'], ['Email', 'Email'],
+    ['Pendidikan SD', 'Pendidikan: SD'], ['Pendidikan SMP', 'Pendidikan: SMP'], ['Pendidikan SMA', 'Pendidikan: SMA/SMK'], ['Pendidikan PT', 'Pendidikan: Perguruan Tinggi'],
     ['NIK', 'NIK (wajib foto KTP)']
   ];
+  const OPSI_STATUS = ['Belum Menikah', 'Menikah', 'Cerai/Janda/Duda'];
+  const OPSI_AGAMA = ['ISLAM', 'KHATOLIK', 'PROTESTAN', 'HINDU', 'BUDHA', 'KONGHUCHU'];
+  const opsiHtml = (arr) => '<option value="" selected disabled>-- Pilih --</option>' + arr.map((o) => '<option>' + esc(o) + '</option>').join('');
   function isianKolom(k, i) {
     if (k === 'Tempat, Tanggal Lahir') {
       return '<label for="pbTempat">Tempat lahir yang benar</label><input id="pbTempat" maxlength="60">' +
              '<label for="pbTanggal">Tanggal lahir yang benar</label><input id="pbTanggal" type="date">';
+    }
+    if (k === 'Status') return '<label for="pbNilai' + i + '">Status yang benar</label><select id="pbNilai' + i + '">' + opsiHtml(OPSI_STATUS) + '</select>';
+    if (k === 'Agama') return '<label for="pbNilai' + i + '">Agama yang benar</label><select id="pbNilai' + i + '">' + opsiHtml(OPSI_AGAMA) + '</select>';
+    if (k.indexOf('Pendidikan ') === 0) {
+      return '<p class="pt-note">Isi hanya bagian yang ingin diperbaiki atau ditambahkan; yang dikosongkan tidak diubah.</p>' +
+        '<label for="pbNama' + i + '">Nama sekolah / kampus</label><input id="pbNama' + i + '" maxlength="100" autocomplete="off">' +
+        '<label for="pbJur' + i + '">Jurusan <span class="pt-meta">(opsional)</span></label><input id="pbJur' + i + '" maxlength="80" autocomplete="off">' +
+        '<label for="pbTh' + i + '">Tahun lulus</label><input id="pbTh' + i + '" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Contoh: 2018">';
     }
     if (k === 'Jenis Kelamin') {
       return '<label for="pbNilai' + i + '">Jenis kelamin yang benar</label><select id="pbNilai' + i + '"><option>Laki-Laki</option><option>Perempuan</option></select>';
@@ -249,6 +262,7 @@
     for (const i of tercentang) {
       const k = KOLOM_PERBAIKAN[i][0];
       if (k === 'Tempat, Tanggal Lahir') perubahan.push({ kolom: k, tempat: $('pbTempat').value, tanggal: $('pbTanggal').value, nilai_baru: $('pbTempat').value });
+      else if (k.indexOf('Pendidikan ') === 0) perubahan.push({ kolom: k, nama: $('pbNama' + i).value, jurusan: $('pbJur' + i).value, tahun: $('pbTh' + i).value });
       else perubahan.push({ kolom: k, nilai_baru: $('pbNilai' + i).value });
     }
     btn.disabled = true; btn.textContent = 'Mengirim…';
