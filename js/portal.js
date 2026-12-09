@@ -301,6 +301,55 @@
   $('formPerbaikan').addEventListener('submit', kirimPerbaikan);
   $('daftarPengajuan').addEventListener('click', (e) => { const b = e.target.closest('[data-aksi="unggah"]'); if (b) unggah(b); });
 
+
+  // ---------- Cek status cepat (tanpa masuk) ----------
+  function samarkanNama(n) {
+    return String(n || '').trim().split(/\s+/).map((k, i) => i === 0 || k.length < 2 ? k : k.charAt(0) + '***').join(' ') || '-';
+  }
+  function pilihTab(cepat) {
+    $('tabCepat').classList.toggle('on', cepat); $('tabMasuk').classList.toggle('on', !cepat);
+    $('tabCepat').setAttribute('aria-selected', cepat ? 'true' : 'false');
+    $('tabMasuk').setAttribute('aria-selected', cepat ? 'false' : 'true');
+    $('panelCepat').hidden = !cepat; $('panelMasuk').hidden = cepat;
+  }
+  async function cekCepat(e) {
+    e.preventDefault();
+    const q = $('inCepat').value.trim();
+    const pesan = $('pesanCepat'), area = $('hasilCepat');
+    pesan.hidden = true; area.innerHTML = '';
+    if (q.length < 6) { pesan.textContent = 'Isi NIK (16 digit) atau Nomor Registrasi Anda.'; pesan.hidden = false; return; }
+    const btn = $('btnCepat'); btn.disabled = true; btn.textContent = 'Memeriksa…';
+    const kontrol = new AbortController(); const timer = setTimeout(() => kontrol.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(WEB_APP_URL + '?cekStatus=' + encodeURIComponent(q), { signal: kontrol.signal });
+      const d = await res.json();
+      if (d.status !== 'success') throw new Error('x');
+      const daftar = d.hasil || [];
+      const nik16 = /^\d{16}$/.test(q);
+      area.innerHTML = (daftar.length
+        ? daftar.map((x) =>
+            '<div class="pt-hasil-item"><div class="pt-row"><div><div class="pt-reg">' + esc(x.no_reg) + '</div>' +
+            '<div class="pt-meta">' + esc(samarkanNama(x.nama)) + ' · ' + esc(x.jenis) + ' · ' + esc(x.tanggal_reg) + '</div></div>' +
+            '<span class="pt-chip ' + kelasStatus(x.status_proses) + '">' + esc(x.status_proses) + '</span></div>' +
+            (x.catatan_admin ? '<p class="pt-catatan">' + esc(x.catatan_admin) + '</p>' : '') + '</div>').join('')
+        : '<div class="pt-kosong">Data tidak ditemukan. Periksa kembali NIK atau Nomor Registrasi Anda. Pengajuan yang baru dikirim bisa memerlukan beberapa saat.</div>') +
+        '<button type="button" class="pt-btn pt-btn-ghost" id="btnKeMasuk" data-nik="' + (nik16 ? esc(q) : '') + '">Ingin memperbaiki data atau unduh bukti? Masuk dengan NIK dan tanggal lahir</button>';
+    } catch (err) {
+      pesan.textContent = err.name === 'AbortError' ? 'Waktu tunggu habis. Periksa sinyal Anda lalu coba lagi.' : 'Tidak bisa memeriksa status saat ini. Periksa sinyal Anda lalu coba lagi.';
+      pesan.hidden = false;
+    } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Cek status'; }
+  }
+  $('tabCepat').addEventListener('click', () => pilihTab(true));
+  $('tabMasuk').addEventListener('click', () => pilihTab(false));
+  $('formCepat').addEventListener('submit', cekCepat);
+  $('hasilCepat').addEventListener('click', (e) => {
+    const b = e.target.closest('#btnKeMasuk'); if (!b) return;
+    pilihTab(false);
+    if (b.dataset.nik) $('inNik').value = b.dataset.nik;
+    ($('inNik').value ? $('inTgl') : $('inNik')).focus();
+  });
+  if (location.hash === '#masuk') pilihTab(false);
+
   $('formMasuk').addEventListener('submit', masuk);
   $('btnKeluar').addEventListener('click', keluar);
   $('btnCetak').addEventListener('click', () => window.print());
