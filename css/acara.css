@@ -13,17 +13,17 @@
 .acr-chip{flex:none;margin:0 6px 0 8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
   font-size:12px;font-weight:800;color:#FFD76A;white-space:nowrap}
 
-/* ---- teks berjalan: bergerak dari KIRI ke KANAN ---- */
+/* ---- teks berjalan: bergerak dari KANAN ke KIRI ---- */
 .acr-jalan{flex:1;min-width:0;display:flex;align-items:center;padding-left:70px}
 .acr-lajur{flex:1;min-width:0;overflow:hidden;white-space:nowrap;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
-.acr-trek{display:inline-flex;will-change:transform;animation:acrKanan var(--dur,30s) linear infinite}
+.acr-trek{display:inline-flex;will-change:transform;animation:acrKiri var(--dur,30s) linear infinite}
 .acr-trek.jeda,.acr-lajur:hover .acr-trek{animation-play-state:paused}
 .acr-satu{display:inline-flex;flex:none}
 .acr-satu span{font-size:13px;font-weight:600;letter-spacing:.02em;padding-right:40px}
 .acr-satu span:first-child{font-weight:800}
 .acr-satu span::before{content:"◆";color:#FFD76A;margin-right:10px;font-size:9px;vertical-align:1px}
-@keyframes acrKanan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes acrKiri{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .acr-jalan .acr-jeda{order:2;margin-left:6px}
 
 /* ---- pengumuman layanan (strip kuning, tidak punya logo) ---- */
