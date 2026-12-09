@@ -19,6 +19,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .pt-top-in{display:flex;align-items:center;justify-content:space-between;height:56px}
 .pt-brand{color:#fff;text-decoration:none;font-weight:700}
 .pt-brand span{font-weight:500;opacity:.8}
+.pt-nav{display:flex;gap:8px;align-items:center}
+.pt-nav .pt-link{text-decoration:none;display:inline-block}
 .pt-link{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
 main{padding-top:20px;padding-bottom:40px}
 .pt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
