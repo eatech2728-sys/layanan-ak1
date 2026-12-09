@@ -39,15 +39,17 @@
     const a = k.a, ke = typeof a.ke === 'function' ? a.ke(k.tahun) : null;
     const nama = a.nama + (ke ? ' ke-' + ke : '');
     const sisa = k.sisa;
-    let angka, satuan, utama;
-    if (sisa > 1) { angka = sisa; satuan = 'hari lagi'; utama = 'Menuju ' + nama + ' — ' + sisa + ' hari lagi.'; }
-    else if (sisa === 1) { angka = 'Besok'; satuan = 'hari-H'; utama = 'Besok ' + nama + '!'; }
-    else if (sisa === 0) { angka = 'Hari ini'; satuan = 'hari-H'; utama = a.hariH || ('Selamat memperingati ' + nama + '!'); }
-    else { angka = '🎉'; satuan = 'terima kasih'; utama = a.sesudah || ('Terima kasih telah memperingati ' + nama + ' bersama.'); }
+    let chip, utama;
+    if (sisa > 1) { chip = sisa + ' hari lagi'; utama = 'Menuju ' + nama + ' — ' + sisa + ' hari lagi'; }
+    else if (sisa === 1) { chip = 'Besok'; utama = 'Besok ' + nama + '!'; }
+    else if (sisa === 0) { chip = 'Hari ini'; utama = (a.judul || 'Selamat memperingati ' + nama) + '!'; }
+    else { chip = '🎉'; utama = 'Terima kasih · ' + nama; }
     const potong = [utama];
+    if (sisa === 0 && a.hariH) potong.push(a.hariH);
+    if (sisa < 0) potong.push(a.sesudah || ('Terima kasih telah memperingati ' + nama + ' bersama.'));
     if (a.ajakan && sisa >= -1) potong.push(a.ajakan);
     potong.push(DINAS);
-    return { ke: ke, nama: nama, angka: angka, satuan: satuan, potong: potong };
+    return { ke: ke, nama: nama, chip: chip, potong: potong };
   }
 
   // ---- teks berjalan: dua salinan sama; bergeser dari kiri ke kanan tanpa putus ----
@@ -96,41 +98,80 @@
     if (w[1]) el.style.setProperty('--g2', w[1]);
     if (w[2]) el.style.setProperty('--g3', w[2]);
     el.innerHTML =
-      '<div class="acr-atas">' + (logo ? '<img class="acr-logo" src="' + esc(logo) + '" alt="" width="46" height="46">' : '') +
-      '<div class="acr-isi"><p class="acr-judul">' + (sisaJudul(k, p)) + '</p><p class="acr-sr">' + p.potong.map(esc).join('. ') + '</p></div>' +
-      '<div class="acr-hitung"><b>' + esc(p.angka) + '</b><small>' + esc(p.satuan) + '</small></div></div>' +
+      (logo ? '<img class="acr-logo" src="' + esc(logo) + '" alt="" width="54" height="54">' : '') +
       '<div class="acr-jalan"><button class="acr-jeda" type="button" aria-label="Hentikan teks berjalan">❚❚</button></div>' +
+      '<span class="acr-chip">' + esc(p.chip) + '</span>' +
+      '<p class="acr-sr">' + p.potong.map(esc).join('. ') + '</p>' +
       '<button class="acr-tutup" type="button" aria-label="Tutup banner">×</button>';
     const j = buatJalan(p.potong);
     el.querySelector('.acr-jalan').appendChild(j.lajur);
     pasangJeda(el.querySelector('.acr-jeda'), j.trek);
     el.querySelector('.acr-tutup').addEventListener('click', () => { el.remove(); simpanTutup(kunci); });
     bungkus.appendChild(el);
+    j.sambutan = { k: k, p: p, logo: logo, kunci: kunci };
     return j;
   }
-  function sisaJudul(k, p) {
-    const a = k.a;
-    const awal = k.sisa > 0 ? 'Menuju ' : (k.sisa === 0 ? 'Selamat memperingati ' : 'Terima kasih · ');
-    return esc(a.judul || (awal + a.nama)) + (p.ke ? ' <span>ke-' + p.ke + '</span>' : '');
-  }
-
   function pasangPengumuman(kini, bungkus) {
     const daftar = (D.pengumuman || []).filter((x) => kini >= x.mulai && kini <= x.selesai && !sudahTutup('info_' + x.id));
     return daftar.map((x) => {
       const el = document.createElement('div');
       el.className = 'acr-banner acr-info';
       el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Pengumuman layanan');
-      el.innerHTML = '<div class="acr-jalan"><span class="acr-label">PENGUMUMAN</span><button class="acr-jeda" type="button" aria-label="Hentikan teks berjalan">❚❚</button></div><p class="acr-sr">' + esc(x.teks) + '</p>';
+      el.innerHTML = '<span class="acr-label">PENGUMUMAN</span><div class="acr-jalan"><button class="acr-jeda" type="button" aria-label="Hentikan teks berjalan">❚❚</button></div><p class="acr-sr">' + esc(x.teks) + '</p>';
       const j = buatJalan([x.teks]);
       const baris = el.querySelector('.acr-jalan');
       baris.appendChild(j.lajur);
       const tutup = document.createElement('button'); tutup.className = 'acr-tutup'; tutup.type = 'button'; tutup.setAttribute('aria-label', 'Tutup pengumuman'); tutup.textContent = '×';
-      baris.appendChild(tutup);
+      el.appendChild(tutup);
       pasangJeda(el.querySelector('.acr-jeda'), j.trek);
       tutup.addEventListener('click', () => { el.remove(); simpanTutup('info_' + x.id); });
       bungkus.appendChild(el);
       return j;
     });
+  }
+
+  // ---- pop-up sambutan singkat saat halaman dibuka: sekali per perangkat untuk tiap acara & fase (menjelang / hari-H) ----
+  function sambutan(info) {
+    const k = info.k, p = info.p, a = k.a;
+    if (a.sambutan === false || k.sisa < 0) return;
+    const preview = /[?&](?:acara|hut)=/.test(location.search);
+    const kunci = 'acr_sambut_' + info.kunci + '_' + (k.sisa === 0 ? 'h' : 's');
+    try { if (!preview && localStorage.getItem(kunci)) return; } catch (e) { /* tanpa penyimpanan: tampil tiap kali */ }
+    const w = a.warna || [];
+    const o = document.createElement('div');
+    o.className = 'acr-sambut';
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', p.nama);
+    const kartu = document.createElement('div');
+    kartu.className = 'acr-kartu';
+    if (w[0]) kartu.style.setProperty('--g1', w[0]);
+    if (w[1]) kartu.style.setProperty('--g2', w[1]);
+    if (w[2]) kartu.style.setProperty('--g3', w[2]);
+    const pesan = k.sisa === 0 ? (a.hariH || 'Selamat memperingati ' + p.nama + '!') : ('Menuju ' + p.nama);
+    kartu.innerHTML =
+      (info.logo ? '<img class="acr-kartu-logo" src="' + esc(info.logo) + '" alt="" width="120" height="120">' : '') +
+      '<p class="acr-kartu-judul">' + esc(pesan) + '</p>' +
+      '<p class="acr-kartu-chip">' + esc(p.chip) + '</p>' +
+      (a.ajakan ? '<p class="acr-kartu-teks">' + esc(a.ajakan) + '</p>' : '') +
+      '<p class="acr-kartu-dinas">' + esc(DINAS) + '</p>' +
+      '<button type="button" class="acr-kartu-btn">Lanjutkan</button><span class="acr-kartu-bar"></span>';
+    o.appendChild(kartu);
+    const sebelum = document.activeElement;
+    let timer;
+    function tutup() {
+      clearTimeout(timer); o.remove(); document.removeEventListener('keydown', tombol);
+      try { if (!preview) localStorage.setItem(kunci, '1'); } catch (e) { /* abaikan */ }
+      if (sebelum && sebelum.focus) try { sebelum.focus(); } catch (e) { /* abaikan */ }
+    }
+    function tombol(e) { if (e.key === 'Escape') tutup(); }
+    o.addEventListener('click', (e) => { if (e.target === o) tutup(); });
+    kartu.querySelector('.acr-kartu-btn').addEventListener('click', tutup);
+    document.addEventListener('keydown', tombol);
+    setTimeout(() => {
+      document.body.appendChild(o);
+      kartu.querySelector('.acr-kartu-btn').focus();
+      timer = setTimeout(tutup, 8000);                                    // menutup sendiri setelah 8 detik
+      o.addEventListener('mouseenter', () => clearTimeout(timer));
+    }, 900);
   }
 
   function mulai() {
@@ -143,6 +184,17 @@
     if (!bungkus.children.length) return;
     document.body.insertBefore(bungkus, document.body.firstChild);
     const isiSemua = () => semua.forEach((j) => j.isi());
+    if (jA && jA.sambutan) sambutan(jA.sambutan);
+    // elemen milik halaman yang menempel di atas (header/topbar sticky atau fixed) digeser sebesar tinggi bilah, supaya tidak tertimpa
+    const geser = () => {
+      const h = bungkus.offsetHeight;
+      document.querySelectorAll('header, .topbar, nav').forEach((e) => {
+        if (bungkus.contains(e)) return;
+        const c = getComputedStyle(e);
+        if ((c.position === 'sticky' || c.position === 'fixed') && parseFloat(c.top) === 0) e.style.top = h + 'px';
+      });
+    };
+    setTimeout(geser, 300);
     isiSemua();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(isiSemua);
     let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(isiSemua, 200); });
