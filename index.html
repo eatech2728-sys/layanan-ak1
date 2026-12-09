@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/gelap.css">
 <link rel="stylesheet" href="css/acara.css">
+<link rel="stylesheet" href="css/menu-halaman.css">
 </head>
 <body>
 
@@ -133,89 +134,58 @@
   </div>
 </div>
 
-<div class="entry-overlay" id="entryOverlay" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-  <div class="entry-card">
-    <div class="entry-emoji">👋</div>
-    <h2 id="entryTitle">Menu Layanan AK-1</h2>
-    <p>Semua pilihan layanan ada di sini — pilih salah satu untuk melanjutkan.</p>
+<div class="entry-overlay ek-halaman" id="entryOverlay" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-card ek-kartu">
+    <div class="ek-wrap">
+      <div class="ek-kepala">
+        <img class="ek-logo" src="logo-wakatobi.png" alt="" width="44" height="44">
+        <div class="ek-inst"><b>Pemerintah Kabupaten Wakatobi</b><span>Dinas Koperasi, UKM dan Tenaga Kerja</span></div>
+        <button type="button" class="ek-kembali" onclick="hideEntryPopup()" aria-label="Tutup menu dan kembali ke halaman">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tutup</span>
+        </button>
+      </div>
 
-    <div class="entry-current-mode" id="entryCurrentMode">
-      Sedang mengisi: <strong id="entryCurrentModeText">Daftar Baru</strong> — pilih menu lain di bawah kapan pun untuk berpindah.
-    </div>
+      <h2 id="entryTitle" class="ek-judul">Menu Layanan AK-1</h2>
+      <p class="ek-sub">Pilih layanan yang Anda perlukan.</p>
 
-    <p class="entry-section-label">Ajukan Kartu AK-1</p>
-    <div class="entry-actions">
-      <button type="button" class="entry-btn primary" onclick="entryMulaiDaftar()">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">✍️ Daftar Baru AK-1</span>
-          <span class="entry-btn-sub">Belum pernah punya kartu AK-1? Mulai di sini</span>
-        </span>
-      </button>
-      <button type="button" class="entry-btn renew" onclick="entryMulaiPerpanjang()">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 1 2.64 6.36M3 12v6m0-6h6"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">🔄 Perpanjang AK-1</span>
-          <span class="entry-btn-sub">Kartu hilang, rusak, atau sudah habis masa berlaku (2 tahun)</span>
-        </span>
-      </button>
-    </div>
+      <div class="entry-current-mode ek-mode" id="entryCurrentMode">
+        Sedang mengisi: <strong id="entryCurrentModeText">Daftar Baru</strong> — pilih menu lain di bawah kapan pun untuk berpindah.
+      </div>
 
-    <p class="entry-section-label">Sudah Mendaftar?</p>
-    <div class="entry-actions">
-      <button type="button" class="entry-btn secondary" onclick="location.href='portal.html'">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">👤 Portal Pemohon</span>
-          <span class="entry-btn-sub">Pantau status, ajukan perbaikan data, unduh bukti pendaftaran</span>
-        </span>
+      <div class="ek-utama">
+      <button type="button" class="entry-btn ek-tile ek-p1" onclick="entryMulaiDaftar()">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Daftar Baru AK-1</span><span class="ek-s">Belum pernah punya kartu AK-1? Mulai di sini</span></span>
       </button>
-      <button type="button" class="entry-btn secondary" onclick="location.href='statistik.html'">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">📊 AK-1 Dalam Angka</span>
-          <span class="entry-btn-sub">Jumlah pelamar AK-1 per tahun, bulan, dan kecamatan</span>
-        </span>
+      <button type="button" class="entry-btn ek-tile ek-p2" onclick="entryMulaiPerpanjang()">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 1 2.64 6.36M3 12v6m0-6h6"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Perpanjang AK-1</span><span class="ek-s">Kartu hilang, rusak, atau habis masa berlaku (2 tahun)</span></span>
       </button>
-    </div>
+      </div>
 
-    <p class="entry-section-label">Informasi &amp; Bantuan</p>
-    <div class="entry-actions">
-      <button type="button" class="entry-btn secondary" onclick="entryLihatPanduan()">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5.882V19.24a1.76 1.76 0 0 1-3.417.592l-2.147-6.15M18 13a3 3 0 1 0 0-6M5.436 13.683A4.001 4.001 0 0 1 7 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7c-.775 0-1.518.13-2.209.373"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">📋 Panduan Alur Pendaftaran</span>
-          <span class="entry-btn-sub">5 langkah singkat & dokumen yang perlu disiapkan</span>
-        </span>
+      <p class="ek-label">Layanan lainnya</p>
+      <div class="ek-lain">
+      <button type="button" class="entry-btn ek-tile " onclick="location.href='portal.html'">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Portal Pemohon</span><span class="ek-s">Pantau status, ajukan perbaikan data, unduh bukti</span></span>
       </button>
-      <button type="button" class="entry-btn secondary" onclick="entryCekStatus()">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">🔍 Cek Status &amp; Syarat</span>
-          <span class="entry-btn-sub">Lihat status pengajuan Anda, atau syarat dokumen</span>
-        </span>
+      <button type="button" class="entry-btn ek-tile " onclick="location.href='statistik.html'">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">AK-1 Dalam Angka</span><span class="ek-s">Jumlah pelamar per tahun, bulan, kecamatan</span></span>
       </button>
-      <a class="entry-btn whatsapp" href="https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20sebelum%20mengisi%20formulir%20AK.1" target="_blank" onclick="hideEntryPopup()">
-        <span class="entry-btn-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
-        </span>
-        <span class="entry-btn-text">
-          <span class="entry-btn-title">💬 Hubungi Admin</span>
-          <span class="entry-btn-sub">Ada kendala atau pertanyaan? Chat WhatsApp admin</span>
-        </span>
+      <button type="button" class="entry-btn ek-tile " onclick="entryLihatPanduan()">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5.882V19.24a1.76 1.76 0 0 1-3.417.592l-2.147-6.15M18 13a3 3 0 1 0 0-6M5.436 13.683A4.001 4.001 0 0 1 7 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7c-.775 0-1.518.13-2.209.373"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Panduan Alur</span><span class="ek-s">5 langkah singkat &amp; dokumen yang disiapkan</span></span>
+      </button>
+      <button type="button" class="entry-btn ek-tile " onclick="entryCekStatus()">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Cek Status &amp; Syarat</span><span class="ek-s">Lihat status pengajuan atau syarat dokumen</span></span>
+      </button>
+      <a class="entry-btn ek-tile ek-wa" href="https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20sebelum%20mengisi%20formulir%20AK.1" target="_blank" rel="noopener" onclick="hideEntryPopup()">
+        <span class="ek-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg></span>
+        <span class="ek-tx"><span class="ek-t">Hubungi Admin</span><span class="ek-s">Ada kendala atau pertanyaan? Chat WhatsApp</span></span>
       </a>
+      </div>
     </div>
   </div>
 </div>
