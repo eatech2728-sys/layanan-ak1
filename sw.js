@@ -26,7 +26,7 @@
  * =====================================================================
  */
 
-const CACHE_NAME = 'ak1-wakatobi-v17';
+const CACHE_NAME = 'ak1-wakatobi-v18';
 
 // Sesuaikan daftar ini dengan nama file HTML utama Anda yang
 // sebenarnya di server (path relatif terhadap lokasi sw.js ini).
@@ -92,9 +92,26 @@ const ASSETS_TO_CACHE = [
   './js/tautan-portal.js',
   './js/portal.js',
   './js/statistik.js',
-  './js/hut.js',
-  './css/hut.css',
-  './img/hut-wakatobi-23.svg'
+  './js/acara-data.js',
+  './js/acara.js',
+  './css/acara.css',
+  './img/hut-wakatobi-23.svg',
+  './img/hut-wakatobi-24.svg',
+  './img/hut-wakatobi-25.svg',
+  './img/hut-wakatobi-26.svg',
+  './img/hut-wakatobi-27.svg',
+  './img/hut-wakatobi-28.svg',
+  './img/hut-wakatobi-29.svg',
+  './img/hut-wakatobi-30.svg',
+  './img/acara-buruh.svg',
+  './img/acara-koperasi.svg',
+  './img/acara-umkm.svg',
+  './img/acara-kemerdekaan.svg',
+  './img/acara-pemuda.svg',
+  './img/acara-pahlawan.svg',
+  './img/acara-ramadan.svg',
+  './img/acara-lebaran.svg',
+  './img/acara-festival.svg'
 ];
 
 // Domain backend yang TIDAK BOLEH di-cache sama sekali — selalu network.
