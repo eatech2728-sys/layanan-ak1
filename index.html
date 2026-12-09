@@ -2,6 +2,16 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<!-- Animasi pembuka hanya untuk akses awal / muat ulang. Datang dari halaman lain (#menu, #daftar, #perpanjang) atau tombol Kembali: dilewati. -->
+<script>
+(function(){try{
+  var t='navigate';
+  try{var n=performance.getEntriesByType('navigation')[0];if(n)t=n.type;}catch(e){}
+  var dalam=/^#(menu|daftar|perpanjang)$/.test(location.hash)&&t!=='reload';
+  if(dalam||t==='back_forward'){document.documentElement.classList.add('tanpa-intro');window.__tanpaIntro=true;}
+}catch(e){}})();
+</script>
+<style>html.tanpa-intro #introAk1{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Registrasi AK.1 — Dinas Koperasi, Usaha Menengah dan Tenaga Kerja Kab. Wakatobi</title>
 
