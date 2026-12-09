@@ -1,4 +1,4 @@
-// acara.js — banner acara + hitung mundur + teks berjalan (kiri → kanan) + pengumuman layanan.
+// acara.js — banner acara + hitung mundur + teks berjalan (kanan → kiri) + pengumuman layanan.
 // Data ada di js/acara-data.js (muat SEBELUM file ini). Pratinjau tanggal lain: tambahkan ?acara=2026-12-15 pada alamat halaman.
 (function () {
   'use strict';
@@ -52,7 +52,7 @@
     return { ke: ke, nama: nama, chip: chip, potong: potong };
   }
 
-  // ---- teks berjalan: dua salinan sama; bergeser dari kiri ke kanan tanpa putus ----
+  // ---- teks berjalan: dua salinan sama; bergeser dari kanan ke kiri tanpa putus ----
   function buatJalan(potong, jedaBtn) {
     const lajur = document.createElement('div');
     lajur.className = 'acr-lajur';
