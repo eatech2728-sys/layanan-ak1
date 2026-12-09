@@ -32,7 +32,6 @@
 .ek-utama,.ek-lain{display:grid;gap:12px}
 .ek-utama{grid-template-columns:1fr}
 .ek-lain{grid-template-columns:repeat(2,1fr)}
-.ek-lain .ek-wa{grid-column:1/-1!important}
 .ek-nb{white-space:nowrap}
 .entry-btn.ek-tile{all:unset!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;cursor:pointer!important;
   padding:16px!important;min-height:112px!important;width:auto!important;margin:0!important;border-radius:18px!important;background:var(--ek-surf)!important;border:1px solid var(--ek-line)!important;
@@ -54,20 +53,17 @@
 /* HP: ubin utama berdampingan ikon+teks, supaya judul tidak terpotong */
 @media (max-width:699px){
   .entry-btn.ek-p1,.entry-btn.ek-p2{flex-direction:row!important;align-items:center!important;gap:14px!important;min-height:88px!important}
-  .entry-btn.ek-wa{flex-direction:row!important;align-items:center!important;min-height:0!important}
 }
 @media (min-width:700px){
   .ek-wrap{padding:22px 28px 48px}
   .ek-judul{font-size:32px}
   .ek-utama{grid-template-columns:1fr 1fr;gap:16px}
-  .ek-lain{grid-template-columns:repeat(3,1fr);gap:16px}
-  .ek-lain .ek-wa{grid-column:auto!important}
+  .ek-lain{grid-template-columns:repeat(4,1fr);gap:16px}
   .entry-btn.ek-p1,.entry-btn.ek-p2{min-height:150px!important;padding:22px!important}
   .entry-btn.ek-p1 .ek-t,.entry-btn.ek-p2 .ek-t{font-size:19px}
   .entry-btn.ek-p1 .ek-s,.entry-btn.ek-p2 .ek-s{font-size:13.5px}
   .entry-btn.ek-p1 .ek-ic,.entry-btn.ek-p2 .ek-ic{width:54px;height:54px}
 }
-@media (min-width:1000px){.ek-lain{grid-template-columns:repeat(5,1fr)}}
 
 @media (prefers-color-scheme:dark){
   .entry-overlay.ek-halaman{--ek-bg:#06111A;--ek-surf:#0E1C2A;--ek-ink:#E8F0F8;--ek-mut:#98A9BA;--ek-line:#1D3042;--ek-ic:#12304A;--ek-icc:#7FBDF0}
