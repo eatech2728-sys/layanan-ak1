@@ -22,18 +22,38 @@
 <main class="pt-wrap">
 
   <!-- ===== MASUK ===== -->
-  <section id="viewMasuk" class="pt-card pt-login">
-    <h1>Portal Pemohon</h1>
-    <p class="pt-sub">Lihat status pengajuan AK-1 Anda, masa berlaku kartu, dan unduh bukti pendaftaran.</p>
-    <form id="formMasuk" novalidate>
-      <label for="inNik">NIK (16 digit)</label>
-      <input id="inNik" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="Contoh: 7405xxxxxxxxxxxx">
-      <label for="inTgl">Tanggal lahir</label>
-      <input id="inTgl" type="date" autocomplete="bday">
-      <p id="pesanMasuk" class="pt-err" role="alert" hidden></p>
-      <button id="btnMasuk" class="pt-btn" type="submit">Masuk</button>
-    </form>
-    <p class="pt-note">Data Anda hanya bisa dibuka dengan NIK dan tanggal lahir yang sesuai. Belum mendaftar? <a href="index.html">Daftar AK-1</a></p>
+  <section id="viewMasuk">
+    <div class="pt-tabs" role="tablist" aria-label="Pilih layanan portal">
+      <button type="button" class="pt-tab on" id="tabCepat" role="tab" aria-selected="true" aria-controls="panelCepat">Cek status cepat</button>
+      <button type="button" class="pt-tab" id="tabMasuk" role="tab" aria-selected="false" aria-controls="panelMasuk">Masuk &amp; ubah data</button>
+    </div>
+
+    <div id="panelCepat" class="pt-card pt-login" role="tabpanel" aria-labelledby="tabCepat">
+      <h1>Cek status pengajuan</h1>
+      <p class="pt-sub">Tanpa masuk. Cukup NIK atau Nomor Registrasi Anda.</p>
+      <form id="formCepat" novalidate>
+        <label for="inCepat">NIK (16 digit) atau No. Registrasi</label>
+        <input id="inCepat" autocomplete="off" placeholder="Contoh: 7405xxxxxxxxxxxx atau 741/183/VII/2026">
+        <p id="pesanCepat" class="pt-err" role="alert" hidden></p>
+        <button id="btnCepat" class="pt-btn" type="submit">Cek status</button>
+      </form>
+      <div id="hasilCepat" aria-live="polite"></div>
+      <p class="pt-note">Untuk perbaiki data, lihat masa berlaku kartu, atau unduh bukti pendaftaran, gunakan tab <b>Masuk &amp; ubah data</b>. Belum mendaftar? <a href="panduan.html">Lihat panduan &amp; syarat</a></p>
+    </div>
+
+    <div id="panelMasuk" class="pt-card pt-login" role="tabpanel" aria-labelledby="tabMasuk" hidden>
+      <h1>Portal Pemohon</h1>
+      <p class="pt-sub">Lihat masa berlaku kartu, ajukan perbaikan data, dan unduh bukti pendaftaran.</p>
+      <form id="formMasuk" novalidate>
+        <label for="inNik">NIK (16 digit)</label>
+        <input id="inNik" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="Contoh: 7405xxxxxxxxxxxx">
+        <label for="inTgl">Tanggal lahir</label>
+        <input id="inTgl" type="date" autocomplete="bday">
+        <p id="pesanMasuk" class="pt-err" role="alert" hidden></p>
+        <button id="btnMasuk" class="pt-btn" type="submit">Masuk</button>
+      </form>
+      <p class="pt-note">Data Anda hanya bisa dibuka dengan NIK dan tanggal lahir yang sesuai. Belum mendaftar? <a href="index.html">Daftar AK-1</a></p>
+    </div>
   </section>
 
   <!-- ===== DASBOR ===== -->
