@@ -1,0 +1,89 @@
+/* ==============================================================
+   Beranda (index.html): Menu Layanan sebagai halaman utama
+   Latar: gradasi laut + gelombang tipis (statis, hanya CSS).
+   Dimuat setelah base.css. Daftar layanan ada di js/layanan-data.js.
+   ============================================================== */
+body.beranda{
+  --bd-bg1:#F7FBFE; --bd-bg2:#EAF3FA; --bd-surf:#fff; --bd-ink:#0B2540; --bd-mut:#52687C; --bd-line:#D5E1EB;
+  --bd-ic:#E3EEF8; --bd-icc:#0A5FA8; --lt1:#0FA3B1; --lt2:#0A5FA8; --lt3:#0FA3B1;
+  background:
+    radial-gradient(900px 420px at 90% -8%,rgba(15,163,177,.20),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,rgba(10,95,168,.12),transparent 70%),
+    linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;
+  background-color:var(--bd-bg2);
+}
+@supports (background:color-mix(in srgb,red 10%,transparent)){
+  body.beranda{background:
+    radial-gradient(900px 420px at 90% -8%,color-mix(in srgb,var(--lt1) 20%,transparent),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,color-mix(in srgb,var(--lt2) 12%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+}
+/* gambar latar blur milik formulir tidak dipakai di beranda; ganti dengan dua gelombang */
+body.beranda::before,body.beranda::after{content:"";position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0;
+  inset:auto 0 0 0;filter:none;transform:none;background-image:none;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+body.beranda::before{height:130px;background:var(--lt2);opacity:.10;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E")}
+body.beranda::after{height:95px;background:var(--lt3);opacity:.13;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E")}
+body.beranda .topbar,body.beranda .letterhead-block,body.beranda .letterhead-rule,body.beranda .bd-wrap,body.beranda .site-footer{position:relative;z-index:1}
+
+.bd-wrap{max-width:1080px;margin:0 auto;padding:26px 16px 64px}
+.bd-judul{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(26px,4.6vw,34px);line-height:1.15;margin:0 0 6px;color:var(--bd-ink);letter-spacing:-.01em}
+.bd-sub{margin:0 0 20px;color:var(--bd-mut);font-size:15px}
+.bd-label{margin:26px 0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bd-mut);font-family:'Inter',sans-serif}
+.bd-grup{display:grid;gap:12px}
+.bd-utama{grid-template-columns:1fr}
+.bd-lain{grid-template-columns:repeat(2,1fr)}
+
+.bd-tile{display:flex;flex-direction:column;gap:8px;padding:16px;min-height:112px;border-radius:18px;text-decoration:none;color:var(--bd-ink);
+  background:var(--bd-surf);border:1px solid var(--bd-line);box-shadow:0 1px 2px rgba(16,36,58,.06);cursor:pointer;
+  transition:transform .15s,box-shadow .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.bd-tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,36,58,.12);border-color:#9CC4EA}
+.bd-tile:active{transform:scale(.98)}
+.bd-tile:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+.bd-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--bd-ic);color:var(--bd-icc)}
+.bd-ic svg{width:24px;height:24px}
+.bd-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bd-t{font-size:15px;font-weight:800;line-height:1.25;font-family:'Inter',sans-serif}
+.bd-s{font-size:12px;line-height:1.4;color:var(--bd-mut)}
+.bd-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--bd-ic);color:var(--bd-icc);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.bd-badge.bd-baru{background:#FFE9B8;color:#6B4400}
+.bd-segera{opacity:.6;cursor:default}.bd-segera:hover{transform:none;box-shadow:0 1px 2px rgba(16,36,58,.06);border-color:var(--bd-line)}
+
+/* layanan utama: besar dan berwarna */
+.bd-tile.bd-biru{background:linear-gradient(140deg,#0A2E52,#0A5FA8);border:0;color:#fff}
+.bd-tile.bd-teal{background:linear-gradient(140deg,#0B6E7A,#0FA3B1);border:0;color:#fff}
+.bd-biru .bd-ic,.bd-teal .bd-ic{background:rgba(255,255,255,.2);color:#fff}
+.bd-biru .bd-s{color:#D3E6F8}.bd-teal .bd-s{color:#D8F4F6}
+@media (max-width:699px){
+  .bd-utama .bd-tile{flex-direction:row;align-items:center;gap:14px;min-height:88px}
+}
+@media (min-width:700px){
+  .bd-wrap{padding:32px 28px 72px}
+  .bd-utama{grid-template-columns:1fr 1fr;gap:16px}
+  .bd-lain{grid-template-columns:repeat(4,1fr);gap:16px}
+  .bd-utama .bd-tile{min-height:150px;padding:22px}
+  .bd-utama .bd-t{font-size:19px}.bd-utama .bd-s{font-size:13.5px}
+  .bd-utama .bd-ic{width:54px;height:54px}
+}
+
+@media (prefers-color-scheme:dark){
+  body.beranda{--bd-bg1:#07131D;--bd-bg2:#06111A;--bd-surf:#0E1C2A;--bd-ink:#E8F0F8;--bd-mut:#98A9BA;--bd-line:#1D3042;--bd-ic:#12304A;--bd-icc:#7FBDF0;
+    background:
+      radial-gradient(900px 420px at 90% -8%,rgba(15,163,177,.18),transparent 70%),
+      radial-gradient(700px 380px at -8% 16%,rgba(10,95,168,.22),transparent 70%),
+      linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+  @supports (background:color-mix(in srgb,red 10%,transparent)){
+    body.beranda{background:
+      radial-gradient(900px 420px at 90% -8%,color-mix(in srgb,var(--lt1) 18%,transparent),transparent 70%),
+      radial-gradient(700px 380px at -8% 16%,color-mix(in srgb,var(--lt2) 22%,transparent),transparent 70%),
+      linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+  }
+  body.beranda::before{opacity:.22}body.beranda::after{opacity:.2}
+  .bd-tile:hover{border-color:#2D5F8C}
+  .bd-badge.bd-baru{background:#4A3A0E;color:#F3DFA2}
+}
+@media (prefers-reduced-motion:reduce){.bd-tile{transition:none}.bd-tile:hover{transform:none}}
