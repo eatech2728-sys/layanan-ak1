@@ -177,10 +177,10 @@
   // true = warna latar Menu berganti mengikuti acara (varian D). false = selalu biru-cyan (varian B).
   const LATAR_MUSIMAN = false;
 
-  // Latar halaman Menu Layanan mengikuti acara yang sedang berlangsung (cahaya + gelombang, lihat css/latar.css)
+  // Latar halaman Beranda mengikuti acara yang sedang berlangsung (cahaya + gelombang, lihat css/beranda.css)
   function latarMusim(kini) {
     const k = pilihAcara(kini);
-    const o = document.getElementById('entryOverlay');
+    const o = document.body.classList.contains('beranda') ? document.body : document.getElementById('entryOverlay');
     if (!k || !o) return;
     const a = k.a, w = a.warna || [], l = a.latar || [w[2] || w[1], w[1]];
     if (l[0]) o.style.setProperty('--lt1', l[0]);
