@@ -174,6 +174,9 @@
     }, 900);
   }
 
+  // true = warna latar Menu berganti mengikuti acara (varian D). false = selalu biru-cyan (varian B).
+  const LATAR_MUSIMAN = false;
+
   // Latar halaman Menu Layanan mengikuti acara yang sedang berlangsung (cahaya + gelombang, lihat css/latar.css)
   function latarMusim(kini) {
     const k = pilihAcara(kini);
@@ -188,7 +191,7 @@
 
   function mulai() {
     const kini = tanggalWita();
-    try { latarMusim(kini); } catch (e) { console.error(e); }
+    if (LATAR_MUSIMAN) { try { latarMusim(kini); } catch (e) { console.error(e); } }
     const bungkus = document.createElement('div');
     bungkus.className = 'acr-wrap';
     const semua = [];
