@@ -18,13 +18,15 @@
 .ek-inst span{display:block;font-size:11.5px;color:var(--ek-mut)}
 .ek-kembali{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border-radius:999px;
   background:var(--ek-surf);border:1px solid var(--ek-line);color:var(--ek-ink);font:600 13px/1 Inter,system-ui,sans-serif}
+.ek-kembali[hidden]{display:none!important}
 .ek-kembali svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .ek-kembali:hover{border-color:#0A5FA8}
 .ek-kembali:focus-visible,.ek-tile:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
 
 .ek-judul{all:unset;display:block;margin:20px 0 2px;font:800 26px/1.2 Inter,system-ui,sans-serif;color:var(--ek-ink)}
 .ek-sub{margin:0 0 14px;font-size:14px;color:var(--ek-mut)}
-.ek-mode{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#FFF6DD;border:1px solid #F0D58A;color:#5A3B00;font-size:12.5px;line-height:1.4}
+.ek-mode.show{display:block}
+.ek-mode{display:none;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#FFF6DD;border:1px solid #F0D58A;color:#5A3B00;font-size:12.5px;line-height:1.4}
 .ek-label{margin:22px 0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ek-mut)}
 
 /* ubin: dua layanan utama (besar, berwarna) + layanan lainnya (ubin putih) */
