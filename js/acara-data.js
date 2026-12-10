@@ -10,6 +10,7 @@
 //   selesai   berapa hari SESUDAH puncak banner masih tampil (ucapan terima kasih)
 //   logo      gambar di folder img/ ; boleh berupa fungsi (ke) => 'img/....svg'
 //   warna     [warna1, warna2, warna3] latar banner
+//   latar     (opsional) [cahaya, gelombang] warna latar halaman Menu; bila kosong dipakai warna[2] dan warna[1]
 //   hariH     (opsional) kalimat saat hari-H;  sesudah (opsional) kalimat setelah hari-H;  ajakan (opsional) kalimat ajakan
 window.ACARA_DATA = {
   // Acara yang TANGGALNYA TETAP tiap tahun.
@@ -35,7 +36,7 @@ window.ACARA_DATA = {
       warna: ['#111827', '#1F2937', '#475569'],
       hariH: 'Selamat Hari Pahlawan. Mari meneladani semangat juang para pahlawan.' },
     { id: 'hutwakatobi', nama: 'HUT Kabupaten Wakatobi', hari: '12-18', ke: (t) => t - 2003, mulai: 9, selesai: 13,
-      logo: (ke) => 'img/hut-wakatobi-' + ke + '.svg', warna: ['#0A2E52', '#0A5FA8', '#0FA3B1'],
+      logo: (ke) => 'img/hut-wakatobi-' + ke + '.svg', warna: ['#0A2E52', '#0A5FA8', '#0FA3B1'], latar: ['#F2A93B', '#0A5FA8'],
       hariH: 'Selamat merayakan hari jadi Kabupaten Wakatobi!',
       sesudah: 'Terima kasih telah merayakan bersama. Semoga Wakatobi makin maju.' }
   ],
