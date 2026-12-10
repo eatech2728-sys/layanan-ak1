@@ -61,3 +61,33 @@
 .st-naik{color:var(--ok)} .st-turun{color:var(--red)}
 @media (max-width:480px){.st-kpi .n{font-size:26px}.st-bulan{gap:3px}.st-bulan .v{font-size:10px}}
 @media (prefers-reduced-motion:no-preference){.st-bar i{transition:width .6s ease}}
+
+/* ===== Latar halaman statistik: gradasi + gelombang (nuansa indigo-hijau teduh, beda dari Beranda) ===== */
+body.st-latar{
+  --st-a:#5B6FD6; --st-b:#2E9C8F;
+  background:
+    radial-gradient(880px 400px at 92% -6%,rgba(91,111,214,.13),transparent 70%),
+    radial-gradient(700px 380px at -8% 22%,rgba(46,156,143,.10),transparent 70%),
+    linear-gradient(180deg,#F8F9FD 0%,#EDF1F8 100%) fixed;
+  background-color:#EDF1F8;background-repeat:no-repeat;min-height:100vh;
+}
+body.st-latar::before,body.st-latar::after{content:"";position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+body.st-latar::before{height:130px;background:var(--st-a);opacity:.08;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E")}
+body.st-latar::after{height:95px;background:var(--st-b);opacity:.10;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E")}
+body.st-latar>header,body.st-latar>main{position:relative;z-index:1}
+@media (prefers-color-scheme:dark){
+  body.st-latar{
+    background:
+      radial-gradient(880px 400px at 92% -6%,rgba(91,111,214,.16),transparent 70%),
+      radial-gradient(700px 380px at -8% 22%,rgba(46,156,143,.12),transparent 70%),
+      linear-gradient(180deg,#0B1420 0%,#0A1620 100%) fixed;
+    background-color:#0A1620;background-repeat:no-repeat}
+  body.st-latar::before{opacity:.12}
+  body.st-latar::after{opacity:.12}
+}
+@media print{body.st-latar{background:#fff}body.st-latar::before,body.st-latar::after{display:none}}
