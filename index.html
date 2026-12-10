@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <!-- Gaya tampilan dipecah per bagian di folder css/ (urutan jangan diubah) -->
 <link rel="stylesheet" href="css/base.css">
@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="css/gelap.css">
 <link rel="stylesheet" href="css/acara.css">
 <link rel="stylesheet" href="css/menu-halaman.css">
+<!-- Latar menu (gradasi + gelombang). Hapus tanda komentar di baris berikut setelah memilih varian di pratinjau-latar.html -->
+<!-- <link rel="stylesheet" href="css/latar.css"> -->
 </head>
 <body>
 
@@ -224,10 +226,6 @@
 
   <div class="mode-switch-banner" id="modeSwitchBanner">
     <span class="mode-switch-label">Mode saat ini: <strong id="modeSwitchLabel">Daftar Baru</strong></span>
-    <button type="button" class="mode-switch-btn" onclick="showEntryPopup()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9h8M8 13h5"/></svg>
-      Buka Menu Layanan
-    </button>
   </div>
 
   <nav class="mobile-rail" id="mobileRail">
@@ -975,187 +973,6 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="flowModal" role="dialog" aria-modal="true" aria-labelledby="flowModalTitle">
-  <div class="modal-box flow-modal-box">
-    <div class="modal-head">
-      <h3 id="flowModalTitle">📋 Panduan Alur Layanan AK-1</h3>
-      <button type="button" class="modal-close" onclick="closeFlowModal()" aria-label="Tutup">&times;</button>
-    </div>
-    <div class="modal-body">
-      <p class="flow-modal-intro">Pilih tab di bawah untuk melihat alur <b>Daftar Baru</b> atau <b>Perpanjangan</b>. Siapkan dokumen sesuai alur yang dipilih agar proses pengisian lebih cepat dan tidak perlu mengulang.</p>
-
-      <div class="status-syarat-tabs" id="flowTabs">
-        <button type="button" class="status-syarat-tab-btn active" data-pane="flowPaneBaru" onclick="gantiTabFlow(this)">✍️ Alur Daftar Baru</button>
-        <button type="button" class="status-syarat-tab-btn" data-pane="flowPanePerpanjangan" onclick="gantiTabFlow(this)">🔄 Alur Perpanjangan</button>
-      </div>
-
-      <div class="status-syarat-pane active" id="flowPaneBaru">
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">1</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Siapkan Dokumen</p>
-              <p class="flow-step-desc">Foto/scan KTP, Akta Lahir, Kartu Keluarga, ijazah <b>semua jenjang pendidikan</b> (dari SD sampai jenjang terakhir), sertifikat pelatihan/kursus <i>(jika ada)</i>, dan pas foto berlatar merah. Maks 3MB per berkas (foto besar dikompres otomatis).</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">2</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Isi Formulir Online</p>
-              <p class="flow-step-desc">Pilih "✍️ Daftar Baru AK-1" dari Menu Layanan, lalu lengkapi formulirnya. Hanya bisa dikirim pada hari kerja, Senin–Jumat pukul 08.00–16.00 WITA.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">3</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Dapat Nomor Registrasi</p>
-              <p class="flow-step-desc">Setelah terkirim, nomor registrasi resmi & kode QR bukti pendaftaran langsung tampil dan bisa diunduh sebagai gambar.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">4</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Verifikasi ke Kantor</p>
-              <p class="flow-step-desc">Datang ke kantor Dinas Koperasi, Usaha Menengah dan Tenaga Kerja membawa <b>2 lembar pas foto fisik berlatar merah</b> & dokumen asli sesuai yang diunggah.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">5</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Kartu AK-1 Terbit</p>
-              <p class="flow-step-desc">Setelah verifikasi berkas selesai, kartu AK-1 Anda dicetak dan siap diambil di kantor. Anda bisa memantau perkembangannya lewat menu "Portal &amp; Cek Status".</p>
-              <span class="flow-step-badge">Selesai ✓</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="status-syarat-pane" id="flowPanePerpanjangan">
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">1</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Siapkan Dokumen Terbaru</p>
-              <p class="flow-step-desc">KTP terbaru, foto/scan kartu AK-1 lama <i>(jika ada)</i>, No. Registrasi AK-1 lama <i>(jika masih ingat/tertera di kartu)</i>, dan <b>2 lembar pas foto terbaru berlatar merah</b>. Tidak perlu akta lahir, KK, ijazah, atau sertifikat pelatihan lagi.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">2</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Isi Formulir Online</p>
-              <p class="flow-step-desc">Pilih "🔄 Perpanjang AK-1" dari Menu Layanan, lalu isi alasan perpanjangan (habis masa berlaku / hilang / rusak / perubahan data). <b>Catatan:</b> kartu hanya bisa diperpanjang setelah berumur 2 tahun sejak terakhir diproses. Hanya bisa dikirim pada hari kerja, Senin–Jumat pukul 08.00–16.00 WITA.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">3</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Dapat Nomor Registrasi Baru</p>
-              <p class="flow-step-desc">Setelah pengajuan terkirim, nomor registrasi baru & kode QR bukti pengajuan perpanjangan langsung tampil dan bisa diunduh sebagai gambar.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">4</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Verifikasi ke Kantor</p>
-              <p class="flow-step-desc">Datang ke kantor Dinas Koperasi, Usaha Menengah dan Tenaga Kerja membawa <b>kartu AK-1 lama (jika ada)</b>, KTP asli, dan <b>2 lembar pas foto fisik terbaru berlatar merah</b>.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-icon">
-              <span class="flow-step-num">5</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
-            </div>
-            <div class="flow-step-body">
-              <p class="flow-step-title">Kartu AK-1 Baru Terbit</p>
-              <p class="flow-step-desc">Kartu AK-1 baru dicetak menggantikan yang lama, dengan masa berlaku 2 tahun berikutnya dihitung sejak tanggal ini. Anda bisa memantau perkembangannya lewat menu "Portal &amp; Cek Status".</p>
-              <span class="flow-step-badge">Selesai ✓</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn-confirm-review" style="width:100%; margin-top:16px;" onclick="closeFlowModal()">Mengerti, Lanjut Mengisi</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="statusSyaratModal" role="dialog" aria-modal="true" aria-labelledby="statusSyaratModalTitle">
-  <div class="modal-box" style="max-width:600px;">
-    <div class="modal-head">
-      <h3 id="statusSyaratModalTitle">🔍 Cek Status &amp; Syarat AK-1</h3>
-      <button type="button" class="modal-close" onclick="closeStatusSyaratModal()" aria-label="Tutup">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="status-syarat-tabs">
-        <button type="button" class="status-syarat-tab-btn" data-pane="paneSyaratBaru" onclick="gantiTabStatusSyarat(this)">📋 Syarat Baru</button>
-        <button type="button" class="status-syarat-tab-btn" data-pane="paneSyaratPerpanjangan" onclick="gantiTabStatusSyarat(this)">🔄 Syarat Perpanjangan</button>
-        <button type="button" class="status-syarat-tab-btn" data-pane="paneCekStatus" onclick="gantiTabStatusSyarat(this)">🔍 Cek Status Pengajuan</button>
-      </div>
-
-      <div class="status-syarat-pane" id="paneSyaratBaru">
-        <ul class="syarat-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>KTP asli yang masih berlaku</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Akta Kelahiran</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Kartu Keluarga (KK)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Ijazah pendidikan terakhir (dan jenjang di bawahnya jika diminta)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Sertifikat pelatihan/kursus (jika ada, maks. 3 sertifikat)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Pas foto terbaru berlatar belakang merah (2 lembar fisik saat verifikasi)</span></li>
-        </ul>
-        <p class="syarat-note">Semua berkas diunggah dalam bentuk foto/scan (maks 3MB per berkas — foto besar dari HP akan dikompres otomatis oleh sistem). Berkas asli tetap wajib dibawa saat verifikasi fisik di kantor.</p>
-      </div>
-
-      <div class="status-syarat-pane" id="paneSyaratPerpanjangan">
-        <ul class="syarat-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>KTP asli terbaru yang masih berlaku</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Kartu AK-1 lama (foto/scan jika masih ada; bawa fisiknya saat verifikasi)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>No. Registrasi AK-1 lama (jika masih ingat/tertera di kartu)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Pas foto terbaru berlatar belakang merah (2 lembar fisik saat verifikasi)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span>Alasan perpanjangan (habis masa berlaku / hilang / rusak / perubahan data)</span></li>
-        </ul>
-        <p class="syarat-note"><b>Kartu AK-1 hanya boleh diperpanjang setelah berumur 2 tahun</b> sejak tanggal terakhir diproses. Perpanjangan juga <b>tidak perlu</b> mengunggah ulang akta lahir, KK, ijazah, atau sertifikat pelatihan — cukup data & berkas yang tertera di atas.</p>
-      </div>
-
-      <div class="status-syarat-pane" id="paneCekStatus">
-        <p class="sec-hint" style="margin-bottom:10px;">Masukkan NIK atau Nomor Registrasi Anda untuk melihat status pengajuan (Daftar Baru maupun Perpanjangan).</p>
-        <div class="status-check-row">
-          <input type="text" id="statusCheckInput" placeholder="Contoh: 16 digit NIK atau 741/183/VII/2026">
-          <button type="button" class="btn-cek-status" id="btnCekStatusSubmit" onclick="jalankanCekStatus()">Cek Status</button>
-        </div>
-        <div id="statusResultArea">
-          <div class="status-result-empty">Masukkan NIK atau Nomor Registrasi lalu klik "Cek Status" untuk melihat hasilnya di sini.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="modal-overlay" id="skmModal" role="dialog" aria-modal="true" aria-labelledby="skmModalTitle">
   <div class="modal-box">
     <div class="modal-head">
@@ -1219,6 +1036,7 @@
 <script src="js/a11y.js"></script>
 <script src="js/suara.js"></script>
 <script src="js/tautan-portal.js"></script>
+<script src="js/spanduk.js"></script>
 
 <script src="js/acara-data.js" defer></script>
 <script src="js/acara.js" defer></script>
