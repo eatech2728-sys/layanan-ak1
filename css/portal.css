@@ -96,3 +96,6 @@ select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0
 #hasilCepat .pt-hasil-item{padding:14px 0;border-top:1px solid var(--line)}
 #hasilCepat .pt-hasil-item:first-child{border-top:0;padding-top:0}
 #hasilCepat .pt-btn{margin-top:14px}
+
+#viewDasbor .pt-tabs{margin:0 0 12px}
+#viewDasbor .pt-tabs+div .pt-card:first-child{margin-top:0}
