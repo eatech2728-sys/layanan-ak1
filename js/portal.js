@@ -126,6 +126,7 @@
     renderPermintaan(d.perbaikan || []);
     siapkanBukti(d);
     $('viewMasuk').hidden = true;
+    if ($('viewDasbor').hidden) pilihDasbor('status');
     $('viewDasbor').hidden = false;
     $('btnKeluar').hidden = false;
     if (!tanpaGulung) window.scrollTo(0, 0);
@@ -149,7 +150,7 @@
   function keluar() {
     dataTerakhir = null; kred = null;
     $('formPerbaikan').hidden = true; $('formPerbaikan').reset(); renderPilihan();
-    $('viewDasbor').hidden = true; $('viewMasuk').hidden = false; $('btnKeluar').hidden = true;
+    pilihDasbor('status'); $('viewDasbor').hidden = true; $('viewMasuk').hidden = false; $('btnKeluar').hidden = true;
     $('bukti').innerHTML = ''; $('daftarPengajuan').innerHTML = ''; $('dataSaya').innerHTML = '';
     tampilkanPesan('');
   }
@@ -349,6 +350,26 @@
     ($('inNik').value ? $('inTgl') : $('inNik')).focus();
   });
   if (location.hash === '#masuk') pilihTab(false);
+  (function () {
+    let q = '';
+    try { q = new URLSearchParams(location.search).get('cekStatus') || ''; } catch (e) {}
+    if (!q) return;
+    $('inCepat').value = q.trim().slice(0, 40);
+    pilihTab(true);
+    $('formCepat').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+  })();
+
+
+  // ---------- Tab dasbor: Status & riwayat / Data & perbaikan ----------
+  function pilihDasbor(kode) {
+    const st = kode === 'status';
+    $('tabStatus').classList.toggle('on', st); $('tabData').classList.toggle('on', !st);
+    $('tabStatus').setAttribute('aria-selected', st ? 'true' : 'false');
+    $('tabData').setAttribute('aria-selected', st ? 'false' : 'true');
+    $('panelStatus').hidden = !st; $('panelData').hidden = st;
+  }
+  $('tabStatus').addEventListener('click', () => pilihDasbor('status'));
+  $('tabData').addEventListener('click', () => pilihDasbor('data'));
 
   $('formMasuk').addEventListener('submit', masuk);
   $('btnKeluar').addEventListener('click', keluar);
