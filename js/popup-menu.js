@@ -32,6 +32,9 @@
   }
 
   function perbaruiLabelModeDiPopup() {
+    // Menu adalah halaman utama: tombol kembali ke formulir hanya ada bila pengunjung sudah memilih layanan
+    const kembali = document.getElementById('entryKembali');
+    if (kembali) kembali.hidden = !sudahPernahPilihMode;
     const wrap = document.getElementById('entryCurrentMode');
     const text = document.getElementById('entryCurrentModeText');
     if (!wrap || !text) return;
