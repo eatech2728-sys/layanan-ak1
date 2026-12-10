@@ -104,7 +104,7 @@
       $('btnPerpanjang').hidden = !m.boleh_perpanjang;
     }
 
-    $('btnPerpanjang').href = 'index.html#perpanjang';
+    $('btnPerpanjang').href = 'daftar.html#perpanjang';
 
     // Riwayat
     $('daftarPengajuan').innerHTML = (d.pengajuan || []).map((x) =>
