@@ -26,13 +26,14 @@
  * =====================================================================
  */
 
-const CACHE_NAME = 'ak1-wakatobi-v28';
+const CACHE_NAME = 'ak1-wakatobi-v29';
 
 // Sesuaikan daftar ini dengan nama file HTML utama Anda yang
 // sebenarnya di server (path relatif terhadap lokasi sw.js ini).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './daftar.html',
   './portal.html',
   './statistik.html',
   './panduan.html',
@@ -42,7 +43,7 @@ const ASSETS_TO_CACHE = [
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  // --- CSS (urutan sama dengan index.html) ---
+  // --- CSS (formulir: daftar.html, beranda: index.html) ---
   './css/base.css',
   './css/layout.css',
   './css/form.css',
@@ -63,7 +64,7 @@ const ASSETS_TO_CACHE = [
   './css/intro.css',
   './css/portal.css',
   './css/statistik.css',
-  // --- JavaScript (urutan sama dengan index.html) ---
+  // --- JavaScript (formulir: daftar.html, beranda: index.html) ---
   './js/intro.js',
   './js/pwa.js',
   './js/init.js',
@@ -78,7 +79,6 @@ const ASSETS_TO_CACHE = [
   './js/toast.js',
   './js/jam-layanan.js',
   './js/popup-menu.js',
-  './js/cek-status.js',
   './js/validasi.js',
   './js/wizard.js',
   './js/kolom.js',
@@ -90,14 +90,16 @@ const ASSETS_TO_CACHE = [
   './js/bukti.js',
   './js/a11y.js',
   './js/suara.js',
-  './js/tautan-portal.js',
   './js/portal.js',
   './js/statistik.js',
   './js/acara-data.js',
   './js/acara.js',
+  './js/layanan-data.js',
+  './js/beranda.js',
+  './js/mode-url.js',
   './css/acara.css',
-  './css/menu-halaman.css',
-  './css/latar.css',
+  './css/beranda.css',
+  './css/daftar.css',
   './css/panduan.css',
   './js/panduan.js',
   './js/spanduk.js',
