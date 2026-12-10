@@ -174,8 +174,21 @@
     }, 900);
   }
 
+  // Latar halaman Menu Layanan mengikuti acara yang sedang berlangsung (cahaya + gelombang, lihat css/latar.css)
+  function latarMusim(kini) {
+    const k = pilihAcara(kini);
+    const o = document.getElementById('entryOverlay');
+    if (!k || !o) return;
+    const a = k.a, w = a.warna || [], l = a.latar || [w[2] || w[1], w[1]];
+    if (l[0]) o.style.setProperty('--lt1', l[0]);
+    if (l[1]) o.style.setProperty('--lt2', l[1]);
+    if (l[1]) o.style.setProperty('--lt3', l[1]);
+    o.setAttribute('data-musim', a.id);
+  }
+
   function mulai() {
     const kini = tanggalWita();
+    try { latarMusim(kini); } catch (e) { console.error(e); }
     const bungkus = document.createElement('div');
     bungkus.className = 'acr-wrap';
     const semua = [];
