@@ -66,6 +66,12 @@
       </div>
     </div>
 
+    <div class="pt-tabs" role="tablist" aria-label="Bagian portal">
+      <button type="button" class="pt-tab on" id="tabStatus" role="tab" aria-selected="true" aria-controls="panelStatus">Status &amp; riwayat</button>
+      <button type="button" class="pt-tab" id="tabData" role="tab" aria-selected="false" aria-controls="panelData">Data &amp; perbaikan</button>
+    </div>
+
+    <div id="panelStatus" role="tabpanel" aria-labelledby="tabStatus">
     <div id="kartuMasa" class="pt-card pt-masa" hidden>
       <p class="pt-eyebrow">Masa berlaku kartu</p>
       <p class="pt-big" id="masaBig">-</p>
@@ -78,7 +84,9 @@
       <h2>Riwayat pengajuan</h2>
       <ul id="daftarPengajuan" class="pt-list"></ul>
     </div>
+    </div>
 
+    <div id="panelData" role="tabpanel" aria-labelledby="tabData" hidden>
     <div class="pt-card">
       <h2>Data saya</h2>
       <dl id="dataSaya" class="pt-dl"></dl>
@@ -100,6 +108,7 @@
     <div class="pt-card" id="kartuPermintaan" hidden>
       <h2>Permintaan perbaikan saya</h2>
       <ul id="daftarPermintaan" class="pt-list"></ul>
+    </div>
     </div>
 
     <div class="pt-actions">
