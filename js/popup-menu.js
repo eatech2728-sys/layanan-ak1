@@ -1,6 +1,6 @@
 // ==============================================================
-// Popup menu, panduan, cek status
-// Kunci scroll, popup menu awal, modal alur, modal cek status/syarat
+// Popup menu (Menu Layanan AK-1)
+// Kunci scroll, menu awal, pintasan ke halaman Panduan & Portal
 // ==============================================================
 
   /** Satu sumber kebenaran untuk kunci-scroll halaman: overflow hanya dikunci
@@ -61,69 +61,31 @@
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // Panduan alur dan syarat kini punya halaman sendiri (panduan.html); cek status ada di Portal Pemohon (portal.html).
   function entryLihatPanduan() {
-    hideEntryPopup();
-    openFlowModal();
+    location.href = 'panduan.html#' + (currentMode === 'perpanjangan' ? 'perpanjang' : 'baru');
   }
 
   function entryCekStatus() {
-    hideEntryPopup();
-    openStatusSyaratModal('paneCekStatus');
-  }
-
-  function openFlowModal() {
-    const modal = document.getElementById('flowModal');
-    if (!modal) return;
-    const targetPane = currentMode === 'perpanjangan' ? 'flowPanePerpanjangan' : 'flowPaneBaru';
-    const targetBtn = modal.querySelector(`.status-syarat-tab-btn[data-pane="${targetPane}"]`);
-    if (targetBtn) gantiTabFlow(targetBtn);
-    modal.classList.add('show');
-  }
-
-  function closeFlowModal() {
-    const modal = document.getElementById('flowModal');
-    if (modal) modal.classList.remove('show');
-  }
-
-  function gantiTabFlow(btn) {
-    const modal = document.getElementById('flowModal');
-    modal.querySelectorAll('.status-syarat-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-    modal.querySelectorAll('.status-syarat-pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.pane));
+    location.href = 'portal.html';
   }
 
   /**
-   * BARU — dipanggil sekali saat halaman dibuka lewat tautan QR code
-   * "Cek Status" dari dokumen cetak AK-1 (?cekStatus=<no registrasi>).
-   * Langsung membuka modal "Cek Status & Syarat" pada tab yang tepat,
-   * mengisi kotak pencarian dengan Nomor Registrasi dari QR, dan
-   * menjalankan pencariannya secara otomatis — supaya pihak perusahaan
-   * yang scan tidak perlu klik apa pun lagi untuk melihat hasilnya.
+   * Dipanggil sekali saat halaman dibuka lewat tautan QR "Cek Status" dari dokumen cetak AK-1
+   * (?cekStatus=<no registrasi>). Pemohon dialihkan ke Portal Pemohon, yang langsung menjalankan
+   * pencarian untuk nomor tersebut.
    */
   function bukaCekStatusDariQr_(nilaiDariQr) {
-    openStatusSyaratModal('paneCekStatus');
-    const input = document.getElementById('statusCheckInput');
-    if (input) input.value = nilaiDariQr;
-    jalankanCekStatus();
+    location.replace('portal.html?cekStatus=' + encodeURIComponent(nilaiDariQr));
   }
 
+  // ---- Fungsi lama (jendela Panduan Alur / Cek Status & Syarat sudah diganti halaman sendiri) ----
+  // Dipertahankan sebagai penyangga supaya pemanggil lama di berkas lain tidak menimbulkan galat.
+  function openFlowModal() { entryLihatPanduan(); }
+  function closeFlowModal() {}
+  function gantiTabFlow() {}
   function openStatusSyaratModal(paneId) {
-    const modal = document.getElementById('statusSyaratModal');
-    if (!modal) return;
-    modal.classList.add('show');
-    if (paneId) {
-      const btn = modal.querySelector(`.status-syarat-tab-btn[data-pane="${paneId}"]`);
-      if (btn) gantiTabStatusSyarat(btn);
-    } else if (!modal.querySelector('.status-syarat-tab-btn.active')) {
-      const firstBtn = modal.querySelector('.status-syarat-tab-btn');
-      if (firstBtn) gantiTabStatusSyarat(firstBtn);
-    }
+    location.href = paneId === 'paneCekStatus' ? 'portal.html' : 'panduan.html';
   }
-  function closeStatusSyaratModal() {
-    const modal = document.getElementById('statusSyaratModal');
-    if (modal) modal.classList.remove('show');
-  }
-  function gantiTabStatusSyarat(btn) {
-    const modal = document.getElementById('statusSyaratModal');
-    modal.querySelectorAll('.status-syarat-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-    modal.querySelectorAll('.status-syarat-pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.pane));
-  }
+  function closeStatusSyaratModal() {}
+  function gantiTabStatusSyarat() {}
