@@ -1,6 +1,6 @@
 // ==============================================================
 // Inisialisasi halaman
-// Bootstrap saat DOMContentLoaded: tahun footer, input NIK, cek hari/jam, popup awal, draf, listener
+// Bootstrap saat DOMContentLoaded: tahun footer, input NIK, cek hari/jam, survei tertunda, draf, listener
 // ==============================================================
 
   window.addEventListener("DOMContentLoaded", async function() {
@@ -48,19 +48,8 @@
       }
     });
 
-    const paramUrlHalaman = new URLSearchParams(window.location.search);
-    const noRegDariQr = paramUrlHalaman.get('cekStatus');
-    if (noRegDariQr) aksesHanyaCekStatus = true;
-
     await checkWorkday();
-    const adaSurveiTertunda = pulihkanSurveiTertunda();
-    if (adaSurveiTertunda) {
-      // Survei tertunda diprioritaskan — jangan tampilkan popup menu lain dulu.
-    } else if (noRegDariQr) {
-      bukaCekStatusDariQr_(noRegDariQr);
-    } else if (!layananTerkunci) {
-      showEntryPopup();
-    }
+    pulihkanSurveiTertunda();   // survei yang tertunda dibuka kembali (menu layanan kini ada di index.html)
     setInterval(checkWorkday, 30000);
     setupFileDropExtras();
     setupFileDragAndDrop();
