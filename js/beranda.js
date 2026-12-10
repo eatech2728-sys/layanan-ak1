@@ -27,7 +27,7 @@
   function ubin(it, gaya) {
     var kelas = 'bd-tile' + (gaya === 'utama' ? ' bd-' + (it.warna === 'teal' ? 'teal' : 'biru') : '') + (it.segera ? ' bd-segera' : '');
     var lencana = it.segera ? '<span class="bd-badge">Segera hadir</span>' : (it.baru ? '<span class="bd-badge bd-baru">Baru</span>' : '');
-    var isi = '<span class="bd-ic">' + (IKON[it.ikon] || IKON.dokumen) + '</span>' +
+    var isi = '<span class="bd-ic bd-ic-' + esc(it.ikon) + '">' + (IKON[it.ikon] || IKON.dokumen) + '</span>' +
       '<span class="bd-tx"><span class="bd-t">' + esc(it.judul) + lencana + '</span><span class="bd-s">' + esc(it.ket) + '</span></span>';
     if (it.segera) return '<div class="' + kelas + '" aria-disabled="true">' + isi + '</div>';
     return '<a class="' + kelas + '" href="' + esc(it.href) + '"' + (it.luar ? ' target="_blank" rel="noopener"' : '') + '>' + isi + '</a>';
