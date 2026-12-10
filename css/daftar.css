@@ -1,0 +1,5 @@
+/* Tambahan khusus halaman formulir (daftar.html) */
+.mode-switch-link{font-size:12.5px;font-weight:700;color:var(--blue-deep);text-decoration:none;padding:6px 12px;border:1.5px solid var(--blue-line);border-radius:8px;background:#F9FBFD}
+.mode-switch-link:hover{background:var(--blue-soft)}
+a.fab-menu{text-decoration:none}
+@media (prefers-color-scheme:dark){.mode-switch-link{background:#172635;color:#CFE8F7;border-color:#25404F}}
