@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir AK.1 — Dinas Koperasi, Usaha Menengah dan Tenaga Kerja Kab. Wakatobi</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A2E52" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06111A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AK-1 Wakatobi">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script defer src="js/vendor/qrcode.min.js"></script>
+<script defer src="js/vendor/html2canvas.min.js"></script>
+
+<!-- Gaya tampilan dipecah per bagian di folder css/ (urutan jangan diubah) -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/wizard.css">
+<link rel="stylesheet" href="css/sukses.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/feedback.css">
+<link rel="stylesheet" href="css/upload.css">
+<link rel="stylesheet" href="css/kolom.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/fab.css">
+<link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/bukti-panduan.css">
+<link rel="stylesheet" href="css/entry.css">
+<link rel="stylesheet" href="css/status-survei.css">
+<link rel="stylesheet" href="css/suara.css">
+<link rel="stylesheet" href="css/gelap.css">
+<link rel="stylesheet" href="css/acara.css">
+<link rel="stylesheet" href="css/daftar.css">
+</head>
+<body>
+
+
+<div class="offline-banner" id="offlineBanner">⚠️ Koneksi internet terputus. Data yang sudah diisi tetap tersimpan otomatis di perangkat ini.</div>
+
+<div class="install-banner" id="installBanner">
+  <img src="icons/icon-192.png" alt="">
+  <span class="install-banner-text">
+    <strong>Pasang Aplikasi AK-1 di HP Anda</strong>
+    <span id="installBannerSub">Akses lebih cepat tanpa buka browser lagi — gratis, tanpa perlu Play Store.</span>
+  </span>
+  <button type="button" class="install-btn" id="installBtn" onclick="pasangAplikasi()">Pasang</button>
+  <button type="button" class="install-btn-close" onclick="tutupInstallBanner()" aria-label="Tutup">&times;</button>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<div class="draft-badge" id="draftBadge">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>
+  <span id="draftBadgeText">Draf tersimpan otomatis</span>
+</div>
+
+<div class="day-gate" id="dayGate" role="alertdialog" aria-modal="true" aria-labelledby="dayGateTitle">
+  <div class="day-gate-card">
+    <div class="day-gate-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9.5 15.5l1.8 1.8 3.2-3.6" stroke="none"/><path d="M8 15l2 2 4-4"/></svg>
+    </div>
+    <h2 id="dayGateTitle">Pendaftaran Sedang Ditutup</h2>
+    <p>Layanan registrasi AK.1 daring hanya dibuka pada <strong>hari kerja (Senin–Jumat)</strong>, pukul <strong>08.00–16.00 WITA</strong>, di luar hari libur nasional/cuti bersama.</p>
+    <div class="day-gate-date" id="dayGateDate">-</div>
+    <p id="dayGateReason" style="font-weight:600; color:var(--red);"></p>
+    <div class="day-gate-hours">
+      Jam layanan: Senin–Jumat, 08.00–16.00 WITA. Silakan kembali pada hari kerja berikutnya untuk mengisi formulir ini.
+    </div>
+    <div class="day-gate-actions">
+      <button type="button" class="day-gate-close-btn" onclick="tutupGateManual()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Tutup, Lihat Persyaratan
+      </button>
+      <a class="day-gate-wa" href="https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20jadwal%20pendaftaran%20AK.1" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+        Tanya Admin via WhatsApp
+      </a>
+    </div>
+    <p class="day-gate-close-note">Anda tetap bisa melihat-lihat formulir & persyaratan yang dibutuhkan, namun data baru dapat dikirim saat jam layanan.</p>
+  </div>
+</div>
+
+<div class="topbar"><strong>PEMERINTAH KABUPATEN WAKATOBI</strong> — Layanan Ketenagakerjaan Daring</div>
+
+<div class="letterhead-block">
+  <div class="letterhead">
+    <img class="logo" src="logo-wakatobi.png" alt="Logo Pemerintah Kabupaten Wakatobi">
+    <div class="agency-text">
+      <p class="agency-line1">Pemerintah Kabupaten Wakatobi</p>
+      <p class="agency-line2">Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</p>
+    </div>
+  </div>
+</div>
+<hr class="letterhead-rule">
+<hr class="letterhead-rule thick">
+
+<div class="wrap">
+
+  <div class="page-title">
+    <div class="workday-banner" id="workdayBanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span id="workdayBannerText">Memeriksa status hari layanan…</span>
+    </div>
+    <h1 id="pageTitleH1">Formulir Pendaftaran AK-1</h1>
+    <p id="pageTitleSub">Lengkapi Seluruh Data dan Upload Dokumen Persyaratan Sesuai Petunjuk.</p>
+    <p style="margin-top:8px; font-weight:500; font-size:12.5px; color:#E7F6FA;">📎 Foto dari kamera HP yang ukurannya besar akan <b>dikompres otomatis</b> oleh sistem saat dipilih — Anda tidak perlu mengecilkan file secara manual.</p>
+  </div>
+
+  <div class="mode-switch-banner" id="modeSwitchBanner">
+    <span class="mode-switch-label">Mode saat ini: <strong id="modeSwitchLabel">Daftar Baru</strong></span>
+    <a class="mode-switch-link" href="index.html#menu">&larr; Menu Layanan</a>
+  </div>
+
+  <nav class="mobile-rail" id="mobileRail">
+    <a class="m-tab" data-target="sec-reg"><span class="dot"></span><span class="mlabel">Registrasi</span></a>
+    <a class="m-tab" data-target="sec-diri"><span class="dot"></span><span class="mlabel">Data Diri</span></a>
+    <a class="m-tab" data-target="sec-pendidikan"><span class="dot"></span><span class="mlabel">Pendidikan</span></a>
+    <a class="m-tab" data-target="sec-kontak"><span class="dot"></span><span class="mlabel">Kontak</span></a>
+  </nav>
+
+  <div class="layout" id="modeBaruWrap">
+
+    <aside class="rail" id="desktopRail">
+      <p class="rail-title">Status Berkas</p>
+
+      <a class="tab" data-target="sec-reg">
+        <span class="stamp-badge"><span class="num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Informasi Registrasi</span><br><span class="tab-sub">Data Awal Pengkodean</span></span>
+      </a>
+
+      <a class="tab" data-target="sec-diri">
+        <span class="stamp-badge"><span class="num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Identitas Pelamar</span><br><span class="tab-sub">Berkas KTP & Akta Lahir</span></span>
+      </a>
+
+      <a class="tab" data-target="sec-pendidikan">
+        <span class="stamp-badge"><span class="num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Riwayat Pendidikan</span><br><span class="tab-sub">Lampiran Dokumen Ijazah</span></span>
+      </a>
+
+      <a class="tab" data-target="sec-kontak">
+        <span class="stamp-badge"><span class="num">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Kontak & Pas Foto</span><br><span class="tab-sub">Nomor HP & Foto Merah</span></span>
+      </a>
+    </aside>
+
+    <form id="registrationForm" onsubmit="handleFormSubmitClick(event)" novalidate>
+
+    <div class="form-section" id="sec-reg" data-section="reg">
+      <div class="sec-head">
+          <span class="sec-num">I</span>
+          <div>
+              <h2 class="sec-title">Informasi Registrasi</h2>
+              <p class="sec-hint">Nomor registrasi akan terisi otomatis oleh sistem.</p>
+          </div>
+      </div>
+      <div class="reg-info">
+          <div class="reg-info-item">
+              <span class="reg-info-label">Tanggal Registrasi</span>
+              <strong id="tgl_reg_tampil">-</strong>
+              <span class="reg-info-note">Terisi otomatis hari ini</span>
+          </div>
+          <div class="reg-info-item" id="regNoWrap" hidden>
+              <span class="reg-info-label">Perkiraan Nomor Registrasi</span>
+              <strong id="no_reg_tampil">-</strong>
+              <span class="reg-info-note">Nomor resmi ditentukan setelah data terkirim</span>
+          </div>
+      </div>
+      <input type="date" id="tgl_reg" hidden>
+      <input type="text" id="no_reg" value="" hidden readonly>
+      <p class="sec-hint" style="margin-top:14px;">Tidak ada yang perlu diisi di langkah ini. Tekan <b>Lanjut</b> untuk mulai mengisi data diri.</p>
+  </div>
+
+  <div class="form-section" id="sec-diri" data-section="diri">
+    <div class="sec-head">
+      <span class="sec-num">II</span>
+      <div>
+          <h2 class="sec-title">Data Diri Sesuai KTP</h2>
+          <p class="sec-hint">Pastikan penulisan nama dan nomor identitas sudah benar.</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div class="grid2 divider-row">
+            <div class="field">
+                <label>NIK (Nomor Induk Kependudukan) <span class="req">*</span></label>
+                <input type="text" id="nik" placeholder="16 Digit Angka NIK" required>
+                <div class="nik-status" id="nikStatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/></svg><span id="nikStatusText"></span></div>
+                <div class="nik-cross-warn" id="nikCrossWarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span id="nikCrossWarnText"></span></div>
+            </div>
+            <div class="field">
+              <label>Upload KTP <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+              <div class="file-drop" id="drop_ktp">
+                  <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+                  <input type="file" id="file_ktp" accept="image/*,application/pdf" onchange="handleFile(this,'drop_ktp')" required>
+              </div>
+          </div>
+      </div>
+      <div class="field divider-row">
+          <label>Nama Lengkap sesuai KTP <span class="req">*</span></label>
+          <input type="text" id="nama" placeholder="Nama Lengkap Tanpa Singkatan" required>
+      </div>
+      <div class="grid2 divider-row">
+          <div class="field">
+              <label>Tempat Lahir <span class="req">*</span></label>
+              <input type="text" id="tempat_lahir" placeholder="Contoh: Jakarta" required>
+          </div>
+          <div class="field">
+              <label>Tanggal Lahir <span class="req">*</span></label>
+              <input type="date" id="tanggal_lahir" required>
+          </div>
+      </div>
+      <div class="grid2 divider-row">
+          <div class="field">
+              <label>Jenis Kelamin <span class="req">*</span></label>
+              <select id="jenis_kelamin" required>
+                  <option value="" disabled selected>-- Pilih Jenis Kelamin --</option>
+                  <option value="Laki-Laki">Laki-Laki</option>
+                  <option value="Perempuan">Perempuan</option>
+              </select>
+          </div>
+          <div class="field">
+              <label>Status <span class="req">*</span></label>
+              <select id="status_hubungan" required>
+                  <option value="" disabled selected>-- Pilih Status --</option>
+                  <option value="Belum Menikah">Belum Menikah</option>
+                  <option value="Menikah">Menikah</option>
+                  <option value="Cerai/Janda/Duda">Cerai/Janda/Duda</option>
+              </select>
+          </div>
+      </div>
+      <div class="grid2 divider-row">
+          <div class="field">
+              <label>Agama <span class="req">*</span></label>
+              <select id="agama" required>
+                  <option value="" disabled selected>-- Pilih Agama --</option>
+                  <option value="ISLAM">ISLAM</option>
+                  <option value="KHATOLIK">KHATOLIK</option>
+                  <option value="PROTESTAN">PROTESTAN</option>
+                  <option value="HINDU">HINDU</option>
+                  <option value="BUDHA">BUDHA</option>
+                  <option value="KONGHUCHU">KONGHUCHU</option>
+              </select>
+          </div>
+      </div>
+      <div class="field divider-row">
+          <label>Upload Akta Lahir <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_akta">
+              <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+              <input type="file" id="file_akta" accept="image/*,application/pdf" onchange="handleFile(this,'drop_akta')" required>
+          </div>
+      </div>
+      <div class="field divider-row">
+          <label>Upload Kartu Keluarga <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_kk">
+              <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+              <input type="file" id="file_kk" accept="image/*,application/pdf" onchange="handleFile(this,'drop_kk')" required>
+          </div>
+      </div>
+      <div class="grid2">
+          <div class="field">
+              <label>Domisili (Kecamatan) <span class="req">*</span></label>
+              <select id="domisili" required>
+                  <option value="" disabled selected>-- Pilih Kecamatan Domisili --</option>
+                  <option value="Kecamatan Wangi-Wangi">Kecamatan Wangi-Wangi</option>
+                  <option value="Kecamatan Wangi-Wangi Selatan">Kecamatan Wangi-Wangi Selatan</option>
+                  <option value="Kecamatan Kaledupa">Kecamatan Kaledupa</option>
+                  <option value="Kecamatan Kaledupa Selatan">Kecamatan Kaledupa Selatan</option>
+                  <option value="Kecamatan Tomia">Kecamatan Tomia</option>
+                  <option value="Kecamatan Tomia Timur">Kecamatan Tomia Timur</option>
+                  <option value="Kecamatan Binongko">Kecamatan Binongko</option>
+                  <option value="Kecamatan Togo Binongko">Kecamatan Togo Binongko</option>
+              </select>
+          </div>
+          <div class="field">
+              <label>Tujuan Tempat Kerja <span class="req">*</span></label>
+              <input type="text" id="tujuan_kerja" placeholder="Nama PT / cabang tujuan" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="form-section" id="sec-pendidikan" data-section="pendidikan">
+        <div class="sec-head">
+            <span class="sec-num">III</span>
+            <div>
+                <h2 class="sec-title">Riwayat Pendidikan & Ijazah</h2>
+                <p class="sec-hint">Lengkapi riwayat pendidikan formal dan non formal (jika ada).</p>
+            </div>
+        </div>
+
+        <div class="edu-subsection">
+          <h3 class="edu-subtitle">A. Pendidikan Formal</h3>
+          <p class="sec-hint" style="margin-bottom:14px;">Klik tombol di bawah untuk menambah jenjang pendidikan yang lebih tinggi secara berurutan. Salah menambah jenjang? Tekan tombol <b>Batalkan Jenjang</b> merah di jenjang paling bawah, tanpa perlu mengisi ulang data lain.</p>
+
+          <div class="divider-row" id="row-sd">
+            <div class="grid3">
+              <div class="field"><label>Sekolah Dasar Sederajat <span class="req">*</span></label><input type="text" id="sd_nama" placeholder="Nama sekolah SD" required></div>
+              <div class="field"><label>Tahun Lulus SD <span class="req">*</span></label><select class="year-select" id="sd_lulus" required><option value="" selected>-- Pilih Tahun --</option></select></div>
+              <div class="field">
+                <label>Ijazah SD <span style="color:var(--ink-soft); font-weight:400;">(opsional)</span></label>
+                <div class="file-drop" id="drop_sd">
+                  <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+                  <input type="file" id="file_ijazah_sd" accept="image/*,application/pdf" onchange="handleFile(this,'drop_sd')">
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label>Jurusan SD <span style="color:var(--ink-soft); font-weight:400;">(opsional, biasanya dikosongkan untuk SD)</span></label>
+              <input type="text" id="sd_jurusan" placeholder="Isi jika ada (mis. sekolah berbasis kejuruan)">
+            </div>
+          </div>
+
+          <div class="divider-row" id="row-smp" style="display:none;">
+            <div class="grid3">
+              <div class="field"><label>SMP Sederajat <span class="req">*</span></label><input type="text" id="smp_nama" placeholder="Nama sekolah SMP"></div>
+              <div class="field"><label>Tahun Lulus SMP <span class="req">*</span></label><select class="year-select" id="smp_lulus"><option value="" selected>-- Pilih Tahun --</option></select></div>
+              <div class="field">
+                <label>Ijazah SMP <span style="color:var(--ink-soft); font-weight:400;">(opsional)</span></label>
+                <div class="file-drop" id="drop_smp">
+                  <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+                  <input type="file" id="file_ijazah_smp" accept="image/*,application/pdf" onchange="handleFile(this,'drop_smp')">
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label>Jurusan SMP <span style="color:var(--ink-soft); font-weight:400;">(opsional, biasanya dikosongkan untuk SMP)</span></label>
+              <input type="text" id="smp_jurusan" placeholder="Isi jika ada (mis. sekolah berbasis kejuruan)">
+            </div>
+            <div class="edu-hapus-wrap">
+              <button type="button" class="btn-hapus-jenjang" data-level="2" onclick="hapusJenjangTerakhir()" aria-label="Batalkan jenjang SMP" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                Batalkan Jenjang SMP
+              </button>
+            </div>
+          </div>
+
+          <div class="divider-row" id="row-sma" style="display:none;">
+            <div class="grid3">
+              <div class="field"><label>SMA Sederajat <span class="req">*</span></label><input type="text" id="sma_nama" placeholder="Nama sekolah SMA"></div>
+              <div class="field"><label>Tahun Lulus SMA <span class="req">*</span></label><select class="year-select" id="sma_lulus"><option value="" selected>-- Pilih Tahun --</option></select></div>
+              <div class="field">
+                <label>Ijazah SMA <span style="color:var(--ink-soft); font-weight:400;">(opsional)</span></label>
+                <div class="file-drop" id="drop_sma">
+                  <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+                  <input type="file" id="file_ijazah_sma" accept="image/*,application/pdf" onchange="handleFile(this,'drop_sma')">
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label>Jurusan SMA <span class="req">*</span></label>
+              <input type="text" id="sma_jurusan" placeholder="Contoh: IPA, IPS, atau jurusan SMK">
+            </div>
+            <div class="edu-hapus-wrap">
+              <button type="button" class="btn-hapus-jenjang" data-level="3" onclick="hapusJenjangTerakhir()" aria-label="Batalkan jenjang SMA" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                Batalkan Jenjang SMA
+              </button>
+            </div>
+          </div>
+
+          <div id="row-pt" style="display:none;">
+            <div class="grid3">
+              <div class="field"><label>Perguruan Tinggi <span class="req">*</span></label><input type="text" id="pt_nama" placeholder="Nama universitas"></div>
+              <div class="field"><label>Tahun Lulus Perguruan Tinggi <span class="req">*</span></label><select class="year-select" id="pt_lulus"><option value="" selected>-- Pilih Tahun --</option></select></div>
+              <div class="field">
+                <label>Ijazah Perguruan Tinggi <span style="color:var(--ink-soft); font-weight:400;">(opsional)</span></label>
+                <div class="file-drop" id="drop_pt">
+                  <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+                  <input type="file" id="file_ijazah_pt" accept="image/*,application/pdf" onchange="handleFile(this,'drop_pt')">
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label>Jurusan/Program Studi <span class="req">*</span></label>
+              <input type="text" id="pt_jurusan" placeholder="Contoh: Manajemen, Teknik Informatika, dsb.">
+            </div>
+            <div class="edu-hapus-wrap">
+              <button type="button" class="btn-hapus-jenjang" data-level="4" onclick="hapusJenjangTerakhir()" aria-label="Batalkan jenjang Perguruan Tinggi" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                Batalkan Jenjang Perguruan Tinggi
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; text-align:left;">
+              <button type="button" id="btnTambahPendidikan" onclick="tambahJenjangPendidikan()" style="padding:10px 20px; background-color:#059669; color:#fff; border:none; border-radius:6px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,.05);">
+                  <svg style="width:18px; height:18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Tambah Pendidikan Berikutnya
+              </button>
+          </div>
+        </div>
+
+        <div class="edu-subsection" style="margin-top:28px; padding-top:24px; border-top:1px solid var(--blue-line);">
+          <h3 class="edu-subtitle">B. Pendidikan Non Formal (Pelatihan/Kursus)</h3>
+          <p class="sec-hint" style="margin-bottom:14px;">Isi jika pernah mengikuti pelatihan atau kursus. Maksimal <b>3 pelatihan</b> yang dapat dicatat pada sistem ini.</p>
+
+          <div id="nonformalList"></div>
+
+          <div style="margin-top:16px; text-align:left;">
+              <button type="button" id="btnTambahPelatihan" onclick="tambahPelatihan()" style="padding:10px 20px; background-color:#059669; color:#fff; border:none; border-radius:6px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 2px 4px rgba(0,0,0,.05);">
+                  <svg style="width:18px; height:18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Tambah Pelatihan/Kursus
+              </button>
+              <p class="sec-hint" id="pelatihanLimitNote" style="margin-top:8px;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section" id="sec-kontak" data-section="kontak">
+        <div class="sec-head">
+          <span class="sec-num">IV</span>
+          <div>
+            <h2 class="sec-title">Kontak & Pas Foto</h2>
+            <p class="sec-hint">Foto berlatar merah, sesuai ketentuan pas foto resmi.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="field">
+            <label>Kontak Aktif (WhatsApp) <span class="req">*</span></label>
+            <input type="text" id="kontak" placeholder="08xxxxxxxxxx" inputmode="tel" required>
+          </div>
+
+          <div class="field">
+            <label>Email Aktif <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="nama@email.com" required>
+          </div>
+
+          <div class="field">
+            <label>Unggah Pas Foto Berlatar Merah <span class="req">*</span> <span style="color:var(--red); font-weight:400; font-size:11px;">(maks 3MB)</span></label>
+
+            <div class="photo-source-buttons">
+              <button type="button" class="photo-source-btn" onclick="triggerFotoPicker('camera')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Ambil Foto (Kamera)
+              </button>
+              <button type="button" class="photo-source-btn" onclick="triggerFotoPicker('gallery')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                Pilih dari Galeri
+              </button>
+            </div>
+
+            <div class="file-drop" id="drop_foto" onclick="event.preventDefault();">
+              <div class="file-drop-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+                <span class="file-name" data-default="Belum ada foto dipilih">Belum ada foto dipilih</span>
+              </div>
+              <input type="file" id="file_foto" accept="image/*" class="visually-hidden-file" required>
+            </div>
+          </div>
+
+          <div class="field checkbox-row" style="padding-top:10px;">
+            <input type="checkbox" id="konfirmasi_fisik" value="Sanggup Membawa" required style="width:auto; margin-right:8px;">
+            <span>Saya bersedia menyediakan <b>2 lembar</b> pas foto berlatar belakang merah dan membawa berkas lengkap sesuai dengan yang diupload pada saat melakukan verifikasi sebelum cetak kartu AK-1. <span class="req">*</span></span>
+          </div>
+
+          <div class="field checkbox-row" style="padding-top:4px;">
+            <input type="checkbox" id="konfirmasi_privasi" required style="width:auto; margin-right:8px;">
+            <span>Saya menyetujui data pribadi yang saya isi (NIK, data keluarga, pendidikan, dan foto) digunakan oleh Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi <b>khusus untuk keperluan penerbitan kartu AK-1</b>, sesuai dengan Undang-Undang Pelindungan Data Pribadi. <span class="req">*</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section faq-section">
+        <div class="sec-head">
+          <span class="sec-num">?</span>
+          <div>
+            <h2 class="sec-title">Pertanyaan yang Sering Diajukan</h2>
+            <p class="sec-hint">Klik pertanyaan untuk melihat jawabannya.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Kenapa pas foto harus berlatar merah?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Pas foto berlatar merah adalah ketentuan standar untuk kartu AK-1 sesuai format yang berlaku di Dinas Koperasi, Usaha Menengah dan Tenaga Kerja. Latar warna lain berpotensi ditolak saat verifikasi berkas fisik.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Berapa lama proses verifikasi setelah mengisi formulir ini?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Setelah data terkirim, Anda akan mendapat nomor registrasi resmi. Verifikasi berkas fisik dan pencetakan kartu AK-1 dilakukan langsung di kantor Dinas Koperasi, Usaha Menengah dan Tenaga Kerja pada hari kerja, dengan membawa dokumen asli yang sesuai dengan yang diunggah.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Kapan kartu AK-1 boleh diperpanjang?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Kartu AK-1 berlaku selama <b>2 tahun</b> sejak tanggal terakhir diproses (baik pendaftaran baru maupun perpanjangan sebelumnya). Pengajuan perpanjangan baru bisa diproses setelah masa berlaku 2 tahun itu terlewati.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Kenapa pendaftaran tidak bisa dilakukan di akhir pekan atau hari libur?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Registrasi AK.1 hanya diproses pada hari kerja (Senin–Jumat, di luar hari libur nasional/cuti bersama) agar nomor registrasi dan penjadwalan verifikasi selaras dengan jam operasional kantor.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Jam berapa saja formulir ini bisa diisi dan dikirim?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Formulir hanya dapat dikirim pada pukul <b>08.00–16.00 WITA</b>, hari Senin–Jumat. Di luar jam tersebut, halaman akan otomatis terkunci meskipun harinya adalah hari kerja. Pengecekan jam memakai jam server (WITA), bukan jam di perangkat Anda, agar tetap akurat di mana pun Anda berada.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Apakah data yang saya isi tersimpan jika saya keluar dari halaman?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Ya. Isian formulir (kecuali berkas yang diunggah) disimpan otomatis di perangkat Anda selama proses pengisian, sehingga jika halaman tertutup tidak sengaja, data dapat dipulihkan saat Anda membuka kembali formulir ini di perangkat dan peramban yang sama. Berkas tetap perlu dipilih ulang.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            Apakah data pribadi saya aman?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a"><p>Data yang Anda isi (termasuk NIK, data keluarga, pendidikan, dan foto) hanya digunakan untuk keperluan penerbitan/perpanjangan kartu AK-1 oleh Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi, dan tidak dibagikan ke pihak lain di luar keperluan tersebut.</p></div>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-pct" id="progressPct">0% lengkap · 0 dari 4 bagian</p>
+        <button type="submit" id="submitBtn" class="stamp-btn" style="margin-top:16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Periksa & Kirim Data
+        </button>
+        <p id="loadingText" class="loading-text hidden">Sedang memproses & mengunggah berkas ke server, mohon tidak menutup halaman…</p>
+        <button type="button" class="draft-clear-btn" id="btnHapusDraftBaru" onclick="hapusDraftManual()">Hapus draf tersimpan & mulai dari awal</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="layout" id="modePerpanjanganWrap" style="display:none;">
+    <aside class="rail" id="desktopRailPerpanjangan">
+      <p class="rail-title">Status Berkas</p>
+      <a class="tab" data-target="sec-p-data">
+        <span class="stamp-badge"><span class="num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Data & Referensi Lama</span><br><span class="tab-sub">NIK & No. Reg Lama</span></span>
+      </a>
+      <a class="tab" data-target="sec-p-berkas">
+        <span class="stamp-badge"><span class="num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Berkas Terbaru</span><br><span class="tab-sub">KTP, Kartu Lama & Foto</span></span>
+      </a>
+      <a class="tab" data-target="sec-p-kontak">
+        <span class="stamp-badge"><span class="num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <span><span class="tab-label">Kontak</span><br><span class="tab-sub">Nomor HP & Email</span></span>
+      </a>
+    </aside>
+
+    <form id="perpanjanganForm" onsubmit="handlePerpanjanganSubmitClick(event)" novalidate>
+
+      <div class="form-section" id="sec-p-data" data-section-p="data">
+        <div class="sec-head">
+          <span class="sec-num">I</span>
+          <div>
+            <h2 class="sec-title">Data Pemohon & Referensi Kartu Lama</h2>
+            <p class="sec-hint">Isi sesuai data pada kartu AK-1 Anda sebelumnya.</p>
+          </div>
+        </div>
+        <div class="grid2 divider-row">
+          <div class="field">
+            <label>NIK (Nomor Induk Kependudukan) <span class="req">*</span></label>
+            <input type="text" id="p_nik" placeholder="16 Digit Angka NIK" required>
+            <div class="nik-status" id="pNikStatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/></svg><span id="pNikStatusText"></span></div>
+          </div>
+          <div class="field">
+            <label>Nama Lengkap sesuai KTP <span class="req">*</span></label>
+            <input type="text" id="p_nama" placeholder="Nama Lengkap Tanpa Singkatan" required>
+          </div>
+        </div>
+        <div class="grid2 divider-row">
+          <div class="field">
+            <label>No. Registrasi AK-1 Lama <span style="color:var(--ink-soft); font-weight:400;">(jika masih ingat/tertera di kartu)</span></label>
+            <input type="text" id="p_no_reg_lama" placeholder="Contoh: 741/183/VII/2026">
+          </div>
+          <div class="field">
+            <label>Alasan Perpanjangan <span class="req">*</span></label>
+            <select id="p_alasan" required>
+              <option value="" disabled selected>-- Pilih Alasan --</option>
+              <option value="Habis Masa Berlaku">Habis Masa Berlaku</option>
+              <option value="Kartu Hilang">Kartu Hilang</option>
+              <option value="Kartu Rusak">Kartu Rusak</option>
+              <option value="Perubahan Data">Perubahan Data (nama/domisili/tujuan kerja)</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label>Domisili (Kecamatan) <span class="req">*</span></label>
+            <select id="p_domisili" required>
+              <option value="" disabled selected>-- Pilih Kecamatan Domisili --</option>
+              <option value="Kecamatan Wangi-Wangi">Kecamatan Wangi-Wangi</option>
+              <option value="Kecamatan Wangi-Wangi Selatan">Kecamatan Wangi-Wangi Selatan</option>
+              <option value="Kecamatan Kaledupa">Kecamatan Kaledupa</option>
+              <option value="Kecamatan Kaledupa Selatan">Kecamatan Kaledupa Selatan</option>
+              <option value="Kecamatan Tomia">Kecamatan Tomia</option>
+              <option value="Kecamatan Tomia Timur">Kecamatan Tomia Timur</option>
+              <option value="Kecamatan Binongko">Kecamatan Binongko</option>
+              <option value="Kecamatan Togo Binongko">Kecamatan Togo Binongko</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tujuan Tempat Kerja Terbaru <span class="req">*</span></label>
+            <input type="text" id="p_tujuan_kerja" placeholder="Nama PT / cabang tujuan" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section" id="sec-p-berkas" data-section-p="berkas">
+        <div class="sec-head">
+          <span class="sec-num">II</span>
+          <div>
+            <h2 class="sec-title">Berkas Terbaru</h2>
+            <p class="sec-hint">Upload berkas versi terbaru — tidak perlu ijazah/akta/KK lagi untuk perpanjangan.</p>
+          </div>
+        </div>
+        <div class="field divider-row">
+          <label>Upload KTP Terbaru <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_p_ktp">
+            <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+            <input type="file" id="file_p_ktp" accept="image/*,application/pdf" onchange="handleFile(this,'drop_p_ktp')" required>
+          </div>
+        </div>
+        <div class="field divider-row">
+          <label>Upload Foto/Scan Kartu AK-1 Lama <span style="color:var(--ink-soft); font-weight:400;">(opsional — kosongkan jika kartu hilang)</span></label>
+          <div class="file-drop" id="drop_p_kartu_lama">
+            <div class="file-drop-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="file-name" data-default="Maks 3MB">Maks 3MB</span></div>
+            <input type="file" id="file_p_kartu_lama" accept="image/*,application/pdf" onchange="handleFile(this,'drop_p_kartu_lama')">
+          </div>
+        </div>
+        <div class="field">
+          <label>Unggah Pas Foto Berlatar Merah Terbaru <span class="req">*</span> <span style="color:var(--red); font-weight:400; font-size:11px;">(maks 3MB)</span></label>
+          <div class="photo-source-buttons">
+            <button type="button" class="photo-source-btn" onclick="triggerFotoPicker('camera','file_p_foto','drop_p_foto')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Ambil Foto (Kamera)
+            </button>
+            <button type="button" class="photo-source-btn" onclick="triggerFotoPicker('gallery','file_p_foto','drop_p_foto')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Pilih dari Galeri
+            </button>
+          </div>
+          <div class="file-drop" id="drop_p_foto" onclick="event.preventDefault();">
+            <div class="file-drop-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+              <span class="file-name" data-default="Belum ada foto dipilih">Belum ada foto dipilih</span>
+            </div>
+            <input type="file" id="file_p_foto" accept="image/*" class="visually-hidden-file" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section" id="sec-p-kontak" data-section-p="kontak">
+        <div class="sec-head">
+          <span class="sec-num">III</span>
+          <div>
+            <h2 class="sec-title">Kontak</h2>
+            <p class="sec-hint">Dipakai untuk menghubungi Anda terkait proses perpanjangan.</p>
+          </div>
+        </div>
+        <div class="grid2 divider-row">
+          <div class="field">
+            <label>Kontak Aktif (WhatsApp) <span class="req">*</span></label>
+            <input type="text" id="p_kontak" placeholder="08xxxxxxxxxx" inputmode="tel" required>
+          </div>
+          <div class="field">
+            <label>Email Aktif <span class="req">*</span></label>
+            <input type="email" id="p_email" placeholder="nama@email.com" required>
+          </div>
+        </div>
+        <div class="field checkbox-row">
+          <input type="checkbox" id="p_konfirmasi_fisik" value="Sanggup Membawa" required style="width:auto; margin-right:8px;">
+          <span>Saya bersedia menyediakan <b>2 lembar</b> pas foto berlatar belakang merah, membawa <b>kartu AK-1 lama (jika ada)</b>, dan berkas fisik sesuai yang diupload pada saat verifikasi sebelum cetak kartu AK-1. <span class="req">*</span></span>
+        </div>
+        <div class="field checkbox-row" style="padding-top:4px;">
+          <input type="checkbox" id="p_konfirmasi_privasi" required style="width:auto; margin-right:8px;">
+          <span>Saya menyetujui data pribadi yang saya isi digunakan oleh Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi <b>khusus untuk keperluan perpanjangan kartu AK-1</b>, sesuai dengan Undang-Undang Pelindungan Data Pribadi. <span class="req">*</span></span>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFillPerpanjangan"></div></div>
+        <p class="progress-pct" id="progressPctPerpanjangan">0% lengkap · 0 dari 3 bagian</p>
+        <button type="submit" id="submitBtnPerpanjangan" class="stamp-btn" style="margin-top:16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 1 2.64 6.36M3 12v6m0-6h6"/></svg>
+          Periksa & Kirim Pengajuan Perpanjangan
+        </button>
+        <p id="loadingTextPerpanjangan" class="loading-text hidden">Sedang memproses & mengunggah berkas ke server, mohon tidak menutup halaman…</p>
+        <button type="button" class="draft-clear-btn" id="btnHapusDraftPerpanjangan" onclick="hapusDraftPerpanjanganManual()">Hapus draf tersimpan & mulai dari awal</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Tentang Instansi</h4>
+      <p><strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</strong><br>Pemerintah Kabupaten Wakatobi</p>
+      <p>Jl. Poros Liya, Desa Liya One Melangka, Kecamatan Wangi-Wangi Selatan, Kabupaten Wakatobi, Sulawesi Tenggara</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontak Layanan</h4>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0821-9746-2749 (WhatsApp Admin)</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        <span>dinkopukmnaker@wakatobikab.go.id</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>Senin–Jumat, 08.00–16.00 WITA</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <div class="footer-social">
+        <a href="https://wa.me/6282197462749" target="_blank">🟢 WhatsApp Admin</a>
+        <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank">📸 Instagram</a>
+        <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank">🔵 Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="footerYear"></span> <strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi</strong>. Seluruh hak cipta dilindungi.
+  </div>
+</footer>
+
+<div class="permanent-notification-wrapper" id="permanentNotification" role="dialog" aria-modal="true" aria-labelledby="notifSuccessTitle">
+  <button type="button" class="close-x-btn" id="btnTutupNotifikasiX" onclick="tutupNotifikasi()" aria-label="Tutup notifikasi">&times;</button>
+
+  <div class="info-box">
+    <div class="notif-success-head">
+      <span class="notif-success-icon">✅</span>
+      <p class="notif-success-title" id="notifSuccessTitle">Data Berhasil Terkirim!</p>
+      <p class="notif-success-sub" id="notifSuccessSub">Registrasi AK.1 Anda telah kami terima.</p>
+      <p class="notif-success-sub" style="margin-top:8px; font-weight:800; color:var(--blue-deep); font-size:14px;">Nomor Registrasi Resmi: <span id="finalNoReg">-</span></p>
+    </div>
+
+    <div id="buktiCard">
+      <div class="bukti-head">
+        <div>
+          <strong>Bukti Registrasi AK.1</strong>
+          <span id="buktiNamaTampil">Dinas Koperasi, Usaha Kecil Menengah & Tenaga Kerja Kabupaten Wakatobi</span>
+        </div>
+      </div>
+      <div id="buktiQr"></div>
+      <p style="text-align:center; font-size:11px; color:var(--ink-soft); margin:0;">Tunjukkan QR ini atau nomor registrasi saat verifikasi berkas.</p>
+    </div>
+
+    <div class="bukti-actions">
+      <button type="button" class="btn-bukti" onclick="unduhBuktiSebagaiGambar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        Unduh Bukti (Gambar)
+      </button>
+      <button type="button" class="btn-bukti whatsapp-share" onclick="bagikanBuktiWhatsapp()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+        Bagikan via WhatsApp
+      </button>
+    </div>
+
+    <p class="instruction-text" style="margin-top:14px;">
+      📸 Anda juga bisa <strong>screenshot halaman ini</strong> dan mengirimkannya ke kontak admin kami di bawah ini:
+    </p>
+
+    <div class="social-links">
+      <a href="https://wa.me/6282197462749?text=Halo%20Admin,%20saya%20ingin%20mengirimkan%20bukti%20registrasi%20AK.1" target="_blank" class="btn-link whatsapp">
+        🟢 WhatsApp Admin
+      </a>
+      <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank" class="btn-link instagram">
+        📸 Instagram
+      </a>
+      <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank" class="btn-link facebook">
+        🔵 Facebook
+      </a>
+    </div>
+    <p class="skm-pending-note" id="skmPendingNote">📝 Mohon isi <b>Survei Kepuasan Masyarakat</b> yang sedang tampil terlebih dahulu untuk menutup notifikasi ini.</p>
+    <button type="button" class="btn-ok" id="btnTutupNotifikasiOk" onclick="tutupNotifikasi()">Selesai</button>
+  </div>
+</div>
+
+<div class="stamp-overlay" id="stampOverlay">
+  <div class="stamp-graphic">
+    <strong id="stampOverlayTitle">BERKAS DITERIMA</strong>
+    <span>AK.1 — DINAS KOPERASI, USAHA KECIL MENENGAH DAN TENAGA KERJA</span>
+    <small id="stampDate"></small>
+  </div>
+</div>
+
+<div class="modal-overlay" id="filePreviewModal" role="dialog" aria-modal="true" aria-labelledby="filePreviewTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="filePreviewTitle">Pratinjau Berkas</h3>
+      <button type="button" class="modal-close" onclick="closeFilePreview()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body" id="filePreviewBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="reviewModalTitle">Periksa Kembali Data Anda</h3>
+      <button type="button" class="modal-close" onclick="closeReviewModal()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body" id="reviewBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="reviewModalPerpanjangan" role="dialog" aria-modal="true" aria-labelledby="reviewModalPerpanjanganTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="reviewModalPerpanjanganTitle">Periksa Kembali Data Perpanjangan</h3>
+      <button type="button" class="modal-close" onclick="closeReviewModalPerpanjangan()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body" id="reviewBodyPerpanjangan"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="dupModal" role="dialog" aria-modal="true" aria-labelledby="dupModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="dupModalTitle">Info Pengajuan</h3>
+      <button type="button" class="modal-close" onclick="closeDupModal()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body dup-box">
+      <div class="dup-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      </div>
+      <p id="dupMessage" style="color:var(--ink); font-size:13.5px; line-height:1.6;"></p>
+      <div class="dup-noreg" id="dupNoReg">-</div>
+      <p style="font-size:12px; color:var(--ink-soft);">Jika ini bukan kesalahan atau Anda memang perlu mendaftar ulang, silakan hubungi admin Dinas Koperasi, Usaha Menengah dan Tenaga Kerja.</p>
+      <a class="day-gate-wa" style="margin-top:10px;" href="https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20soal%20status%20pendaftaran%20AK.1%20saya" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+        Hubungi Admin via WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="skmModal" role="dialog" aria-modal="true" aria-labelledby="skmModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="skmModalTitle">📝 Survei Kepuasan Masyarakat (SKM)</h3>
+    </div>
+    <div class="modal-body">
+      <p class="sec-hint" id="skmIntro" style="margin-bottom:16px; line-height:1.6;">
+        Sebelum menutup notifikasi, mohon luangkan waktu sebentar untuk menilai layanan AK-1 yang baru saja Anda gunakan
+        (No. Registrasi <span class="skm-intro-noreg" id="skmNoRegTampil">-</span>). Survei ini mengikuti 9 unsur pelayanan
+        publik sesuai Permenpan RB No. 14 Tahun 2017, dan sangat membantu kami mengevaluasi & meningkatkan kualitas layanan.
+      </p>
+      <div id="skmUnsurList"><!-- 9 blok pertanyaan dirender otomatis oleh JS --></div>
+      <div class="field" style="margin-top:6px;">
+        <label>Saran / Masukan <span style="color:var(--ink-soft); font-weight:400;">(opsional)</span></label>
+        <textarea id="skmSaran" rows="3" placeholder="Tulis saran, masukan, atau keluhan Anda di sini (opsional)" style="width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:7px; background:#F9FBFD; font-family:'Inter',sans-serif; font-size:14px; color:var(--ink); resize:vertical;"></textarea>
+      </div>
+      <button type="button" class="btn-confirm-review" style="width:100%; margin-top:18px;" id="btnKirimSkm" onclick="kirimSurveiSkm()">Kirim Penilaian</button>
+      <p id="skmLoadingText" class="loading-text hidden" style="text-align:center;">Mengirim penilaian Anda, mohon tunggu…</p>
+      <button type="button" class="wiz-btn kembali" id="btnBatalSkm" style="display:none; width:100%; margin-top:10px;" onclick="batalkanSurveiPra()">‹ Kembali ke formulir</button>
+    </div>
+  </div>
+</div>
+
+<a class="fab-wa" href="https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20AK.1" target="_blank" aria-label="Hubungi Admin via WhatsApp" title="Hubungi Admin via WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.08-1.32A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.14c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.83-.12-.42-.11-.96-.3-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+</a>
+
+<a class="fab-menu" href="index.html#menu" aria-label="Menu Layanan" title="Menu Layanan">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9h8M8 13h5"/></svg>
+</a>
+
+<button type="button" class="fab-survei" id="fabSurvei" onclick="bukaKembaliSurveiTertunda()" aria-label="Isi Survei Kepuasan (wajib)" title="Isi Survei Kepuasan (wajib)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+  <span class="fab-survei-text">Isi Survei</span>
+</button>
+
+<!-- ===== Kode JavaScript, dimuat berurutan (urutan jangan diubah) ===== -->
+<script src="js/pwa.js"></script>
+<script src="js/init.js"></script>
+<script src="js/api.js"></script>
+<script src="js/foto.js"></script>
+<script src="js/pendidikan.js"></script>
+<script src="js/payload.js"></script>
+<script src="js/progres.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/kirim-form.js"></script>
+<script src="js/survei.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/jam-layanan.js"></script>
+<script src="js/popup-menu.js"></script>
+<script src="js/validasi.js"></script>
+<script src="js/wizard.js"></script>
+<script src="js/kolom.js"></script>
+<script src="js/berkas-ui.js"></script>
+<script src="js/draft.js"></script>
+<script src="js/ui-umum.js"></script>
+<script src="js/nik.js"></script>
+<script src="js/review.js"></script>
+<script src="js/bukti.js"></script>
+<script src="js/a11y.js"></script>
+<script src="js/suara.js"></script>
+<script src="js/mode-url.js"></script>
+<script src="js/spanduk.js"></script>
+
+<script src="js/acara-data.js" defer></script>
+<script src="js/acara.js" defer></script>
+</body>
+</html>
