@@ -29,6 +29,7 @@
     var lencana = it.segera ? '<span class="bd-badge">Segera hadir</span>' : (it.baru ? '<span class="bd-badge bd-baru">Baru</span>' : '');
     var isi = '<span class="bd-ic bd-ic-' + esc(it.ikon) + '">' + (IKON[it.ikon] || IKON.dokumen) + '</span>' +
       '<span class="bd-tx"><span class="bd-t">' + esc(it.judul) + lencana + '</span><span class="bd-s">' + esc(it.ket) + '</span></span>';
+    if (gaya === 'utama') isi += '<span class="bd-wm" aria-hidden="true">' + (IKON[it.ikon] || IKON.dokumen) + '</span><span class="bd-go" aria-hidden="true">&rarr;</span>';
     if (it.segera) return '<div class="' + kelas + '" aria-disabled="true">' + isi + '</div>';
     return '<a class="' + kelas + '" href="' + esc(it.href) + '"' + (it.luar ? ' target="_blank" rel="noopener"' : '') + '>' + isi + '</a>';
   }
