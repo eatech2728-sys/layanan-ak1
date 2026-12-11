@@ -1,0 +1,61 @@
+/* ==============================================================
+   Animasi pembuka PORTAL BIDANG KETENAGAKERJAAN (index.html)
+   Tema: fajar di laut Wakatobi, empat pulau, perahu berlayar.
+   Hanya CSS (tanpa audio). Kode penutup: js/intro-bidang.js
+   Lama animasi: ubah DURASI_MS di js/intro-bidang.js
+   ============================================================== */
+.ib{position:fixed;inset:0;z-index:100001;overflow:hidden;font-family:'Inter',system-ui,sans-serif;
+  background:linear-gradient(180deg,#FFF6DF 0%,#FFE0AE 30%,#FFC796 47%,#8BDCD2 60%,#14A3AE 78%,#0A6E86 100%);
+  transition:opacity .6s ease,transform .6s ease}
+.ib.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
+.ib *{box-sizing:border-box}
+
+.ib-rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.34) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);
+  animation:ibFadeIn 1.6s ease .5s both,ibSpin 60s linear infinite;transform-origin:50% 50%}
+.ib-sunpos{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}
+
+.ib-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
+.ib-sun{animation:ibSun 2.4s cubic-bezier(.2,.8,.2,1) .2s both}
+.ib-isl{animation:ibIsl .9s cubic-bezier(.2,.9,.25,1.15) both;transform-box:fill-box;transform-origin:50% 100%}
+.ib-isl.i1{animation-delay:1.5s}.ib-isl.i2{animation-delay:1.8s}.ib-isl.i3{animation-delay:2.1s}.ib-isl.i4{animation-delay:2.4s}
+.ib-lbl{font:700 9.5px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:#0B3A57;animation:ibFadeIn .6s ease both}
+.ib-lbl.l1{animation-delay:1.9s}.ib-lbl.l2{animation-delay:2.2s}.ib-lbl.l3{animation-delay:2.5s}.ib-lbl.l4{animation-delay:2.8s}
+.ib-wave{animation:ibGeser 9s linear infinite}
+.ib-wave.w2{animation-duration:7s;animation-direction:reverse}.ib-wave.w3{animation-duration:11s}.ib-wave.w4{animation-duration:8s;animation-direction:reverse}
+.ib-glint{animation:ibKilau 2.4s ease-in-out infinite}
+.ib-glint.g2{animation-delay:.6s}.ib-glint.g3{animation-delay:1.2s}.ib-glint.g4{animation-delay:1.8s}
+.ib-boat{animation:ibLayar 6.4s cubic-bezier(.3,.1,.5,1) 1.6s both}
+.ib-boat-in{animation:ibApung 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.ib-bird{animation:ibBurung 7s linear 1.2s both}
+.ib-bird.b2{animation-delay:2.2s;animation-duration:8s}
+
+.ib-tx{position:absolute;left:0;right:0;top:11%;padding:0 22px;text-align:center;color:#0B2A4A}
+.ib-kick{margin:0 0 12px;font:700 11px 'Space Mono',monospace;letter-spacing:.26em;text-transform:uppercase;color:#7A4A12;animation:ibNaik .8s ease .5s both}
+.ib-title{margin:0;font-family:'Space Grotesk','Inter',sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.01em;
+  font-size:clamp(34px,10.4vw,64px);color:#0B2A4A;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.ib-title span{display:block;animation:ibNaik .9s cubic-bezier(.2,.9,.25,1.1) both}
+.ib-title span:nth-child(1){animation-delay:.9s}.ib-title span:nth-child(2){animation-delay:1.15s;color:#0A5F7A}
+.ib-sub{margin:14px auto 0;max-width:30ch;font-size:clamp(14px,3.8vw,17px);line-height:1.45;color:#3A2A14;animation:ibNaik .8s ease 2.7s both}
+.ib-sub b{color:#0A5F7A}
+
+.ib-ctrl{position:absolute;top:14px;right:14px;z-index:5}
+.ib-skip{border:1.5px solid rgba(11,42,74,.35);background:rgba(255,255,255,.55);color:#0B2A4A;font:700 13px 'Inter',sans-serif;
+  padding:8px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ib-skip:hover{background:rgba(255,255,255,.85)}
+.ib-skip:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+.ib-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#FFC93C,#FF8F5B);transform-origin:0 50%;animation:ibBar var(--ib-dur,6.2s) linear both}
+
+@keyframes ibSun{from{transform:translateY(120px);opacity:.2}to{transform:translateY(0);opacity:1}}
+@keyframes ibIsl{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+@keyframes ibFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes ibNaik{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ibGeser{from{transform:translateX(0)}to{transform:translateX(-400px)}}
+@keyframes ibKilau{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes ibLayar{from{transform:translateX(-90px)}to{transform:translateX(520px)}}
+@keyframes ibApung{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes ibBurung{from{transform:translate(-40px,0)}to{transform:translate(460px,-30px)}}
+@keyframes ibSpin{to{transform:rotate(360deg)}}
+@keyframes ibBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ib *,.ib{animation:none!important}.ib-boat{transform:translateX(200px)}}
