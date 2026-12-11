@@ -62,6 +62,7 @@
     font-size:clamp(38px,9vw,72px); letter-spacing:.04em; line-height:1.05; text-transform:uppercase;
     display:flex; flex-wrap:wrap; justify-content:center; gap:0 .28em;
   }
+  .ia-title.ia-panjang{font-size:clamp(26px,7.4vw,64px);letter-spacing:.02em}
   .ia-word{display:inline-flex;}
   .ia-letter{
     display:inline-block; opacity:0; transform:translateY(40px) rotateX(-70deg); filter:blur(8px);
