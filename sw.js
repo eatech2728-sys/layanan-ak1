@@ -26,7 +26,7 @@
  * =====================================================================
  */
 
-const CACHE_NAME = 'ak1-wakatobi-v34';
+const CACHE_NAME = 'ak1-wakatobi-v36';
 
 // Sesuaikan daftar ini dengan nama file HTML utama Anda yang
 // sebenarnya di server (path relatif terhadap lokasi sw.js ini).
@@ -63,10 +63,12 @@ const ASSETS_TO_CACHE = [
   './css/status-survei.css',
   './css/suara.css',
   './css/intro.css',
+  './css/intro-bidang.css',
   './css/portal.css',
   './css/statistik.css',
   // --- JavaScript (formulir: daftar.html, beranda: index.html) ---
   './js/intro.js',
+  './js/intro-bidang.js',
   './js/pwa.js',
   './js/init.js',
   './js/api.js',
