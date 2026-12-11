@@ -55,9 +55,10 @@ body.beranda .topbar,body.beranda .letterhead-block,body.beranda .letterhead-rul
 
 /* layanan utama: besar dan berwarna */
 .bd-tile.bd-biru{background:linear-gradient(140deg,#0A2E52,#0A5FA8);border:0;color:#fff}
+.bd-tile.bd-ungu{background:linear-gradient(140deg,#3B0764,#6D28A8);border:0;color:#fff}
 .bd-tile.bd-teal{background:linear-gradient(140deg,#0B6E7A,#0FA3B1);border:0;color:#fff}
-.bd-biru .bd-ic,.bd-teal .bd-ic{background:rgba(255,255,255,.2);color:#fff}
-.bd-biru .bd-s{color:#D3E6F8}.bd-teal .bd-s{color:#D8F4F6}
+.bd-biru .bd-ic,.bd-teal .bd-ic,.bd-ungu .bd-ic{background:rgba(255,255,255,.2);color:#fff}
+.bd-ungu .bd-s{color:#E9D8F8}.bd-biru .bd-s{color:#D3E6F8}.bd-teal .bd-s{color:#D8F4F6}
 @media (max-width:699px){
   .bd-utama .bd-tile{flex-direction:row;align-items:center;gap:14px;min-height:88px}
 }
@@ -91,3 +92,8 @@ body.beranda .topbar,body.beranda .letterhead-block,body.beranda .letterhead-rul
 /* ikon WhatsApp tetap hijau */
 .bd-tile .bd-ic.bd-ic-whatsapp{background:#e3f8ea;color:#25D366}
 @media (prefers-color-scheme:dark){.bd-tile .bd-ic.bd-ic-whatsapp{background:rgba(37,211,102,.18);color:#25D366}}
+
+/* tautan naik ke portal bidang (di ak1.html) */
+.bd-up{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:700;color:var(--bd-icc);text-decoration:none}
+.bd-up:hover{text-decoration:underline}
+.bd-tile.bd-segera.bd-teal,.bd-tile.bd-segera.bd-biru,.bd-tile.bd-segera.bd-ungu{background:linear-gradient(140deg,#5B7285,#7E96A8);opacity:.8}
