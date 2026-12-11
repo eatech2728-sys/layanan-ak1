@@ -40,7 +40,7 @@
 .ib-sub{margin:14px auto 0;max-width:30ch;font-size:clamp(14px,3.8vw,17px);line-height:1.45;color:#3A2A14;animation:ibNaik .8s ease 2.7s both}
 .ib-sub b{color:#0A5F7A}
 
-.ib-ctrl{position:absolute;top:14px;right:14px;z-index:5}
+.ib-ctrl{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:8px}
 .ib-skip{border:1.5px solid rgba(11,42,74,.35);background:rgba(255,255,255,.55);color:#0B2A4A;font:700 13px 'Inter',sans-serif;
   padding:8px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ib-skip:hover{background:rgba(255,255,255,.85)}
@@ -59,3 +59,10 @@
 @keyframes ibSpin{to{transform:rotate(360deg)}}
 @keyframes ibBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.ib *,.ib{animation:none!important}.ib-boat{transform:translateX(200px)}}
+
+.ib-mute{display:inline-flex;align-items:center;gap:6px}
+.ib-mute .ib-x{display:none}.ib-mute.mati .ib-x{display:inline}.ib-mute.mati .ib-gel{display:none}
+.ib-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;padding:7px 16px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.7);color:#0B2A4A;font:600 12.5px 'Inter',sans-serif;opacity:0;pointer-events:none;transition:opacity .5s}
+.ib-hint.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.ib-hint{display:none}}
