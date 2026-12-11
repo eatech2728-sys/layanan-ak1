@@ -141,11 +141,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
 
   // coba langsung (berhasil bila peramban mengizinkan); bila tidak, tampilkan petunjuk
-  var reduce = false;
-  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (!reduce) {
-    mulaiAudio();
-    if (!audioJalan && petunjuk) setTimeout(function () { if (!audioJalan && !selesai) petunjuk.classList.add('show'); }, 600);
-  } else if (tombolSuara) { tombolSuara.hidden = true; }
-  setTimeout(tutup, reduce ? 1500 : DURASI_MS);
+  // Catatan: pengaturan "kurangi gerakan" sistem TIDAK lagi mempersingkat intro (banyak laptop Windows menyalakannya tanpa disadari).
+  mulaiAudio(false);
+  if (!audioJalan && petunjuk) setTimeout(function () { if (!audioJalan && !selesai) petunjuk.classList.add('show'); }, 600);
+  setTimeout(tutup, DURASI_MS);
 })();
