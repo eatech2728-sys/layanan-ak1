@@ -7,8 +7,8 @@
 // pengunjung mengetuk layar, jadi suara mulai pada ketukan pertama.
 // ==============================================================
 (function () {
-  var DURASI_MS = 6200;
-  var VOLUME = 1.0;                  // volume keseluruhan (sudah dirancang pelan; turunkan bila terasa keras)
+  var DURASI_MS = 8000;
+  var VOLUME = 2.2;                  // volume keseluruhan (lembut; turunkan bila terasa keras, naikkan bila kurang jelas)
   var el = document.getElementById('introBidang');
   if (!el) return;
 
