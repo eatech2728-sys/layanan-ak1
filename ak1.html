@@ -2,6 +2,16 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<!-- Animasi pembuka AK-1: tampil saat halaman dibuka langsung (tautan/QR/refresh); dilewati bila datang dari halaman lain situs ini. -->
+<script>
+(function(){try{
+  var t='navigate';
+  try{var n=performance.getEntriesByType('navigation')[0];if(n)t=n.type;}catch(e){}
+  var dalam=false;
+  try{dalam=!!document.referrer&&new URL(document.referrer).host===location.host;}catch(e){}
+  if(t==='back_forward'||(dalam&&t!=='reload'))window.__tanpaIntro=true;
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Layanan AK-1 Wakatobi — Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</title>
 <meta name="description" content="Layanan daring AK-1 Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi: pendaftaran dan perpanjangan kartu AK-1, cek status, panduan, dan statistik.">
@@ -28,10 +38,55 @@
 <link rel="stylesheet" href="css/feedback.css">
 <link rel="stylesheet" href="css/fab.css">
 <link rel="stylesheet" href="css/gelap.css">
+<link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/acara.css">
 <link rel="stylesheet" href="css/beranda.css">
 </head>
 <body class="beranda" data-halaman="ak1">
+
+<!-- ===== Animasi pembuka (gaya: css/intro.css, kode: js/intro.js) ===== -->
+<div class="intro-ak1" id="introAk1" role="dialog" aria-label="Animasi pembuka Layanan AK1">
+  <div class="ia-controls">
+    <button type="button" class="ia-btn" id="iaMute" aria-label="Matikan suara">
+      <svg id="iaMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <span id="iaMuteText">Suara</span>
+    </button>
+    <button type="button" class="ia-btn" id="iaSkip">Lewati ›</button>
+  </div>
+
+  <div class="ia-card-wrap" aria-hidden="true">
+    <svg viewBox="0 0 200 128">
+      <rect class="ia-card-fill" x="2" y="2" width="196" height="124" rx="14"/>
+      <rect class="ia-card-body" x="2" y="2" width="196" height="124" rx="14"/>
+      <rect x="2" y="2" width="196" height="30" rx="14" fill="#0C7EBE" class="ia-card-fill"/>
+      <circle class="ia-card-photo" cx="48" cy="76" r="25" stroke="#0A2E52" stroke-width="2"/>
+      <circle class="ia-card-photo" cx="48" cy="70" r="8" fill="#0A2E52"/>
+      <path class="ia-card-photo" d="M32 94c3-10 9-14 16-14s13 4 16 14" fill="#0A2E52"/>
+      <line class="ia-card-line l1" x1="92" y1="62" x2="170" y2="62"/>
+      <line class="ia-card-line l2" x1="92" y1="78" x2="156" y2="78"/>
+      <line class="ia-card-line l3" x1="92" y1="94" x2="164" y2="94"/>
+      <text x="14" y="22" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="13" fill="#fff" opacity=".95">KARTU AK-1</text>
+      <circle class="ia-card-badge" cx="176" cy="28" r="14"/>
+      <path class="ia-card-check" d="M169 28l5 5 9-10"/>
+    </svg>
+  </div>
+
+  <p class="ia-kicker">Pemerintah Kabupaten Wakatobi</p>
+  <h1 class="ia-title" id="iaTitle" aria-label="Layanan AK1"></h1>
+  <div class="ia-underline"></div>
+  <p class="ia-caption">Langkah awal menuju <b>karier impian</b> dimulai di sini!</p>
+
+  <div class="ia-hint" id="iaHint">🔊 Ketuk layar untuk menyalakan suara</div>
+
+  <div class="ia-waves" aria-hidden="true">
+    <svg class="ia-wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#139AC7"/></svg>
+    <svg class="ia-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 Q150 35 300 70 T600 70 T900 70 T1200 70 V120 H0Z" fill="#0A2E52"/></svg>
+  </div>
+  <div class="ia-progress" id="iaProgress"></div>
+</div>
+<script>if(window.__tanpaIntro){var e=document.getElementById("introAk1");if(e)e.remove();}</script>
+<script src="js/intro.js"></script>
+
 
 
 <div class="offline-banner" id="offlineBanner">⚠️ Koneksi internet terputus. Data yang sudah diisi tetap tersimpan otomatis di perangkat ini.</div>
