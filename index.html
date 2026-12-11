@@ -39,55 +39,54 @@
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/feedback.css">
 <link rel="stylesheet" href="css/fab.css">
-<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/intro-bidang.css">
 <link rel="stylesheet" href="css/gelap.css">
 <link rel="stylesheet" href="css/acara.css">
 <link rel="stylesheet" href="css/beranda.css">
 </head>
 <body class="beranda" data-halaman="portal">
 
-<!-- ===== Animasi pembuka (gaya: css/intro.css, kode: js/intro.js) ===== -->
-<div class="intro-ak1" id="introAk1" role="dialog" aria-label="Animasi pembuka Layanan AK1">
-  <div class="ia-controls">
-    <button type="button" class="ia-btn" id="iaMute" aria-label="Matikan suara">
-      <svg id="iaMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      <span id="iaMuteText">Suara</span>
-    </button>
-    <button type="button" class="ia-btn" id="iaSkip">Lewati ›</button>
+<!-- ===== Animasi pembuka Portal Bidang (gaya: css/intro-bidang.css, kode: js/intro-bidang.js) ===== -->
+<div class="ib" id="introBidang" role="dialog" aria-label="Animasi pembuka Layanan Bidang Ketenagakerjaan">
+  <div class="ib-rays" aria-hidden="true"></div>
+  <svg class="ib-scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="ibGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF2B8" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD36B" stop-opacity=".5"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ibSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE48A"/><stop offset="1" stop-color="#FF9F5A"/></linearGradient>
+    </defs>
+    <g class="ib-sun">
+      <circle cx="200" cy="470" r="150" fill="url(#ibGlow)"/>
+      <circle cx="200" cy="456" r="58" fill="url(#ibSun)"/>
+    </g>
+    <g class="ib-bird" fill="none" stroke="#6B4A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M40 330l9-6 9 6"/><path d="M70 316l7-5 7 5"/></g>
+    <g class="ib-bird b2" fill="none" stroke="#6B4A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"><path d="M20 372l8-5 8 5"/></g>
+    <!-- empat pulau: Wangi-Wangi, Kaledupa, Tomia, Binongko -->
+    <path class="ib-isl i1" d="M18 480Q40 440 82 436Q120 436 138 480Z" fill="#0F6F7C"/>
+    <path class="ib-isl i2" d="M118 480Q140 452 170 450Q200 450 214 480Z" fill="#127F89"/>
+    <path class="ib-isl i3" d="M206 480Q232 446 266 446Q292 450 304 480Z" fill="#0F6F7C"/>
+    <path class="ib-isl i4" d="M290 480Q316 448 346 446Q374 448 392 480Z" fill="#127F89"/>
+    <g text-anchor="middle"><text class="ib-lbl l1" x="78" y="428">Wangi-Wangi</text><text class="ib-lbl l2" x="166" y="442">Kaledupa</text><text class="ib-lbl l3" x="262" y="438">Tomia</text><text class="ib-lbl l4" x="342" y="438">Binongko</text></g>
+    <rect x="0" y="478" width="400" height="330" fill="#35BDB5"/>
+    <!-- kilau matahari di laut -->
+    <g fill="#FFF3C4"><ellipse class="ib-glint" cx="200" cy="492" rx="46" ry="2.4"/><ellipse class="ib-glint g2" cx="200" cy="504" rx="30" ry="2"/><ellipse class="ib-glint g3" cx="198" cy="518" rx="18" ry="1.8"/><ellipse class="ib-glint g4" cx="204" cy="534" rx="9" ry="1.5"/></g>
+    <g class="ib-boat"><g transform="translate(0,478)"><g class="ib-boat-in">
+      <path d="M0 0h54l-8 11H8z" fill="#7A3E12"/><path d="M26 -2V-56l26 52z" fill="#fff"/><path d="M22 -2V-38L4 -2z" fill="#FFC93C"/><path d="M26 -58l9 4-9 4z" fill="#E4572E"/>
+    </g></g></g>
+    <g class="ib-wave w1"><path d="M0 510Q50 496 100 510T200 510T300 510T400 510T500 510T600 510T700 510T800 510V800H0Z" fill="#1AA9AE" fill-opacity=".9"/></g>
+    <g class="ib-wave w2"><path d="M0 560Q50 544 100 560T200 560T300 560T400 560T500 560T600 560T700 560T800 560V800H0Z" fill="#0E8CA0" fill-opacity=".95"/></g>
+    <g class="ib-wave w3"><path d="M0 620Q50 602 100 620T200 620T300 620T400 620T500 620T600 620T700 620T800 620V800H0Z" fill="#0A6E86"/></g>
+    <g class="ib-wave w4"><path d="M0 690Q50 674 100 690T200 690T300 690T400 690T500 690T600 690T700 690T800 690V800H0Z" fill="#075672"/></g>
+  </svg>
+  <div class="ib-tx">
+    <p class="ib-kick">Pemerintah Kabupaten Wakatobi</p>
+    <h1 class="ib-title" aria-label="Layanan Bidang Ketenagakerjaan"><span>Layanan Bidang</span><span>Ketenagakerjaan</span></h1>
+    <p class="ib-sub">Kartu kuning, pelatihan kerja, dan layanan lainnya dalam <b>satu pintu</b>.</p>
   </div>
-
-  <div class="ia-card-wrap" aria-hidden="true">
-    <svg viewBox="0 0 200 128">
-      <rect class="ia-card-fill" x="2" y="2" width="196" height="124" rx="14"/>
-      <rect class="ia-card-body" x="2" y="2" width="196" height="124" rx="14"/>
-      <rect x="2" y="2" width="196" height="30" rx="14" fill="#0C7EBE" class="ia-card-fill"/>
-      <circle class="ia-card-photo" cx="48" cy="76" r="25" stroke="#0A2E52" stroke-width="2"/>
-      <circle class="ia-card-photo" cx="48" cy="70" r="8" fill="#0A2E52"/>
-      <path class="ia-card-photo" d="M32 94c3-10 9-14 16-14s13 4 16 14" fill="#0A2E52"/>
-      <line class="ia-card-line l1" x1="92" y1="62" x2="170" y2="62"/>
-      <line class="ia-card-line l2" x1="92" y1="78" x2="156" y2="78"/>
-      <line class="ia-card-line l3" x1="92" y1="94" x2="164" y2="94"/>
-      <text x="14" y="22" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="13" fill="#fff" opacity=".95">KARTU AK-1</text>
-      <circle class="ia-card-badge" cx="176" cy="28" r="14"/>
-      <path class="ia-card-check" d="M169 28l5 5 9-10"/>
-    </svg>
-  </div>
-
-  <p class="ia-kicker">Pemerintah Kabupaten Wakatobi</p>
-  <h1 class="ia-title" id="iaTitle" aria-label="Layanan AK1"></h1>
-  <div class="ia-underline"></div>
-  <p class="ia-caption">Langkah awal menuju <b>karier impian</b> dimulai di sini!</p>
-
-  <div class="ia-hint" id="iaHint">🔊 Ketuk layar untuk menyalakan suara</div>
-
-  <div class="ia-waves" aria-hidden="true">
-    <svg class="ia-wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#139AC7"/></svg>
-    <svg class="ia-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 Q150 35 300 70 T600 70 T900 70 T1200 70 V120 H0Z" fill="#0A2E52"/></svg>
-  </div>
-  <div class="ia-progress" id="iaProgress"></div>
+  <div class="ib-ctrl"><button type="button" class="ib-skip" id="ibSkip">Lewati ›</button></div>
+  <div class="ib-bar" aria-hidden="true"></div>
 </div>
-<script>if(window.__tanpaIntro){var e=document.getElementById("introAk1");if(e)e.remove();}</script>
-<script src="js/intro.js"></script>
+<script>if(window.__tanpaIntro){var e=document.getElementById("introBidang");if(e)e.remove();}</script>
+<script src="js/intro-bidang.js"></script>
 
 <div class="offline-banner" id="offlineBanner">⚠️ Koneksi internet terputus. Data yang sudah diisi tetap tersimpan otomatis di perangkat ini.</div>
 
