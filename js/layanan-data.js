@@ -30,6 +30,11 @@ window.LAYANAN = {
         { id: 'bpjs', judul: 'BPJS Ketenagakerjaan', ket: 'Informasi dan layanan kepesertaan',
           href: '#', ikon: 'gedung', warna: 'teal', segera: true }
         // Layanan bidang lain: salin satu baris di atas, ganti id, judul, ket, href, ikon, warna.
+      ] },
+      { id: 'bantuan', judul: 'Bantuan', gaya: 'ubin', item: [
+        { id: 'admin', judul: 'Hubungi Admin', ket: 'Ada pertanyaan tentang layanan? Chat WhatsApp',
+          href: 'https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20Bidang%20Ketenagakerjaan',
+          ikon: 'whatsapp', luar: true }
       ] }
     ]
   },
