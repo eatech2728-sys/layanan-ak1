@@ -1,5 +1,5 @@
 // ==============================================================
-// Beranda (index.html): menampilkan Menu Layanan dari js/layanan-data.js
+// Halaman menu (index.html = portal bidang, ak1.html = menu AK-1): menampilkan ubin dari js/layanan-data.js
 // Juga: tautan lama (#daftar, #perpanjang, ?cekStatus=) dialihkan ke halaman barunya.
 // ==============================================================
 (function () {
@@ -25,7 +25,7 @@
   }
 
   function ubin(it, gaya) {
-    var kelas = 'bd-tile' + (gaya === 'utama' ? ' bd-' + (it.warna === 'teal' ? 'teal' : 'biru') : '') + (it.segera ? ' bd-segera' : '');
+    var kelas = 'bd-tile' + (gaya === 'utama' ? ' bd-' + (it.warna === 'teal' ? 'teal' : it.warna === 'ungu' ? 'ungu' : 'biru') : '') + (it.segera ? ' bd-segera' : '');
     var lencana = it.segera ? '<span class="bd-badge">Segera hadir</span>' : (it.baru ? '<span class="bd-badge bd-baru">Baru</span>' : '');
     var isi = '<span class="bd-ic bd-ic-' + esc(it.ikon) + '">' + (IKON[it.ikon] || IKON.dokumen) + '</span>' +
       '<span class="bd-tx"><span class="bd-t">' + esc(it.judul) + lencana + '</span><span class="bd-s">' + esc(it.ket) + '</span></span>';
@@ -34,7 +34,7 @@
   }
 
   function render() {
-    var d = window.LAYANAN, host = document.getElementById('bdDaftar');
+    var all = window.LAYANAN || {}, d = all[document.body.getAttribute('data-halaman') || 'portal'], host = document.getElementById('bdDaftar');
     if (!d || !host) return;
     var t = document.getElementById('bdJudul'), s = document.getElementById('bdSub');
     if (t && d.judul) t.textContent = d.judul;
