@@ -16,6 +16,6 @@
   }
 
   // Penyangga: pemanggil lama tetap aman. Membuka "menu" = kembali ke Beranda.
-  function showEntryPopup() { location.href = 'index.html#menu'; }
+  function showEntryPopup() { location.href = 'ak1.html'; }
   function hideEntryPopup() {}
   function perbaruiLabelModeDiPopup() {}
