@@ -82,7 +82,11 @@
     <h1 class="ib-title" aria-label="Layanan Bidang Ketenagakerjaan"><span>Layanan Bidang</span><span>Ketenagakerjaan</span></h1>
     <p class="ib-sub">Kartu kuning, pelatihan kerja, dan layanan lainnya dalam <b>satu pintu</b>.</p>
   </div>
-  <div class="ib-ctrl"><button type="button" class="ib-skip" id="ibSkip">Lewati ›</button></div>
+  <div class="ib-ctrl">
+    <button type="button" class="ib-skip ib-mute" id="ibMute" aria-label="Nyalakan suara" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="ib-gel" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="ib-x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Suara</span></button>
+    <button type="button" class="ib-skip" id="ibSkip">Lewati ›</button>
+  </div>
+  <div class="ib-hint" id="ibHint">Ketuk layar untuk menyalakan suara</div>
   <div class="ib-bar" aria-hidden="true"></div>
 </div>
 <script>if(window.__tanpaIntro){var e=document.getElementById("introBidang");if(e)e.remove();}</script>
