@@ -16,7 +16,7 @@
   // ---------- Teks judul: pecah per huruf agar muncul bergantian ----------
   var title = document.getElementById('iaTitle');
   var delay = 2.0;
-  'Layanan AK1'.split(' ').forEach(function (kata) {
+  (((document.getElementById('iaTitle')||{}).getAttribute&&document.getElementById('iaTitle').getAttribute('data-judul'))||'Layanan AK1').split(' ').forEach(function (kata) {
     var w = document.createElement('span'); w.className = 'ia-word'; w.setAttribute('aria-hidden', 'true');
     kata.split('').forEach(function (h) {
       var s = document.createElement('span'); s.className = 'ia-letter'; s.textContent = h;
