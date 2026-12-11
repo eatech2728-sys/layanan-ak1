@@ -58,11 +58,11 @@
 @keyframes ibBurung{from{transform:translate(-200px,0)}to{transform:translate(620px,-30px)}}
 @keyframes ibSpin{to{transform:rotate(360deg)}}
 @keyframes ibBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.ib *,.ib{animation:none!important}.ib-boat{transform:translateX(200px)}}
+/* 'kurangi gerakan': hentikan gerak berulang (putaran sinar, gelombang, kilau, goyangan), tahapan tampil tetap berjalan */
+@media (prefers-reduced-motion:reduce){.ib-rays{animation:ibFadeIn 1.6s ease .5s both}.ib-wave,.ib-glint,.ib-boat-in{animation:none}}
 
 .ib-mute{display:inline-flex;align-items:center;gap:6px}
 .ib-mute .ib-x{display:none}.ib-mute.mati .ib-x{display:inline}.ib-mute.mati .ib-gel{display:none}
 .ib-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;padding:7px 16px;border-radius:999px;white-space:nowrap;
   background:rgba(255,255,255,.7);color:#0B2A4A;font:600 12.5px 'Inter',sans-serif;opacity:0;pointer-events:none;transition:opacity .5s}
 .ib-hint.show{opacity:1}
-@media (prefers-reduced-motion:reduce){.ib-hint{display:none}}
