@@ -26,7 +26,7 @@
 .ib-wave.w2{animation-duration:7s;animation-direction:reverse}.ib-wave.w3{animation-duration:11s}.ib-wave.w4{animation-duration:8s;animation-direction:reverse}
 .ib-glint{animation:ibKilau 2.4s ease-in-out infinite}
 .ib-glint.g2{animation-delay:.6s}.ib-glint.g3{animation-delay:1.2s}.ib-glint.g4{animation-delay:1.8s}
-.ib-boat{animation:ibLayar 6.4s cubic-bezier(.3,.1,.5,1) 1.6s both}
+.ib-boat{animation:ibLayar 8s cubic-bezier(.3,.1,.5,1) 1.6s both}
 .ib-boat-in{animation:ibApung 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .ib-bird{animation:ibBurung 7s linear 1.2s both}
 .ib-bird.b2{animation-delay:2.2s;animation-duration:8s}
@@ -53,9 +53,9 @@
 @keyframes ibNaik{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes ibGeser{from{transform:translateX(0)}to{transform:translateX(-400px)}}
 @keyframes ibKilau{0%,100%{opacity:.15}50%{opacity:.8}}
-@keyframes ibLayar{from{transform:translateX(-90px)}to{transform:translateX(520px)}}
+@keyframes ibLayar{from{transform:translateX(-340px)}to{transform:translateX(700px)}}
 @keyframes ibApung{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
-@keyframes ibBurung{from{transform:translate(-40px,0)}to{transform:translate(460px,-30px)}}
+@keyframes ibBurung{from{transform:translate(-200px,0)}to{transform:translate(620px,-30px)}}
 @keyframes ibSpin{to{transform:rotate(360deg)}}
 @keyframes ibBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.ib *,.ib{animation:none!important}.ib-boat{transform:translateX(200px)}}
