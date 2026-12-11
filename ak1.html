@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layanan AK-1 Wakatobi — Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</title>
+<meta name="description" content="Layanan daring AK-1 Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi: pendaftaran dan perpanjangan kartu AK-1, cek status, panduan, dan statistik.">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A2E52" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06111A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AK-1 Wakatobi">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Gaya tampilan dipecah per bagian di folder css/ (urutan jangan diubah) -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/feedback.css">
+<link rel="stylesheet" href="css/fab.css">
+<link rel="stylesheet" href="css/gelap.css">
+<link rel="stylesheet" href="css/acara.css">
+<link rel="stylesheet" href="css/beranda.css">
+</head>
+<body class="beranda" data-halaman="ak1">
+
+
+<div class="offline-banner" id="offlineBanner">⚠️ Koneksi internet terputus. Data yang sudah diisi tetap tersimpan otomatis di perangkat ini.</div>
+
+<div class="install-banner" id="installBanner">
+  <img src="icons/icon-192.png" alt="">
+  <span class="install-banner-text">
+    <strong>Pasang Aplikasi AK-1 di HP Anda</strong>
+    <span id="installBannerSub">Akses lebih cepat tanpa buka browser lagi — gratis, tanpa perlu Play Store.</span>
+  </span>
+  <button type="button" class="install-btn" id="installBtn" onclick="pasangAplikasi()">Pasang</button>
+  <button type="button" class="install-btn-close" onclick="tutupInstallBanner()" aria-label="Tutup">&times;</button>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+
+<div class="letterhead-block">
+  <div class="letterhead">
+    <img class="logo" src="logo-wakatobi.png" alt="Logo Pemerintah Kabupaten Wakatobi">
+    <div class="agency-text">
+      <p class="agency-line1">Pemerintah Kabupaten Wakatobi</p>
+      <p class="agency-line2">Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</p>
+    </div>
+  </div>
+</div>
+<hr class="letterhead-rule">
+<hr class="letterhead-rule thick">
+
+<main class="bd-wrap" id="isi">
+  <a class="bd-up" href="index.html#menu">&larr; Layanan Bidang Ketenagakerjaan</a>
+  <h1 class="bd-judul" id="bdJudul">Menu Layanan AK-1</h1>
+  <p class="bd-sub" id="bdSub">Pilih layanan yang Anda perlukan.</p>
+  <div id="bdDaftar">
+    <noscript>
+      <ul>
+        <li><a href="daftar.html#daftar">Daftar Baru AK-1</a></li>
+        <li><a href="daftar.html#perpanjang">Perpanjang AK-1</a></li>
+        <li><a href="portal.html">Portal &amp; Cek Status</a></li>
+        <li><a href="statistik.html">AK-1 Dalam Angka</a></li>
+        <li><a href="panduan.html">Panduan &amp; Syarat</a></li>
+      </ul>
+      <p>Aktifkan JavaScript di peramban Anda untuk tampilan menu lengkap.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Tentang Instansi</h4>
+      <p><strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</strong><br>Pemerintah Kabupaten Wakatobi</p>
+      <p>Jl. Poros Liya, Desa Liya One Melangka, Kecamatan Wangi-Wangi Selatan, Kabupaten Wakatobi, Sulawesi Tenggara</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontak Layanan</h4>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0821-9746-2749 (WhatsApp Admin)</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        <span>dinkopukmnaker@wakatobikab.go.id</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>Senin–Jumat, 08.00–16.00 WITA</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <div class="footer-social">
+        <a href="https://wa.me/6282197462749" target="_blank">🟢 WhatsApp Admin</a>
+        <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank">📸 Instagram</a>
+        <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank">🔵 Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="footerYear"></span> <strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi</strong>. Seluruh hak cipta dilindungi.
+  </div>
+</footer>
+
+<script src="js/toast.js"></script>
+<script src="js/ui-umum.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/layanan-data.js"></script>
+<script src="js/beranda.js"></script>
+<script src="js/spanduk.js"></script>
+<script src="js/acara-data.js" defer></script>
+<script src="js/acara.js" defer></script>
+</body>
+</html>
