@@ -1,28 +1,131 @@
 // ==============================================================
 // Animasi pembuka Portal Bidang Ketenagakerjaan (index.html)
-// Gaya: css/intro-bidang.css. Lama animasi: ubah DURASI_MS.
-// Dilewati lewat tombol "Lewati" atau ketuk layar.
+// Gaya: css/intro-bidang.css.  Lama animasi: ubah DURASI_MS.
+// Suara: disintesis langsung (tanpa file audio): deru ombak sangat pelan,
+// bantalan nada lembut, dan denting kecil saat tiap pulau muncul.
+// Volume: ubah VOLUME (0.0 - 1.0). Peramban baru mengizinkan suara setelah
+// pengunjung mengetuk layar, jadi suara mulai pada ketukan pertama.
 // ==============================================================
 (function () {
   var DURASI_MS = 6200;
+  var VOLUME = 1.0;                  // volume keseluruhan (sudah dirancang pelan; turunkan bila terasa keras)
   var el = document.getElementById('introBidang');
   if (!el) return;
-  var selesai = false;
+
+  var selesai = false, mulaiMs = Date.now();
+  var ctx = null, master = null, bisu = false, audioJalan = false;
+  var tombolSuara = document.getElementById('ibMute'), petunjuk = document.getElementById('ibHint');
+
   el.style.setProperty('--ib-dur', (DURASI_MS / 1000) + 's');
   try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+
+  // ---------- Penyusun suara (dipakai juga untuk uji offline) ----------
+  // t0 = detik pada garis waktu animasi saat suara mulai dirangkai (0 bila dari awal)
+  function susun(c, tujuan, t0, panjang) {
+    var now = c.currentTime;
+    function di(detik) { return now + Math.max(0, detik - t0); }
+
+    // 1) Deru ombak: derau cokelat -> lowpass -> gain naik-turun pelan
+    var n = Math.floor(c.sampleRate * 3), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    var sumber = c.createBufferSource(); sumber.buffer = buf; sumber.loop = true;
+    var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.4;
+    var ombak = c.createGain(); ombak.gain.value = 0.05;
+    var lfo = c.createOscillator(); lfo.frequency.value = 0.13;
+    var lfoG = c.createGain(); lfoG.gain.value = 0.035;
+    lfo.connect(lfoG); lfoG.connect(ombak.gain);
+    sumber.connect(lp); lp.connect(ombak); ombak.connect(tujuan);
+    ombak.gain.setValueAtTime(0.0001, now);
+    ombak.gain.linearRampToValueAtTime(0.05, now + 1.6);
+    sumber.start(now); lfo.start(now);
+
+    // 2) Bantalan nada fajar: dua sinus rendah, masuk perlahan
+    [[220, 0.016], [329.63, 0.010], [440, 0.006]].forEach(function (p) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = p[0];
+      g.gain.setValueAtTime(0.0001, now); g.gain.setValueAtTime(0.0001, di(0.3)); g.gain.linearRampToValueAtTime(p[1], di(2.6));
+      g.gain.linearRampToValueAtTime(0.0001, di(panjang));
+      o.connect(g); g.connect(tujuan); o.start(now); o.stop(di(panjang + 0.2));
+    });
+
+    // 3) Denting lembut saat empat pulau muncul + satu nada penutup
+    function denting(waktu, hz, kuat) {
+      if (waktu < t0) return;
+      var o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = hz; o2.type = 'sine'; o2.frequency.value = hz * 2.01;
+      var g2 = c.createGain(); g2.gain.value = 0.25;
+      g.gain.setValueAtTime(0.0001, di(waktu));
+      g.gain.exponentialRampToValueAtTime(kuat, di(waktu) + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, di(waktu) + 1.5);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(tujuan);
+      o.start(di(waktu)); o2.start(di(waktu)); o.stop(di(waktu) + 1.6); o2.stop(di(waktu) + 1.6);
+    }
+    denting(1.5, 523.25, 0.030); denting(1.8, 659.25, 0.028); denting(2.1, 783.99, 0.026); denting(2.4, 880.00, 0.024);
+    denting(2.9, 1046.5, 0.020);
+    return { sumber: sumber, lfo: lfo };
+  }
+  window.IntroBidangAudio = { susun: susun };
+
+  // ---------- Pemutaran ----------
+  function ikonSuara(hidup) {
+    if (!tombolSuara) return;
+    tombolSuara.setAttribute('aria-label', hidup ? 'Matikan suara' : 'Nyalakan suara');
+    tombolSuara.setAttribute('aria-pressed', hidup ? 'false' : 'true');
+    var t = tombolSuara.querySelector('span'); if (t) t.textContent = hidup ? 'Suara' : 'Bisu';
+    tombolSuara.classList.toggle('mati', !hidup);
+  }
+  function mulaiAudio() {
+    if (audioJalan || selesai || bisu) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try {
+      ctx = ctx || new AC();
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (ctx.state === 'suspended') return;             // belum diizinkan; coba lagi saat diketuk
+      master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(VOLUME, ctx.currentTime + 1.2);
+      master.connect(ctx.destination);
+      susun(ctx, master, (Date.now() - mulaiMs) / 1000, DURASI_MS / 1000);
+      audioJalan = true; if (petunjuk) petunjuk.classList.remove('show'); ikonSuara(true);
+    } catch (e) {}
+  }
+  function pelanKan(ms) {
+    try { if (master && ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + ms / 1000); } } catch (e) {}
+  }
   function tutup() {
     if (selesai) return; selesai = true;
+    pelanKan(500);
     el.classList.add('leaving');
     setTimeout(function () {
+      try { if (ctx && ctx.close) ctx.close(); } catch (e) {}
       if (el.parentNode) el.parentNode.removeChild(el);
       try { document.documentElement.style.overflow = ''; } catch (e) {}
     }, 650);
   }
+
   var skip = document.getElementById('ibSkip');
   if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); tutup(); });
-  el.addEventListener('click', tutup);
+  if (tombolSuara) tombolSuara.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!audioJalan && !bisu) { mulaiAudio(); return; }
+    bisu = !bisu;
+    if (master && ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(bisu ? 0.0001 : VOLUME, ctx.currentTime, 0.08); }
+    if (!bisu && !audioJalan) mulaiAudio();
+    ikonSuara(!bisu);
+  });
+  // ketukan pertama di mana saja = menyalakan suara (tidak menutup animasi)
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function onPertama(e) {
+      if (e.type === 'keydown' && e.key === 'Escape') return;
+      mulaiAudio(); if (audioJalan) window.removeEventListener(ev, onPertama);
+    }, { passive: true });
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+
+  // coba langsung (berhasil bila peramban mengizinkan); bila tidak, tampilkan petunjuk
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!reduce) {
+    mulaiAudio();
+    if (!audioJalan && petunjuk) setTimeout(function () { if (!audioJalan && !selesai) petunjuk.classList.add('show'); }, 600);
+  } else if (tombolSuara) { tombolSuara.hidden = true; }
   setTimeout(tutup, reduce ? 1500 : DURASI_MS);
 })();
