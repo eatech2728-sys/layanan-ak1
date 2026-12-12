@@ -1,7 +1,7 @@
 {
-  "name": "Formulir AK-1 - Dinas Koperasi UKM & Tenaga Kerja Wakatobi",
-  "short_name": "AK-1 Wakatobi",
-  "description": "Formulir pendaftaran kartu pencari kerja (AK-1) daring — Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi",
+  "name": "Layanan Ketenagakerjaan",
+  "short_name": "Layanan Naker",
+  "description": "Layanan Bidang Ketenagakerjaan daring — Kartu Kuning (AK-1) dan pendaftaran pelatihan kerja. Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi",
   "start_url": "./index.html",
   "id": "./index.html",
   "scope": "/",
