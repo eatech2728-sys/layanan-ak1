@@ -1,0 +1,23 @@
+/* Halaman hasil pindai QR kartu AK-1 (memakai variabel warna portal.css). */
+.vf-kartu{text-align:center;padding:26px 20px 22px}
+.vf-muat{padding:34px 0;color:var(--ink-soft)}
+.vf-spin{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:vfPutar .8s linear infinite}
+@keyframes vfPutar{to{transform:rotate(360deg)}}
+.vf-ikon{width:76px;height:76px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;animation:vfMuncul .5s cubic-bezier(.3,1.5,.5,1) both}
+.vf-ikon svg{width:42px;height:42px}
+@keyframes vfMuncul{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.vf-ok .vf-ikon{background:rgba(18,128,92,.15);color:var(--ok)}
+.vf-warn .vf-ikon{background:rgba(178,106,0,.16);color:var(--warn)}
+.vf-bad .vf-ikon{background:rgba(198,47,58,.14);color:var(--red)}
+.vf-judul{margin:0 0 6px;font-size:21px;line-height:1.25;font-weight:800}
+.vf-ok .vf-judul{color:var(--ok)} .vf-warn .vf-judul{color:var(--warn)} .vf-bad .vf-judul{color:var(--red)}
+.vf-sub{margin:0 0 16px;color:var(--ink-soft);font-size:14.5px}
+.vf-peringatan{margin:0 0 16px;padding:12px 14px;border-radius:12px;text-align:left;font-size:14px;line-height:1.5}
+.vf-warn .vf-peringatan{background:rgba(178,106,0,.1);border:1px solid rgba(178,106,0,.35)}
+.vf-bad .vf-peringatan{background:rgba(198,47,58,.09);border:1px solid rgba(198,47,58,.35)}
+.vf-data{margin:0;text-align:left;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:14px}
+.vf-data dt{color:var(--ink-soft)} .vf-data dd{margin:0;font-weight:700;text-align:right;word-break:break-word}
+.vf-aksi{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.vf-aksi .pt-btn{margin-top:0}
+.vf-aksi .vf-sekunder{background:none;border:2px solid var(--blue);color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.vf-ikon,.vf-spin{animation:none}}
