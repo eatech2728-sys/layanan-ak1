@@ -26,7 +26,7 @@ window.LAYANAN = {
         { id: 'ak1', judul: 'Kartu Kuning (AK-1)', ket: 'Daftar baru, perpanjang, cek status, panduan & statistik',
           href: 'ak1.html', ikon: 'dokumen', warna: 'biru' },
         { id: 'pelatihan', judul: 'Pendaftaran Pelatihan', ket: 'Daftar pelatihan kerja yang dibuka Dinas',
-          href: 'https://eatech2728-sys.github.io/Pelatihan/', ikon: 'kerja', warna: 'ungu', luar: true },
+          href: 'https://eatech2728-sys.github.io/Pelatihan/', ikon: 'kerja', warna: 'ungu' },
         { id: 'bpjs', judul: 'BPJS Ketenagakerjaan', ket: 'Informasi dan layanan kepesertaan',
           href: '#', ikon: 'gedung', warna: 'teal', segera: true }
         // Layanan bidang lain: salin satu baris di atas, ganti id, judul, ket, href, ikon, warna.
