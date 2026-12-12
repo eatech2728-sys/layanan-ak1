@@ -1,0 +1,15 @@
+/* Dialog Kartu AK-1 Digital di portal. */
+.kd-lapis{position:fixed;inset:0;z-index:200;background:rgba(6,17,26,.6);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.kd-kotak{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 18px 26px}
+@media (min-width:600px){.kd-lapis{align-items:center;padding:20px}.kd-kotak{border-radius:18px}}
+.kd-kotak h2{margin:0 36px 12px 0;font-size:19px}
+.kd-tutup{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--chip-bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.kd-kotak label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+.kd-kotak input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.kd-peringatan{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(178,106,0,.1);border:1px solid rgba(178,106,0,.4);font-size:14px;line-height:1.5}
+.kd-pratinjau{display:grid;gap:12px}
+.kd-pratinjau figure{margin:0}
+.kd-pratinjau img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px -8px rgba(10,46,82,.45)}
+.kd-pratinjau figcaption{margin-top:4px;font-size:12px;color:var(--ink-soft);text-align:center}
+.kd-aksi{display:grid;gap:0}
+.kd-buka{margin-top:12px}
