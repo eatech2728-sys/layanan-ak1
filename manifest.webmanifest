@@ -4,7 +4,7 @@
   "description": "Formulir pendaftaran kartu pencari kerja (AK-1) daring — Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi",
   "start_url": "./index.html",
   "id": "./index.html",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
