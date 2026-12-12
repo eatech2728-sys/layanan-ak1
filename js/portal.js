@@ -303,6 +303,67 @@
   $('daftarPengajuan').addEventListener('click', (e) => { const b = e.target.closest('[data-aksi="unggah"]'); if (b) unggah(b); });
 
 
+
+  // ---------- Kartu AK-1 Digital (unduh setelah diterbitkan petugas) ----------
+  function bukaKartu(noReg, nikAwal) {
+    let dlg = $('dlgKartu'); if (dlg) dlg.remove();
+    dlg = document.createElement('div');
+    dlg.id = 'dlgKartu'; dlg.className = 'kd-lapis'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Kartu AK-1 Digital');
+    dlg.innerHTML = '<div class="kd-kotak"><button type="button" class="kd-tutup" aria-label="Tutup">×</button>' +
+      '<h2>Kartu AK-1 Digital</h2><div id="kdIsi"></div></div>';
+    document.body.appendChild(dlg);
+    const isi = dlg.querySelector('#kdIsi');
+    const tutup = () => { dlg.remove(); document.removeEventListener('keydown', esk); };
+    const esk = (ev) => { if (ev.key === 'Escape') tutup(); };
+    document.addEventListener('keydown', esk);
+    dlg.querySelector('.kd-tutup').addEventListener('click', tutup);
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) tutup(); });
+
+    isi.innerHTML = '<p class="pt-note" style="margin-top:0">Untuk menjaga data Anda, masukkan NIK dan tanggal lahir sesuai pendaftaran.</p>' +
+      '<form id="kdForm" novalidate><label for="kdNik">NIK</label><input id="kdNik" inputmode="numeric" maxlength="16" autocomplete="off" value="' + esc(nikAwal || '') + '">' +
+      '<label for="kdTgl">Tanggal lahir</label><input id="kdTgl" type="date">' +
+      '<p id="kdPesan" class="pt-err" role="alert" hidden></p>' +
+      '<button class="pt-btn" id="kdKirim" type="submit">Tampilkan kartu</button></form>';
+    (nikAwal ? dlg.querySelector('#kdTgl') : dlg.querySelector('#kdNik')).focus();
+
+    dlg.querySelector('#kdForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const nik = dlg.querySelector('#kdNik').value.replace(/\D/g, '');
+      const tgl = dlg.querySelector('#kdTgl').value;
+      const pes = dlg.querySelector('#kdPesan'), tb = dlg.querySelector('#kdKirim');
+      const salah = (t) => { pes.textContent = t; pes.hidden = false; };
+      pes.hidden = true;
+      if (nik.length !== 16) return salah('NIK harus 16 digit angka.');
+      if (!tgl) return salah('Isi tanggal lahir Anda.');
+      tb.disabled = true; tb.textContent = 'Menyiapkan kartu…';
+      try {
+        const d = await kirim({ tipe_submit: 'kartu_ambil', nik: nik, tgl_lahir: tgl, no_reg: noReg }, 60000);
+        if (d.status === 'success' && d.kartu) { await tampilKartu(isi, d); return; }
+        if (d.status === 'tidak_cocok') salah('NIK atau tanggal lahir tidak cocok dengan data pendaftaran.');
+        else if (d.status === 'terkunci') salah('Terlalu banyak percobaan gagal. Coba lagi beberapa menit lagi.');
+        else if (d.status === 'belum') salah('Kartu Anda belum diterbitkan petugas.');
+        else salah(d.message || 'Data belum bisa diproses. Periksa isian Anda.');
+      } catch (err) { salah(err.message || 'Gagal menyiapkan kartu.'); }
+      tb.disabled = false; tb.textContent = 'Tampilkan kartu';
+    });
+  }
+
+  async function tampilKartu(isi, d) {
+    if (!window.KartuAK1 || !window.QRCode) throw new Error('Pembuat kartu belum termuat. Muat ulang halaman lalu coba lagi.');
+    const k = d.kartu;
+    const g = await window.KartuAK1.buat(k);
+    const aman = String(k.no_reg || 'kartu').replace(/[^\w-]+/g, '_');
+    isi.innerHTML = (d.kedaluwarsa ? '<div class="kd-peringatan" role="alert"><b>Masa berlaku kartu ini telah berakhir.</b> Silakan ajukan perpanjangan AK-1 agar kartu dapat dipakai kembali.</div>' : '') +
+      '<div class="kd-pratinjau"><figure><img alt="Kartu AK-1 sisi depan"><figcaption>Depan</figcaption></figure>' +
+      '<figure><img alt="Kartu AK-1 sisi belakang dengan kode QR"><figcaption>Belakang</figcaption></figure></div>' +
+      '<div class="kd-aksi"><button type="button" class="pt-btn" data-s="depan">Simpan sisi depan (PNG)</button>' +
+      '<button type="button" class="pt-btn" data-s="belakang">Simpan sisi belakang (PNG)</button></div>' +
+      '<p class="pt-note">Kartu ini sah tanpa tanda tangan basah. Keaslian diperiksa dengan memindai kode QR di sisi belakang.</p>';
+    const im = isi.querySelectorAll('img');
+    im[0].src = g.depan.toDataURL('image/png'); im[1].src = g.belakang.toDataURL('image/png');
+    isi.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => window.KartuAK1.unduh(g[b.dataset.s], 'Kartu-AK1-' + aman + '-' + b.dataset.s + '.png')));
+  }
+
   // ---------- Cek status cepat (tanpa masuk) ----------
   function samarkanNama(n) {
     return String(n || '').trim().split(/\s+/).map((k, i) => i === 0 || k.length < 2 ? k : k.charAt(0) + '***').join(' ') || '-';
@@ -332,7 +393,8 @@
             '<div class="pt-hasil-item"><div class="pt-row"><div><div class="pt-reg">' + esc(x.no_reg) + '</div>' +
             '<div class="pt-meta">' + esc(samarkanNama(x.nama)) + ' · ' + esc(x.jenis) + ' · ' + esc(x.tanggal_reg) + '</div></div>' +
             '<span class="pt-chip ' + kelasStatus(x.status_proses) + '">' + esc(x.status_proses) + '</span></div>' +
-            (x.catatan_admin ? '<p class="pt-catatan">' + esc(x.catatan_admin) + '</p>' : '') + '</div>').join('')
+            (x.catatan_admin ? '<p class="pt-catatan">' + esc(x.catatan_admin) + '</p>' : '') +
+            (x.kartu_terbit ? '<button type="button" class="pt-btn kd-buka" data-aksi="kartu" data-reg="' + esc(x.no_reg) + '" data-nik="' + (nik16 ? esc(q) : '') + '">Unduh Kartu AK-1 Digital</button>' : '') + '</div>').join('')
         : '<div class="pt-kosong">Data tidak ditemukan. Periksa kembali NIK atau Nomor Registrasi Anda. Pengajuan yang baru dikirim bisa memerlukan beberapa saat.</div>') +
         '<button type="button" class="pt-btn pt-btn-ghost" id="btnKeMasuk" data-nik="' + (nik16 ? esc(q) : '') + '">Ingin memperbaiki data atau unduh bukti? Masuk dengan NIK dan tanggal lahir</button>';
     } catch (err) {
@@ -344,6 +406,8 @@
   $('tabMasuk').addEventListener('click', () => pilihTab(false));
   $('formCepat').addEventListener('submit', cekCepat);
   $('hasilCepat').addEventListener('click', (e) => {
+    const kb = e.target.closest('[data-aksi="kartu"]');
+    if (kb) { bukaKartu(kb.dataset.reg, kb.dataset.nik); return; }
     const b = e.target.closest('#btnKeMasuk'); if (!b) return;
     pilihTab(false);
     if (b.dataset.nik) $('inNik').value = b.dataset.nik;
