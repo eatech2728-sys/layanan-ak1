@@ -19,6 +19,10 @@ window.ACARA_DATA = {
       warna: ['#6E1212', '#B71C1C', '#E4572E'],
       hariH: 'Selamat Hari Buruh! Terima kasih kepada seluruh pekerja Wakatobi.',
       ajakan: 'Belum punya kartu AK-1? Daftar sekarang, gratis.' },
+    { id: 'tahunbaru', nama: 'Tahun Baru Masehi', hari: '01-01', mulai: 5, selesai: 1, logo: 'img/acara-tahunbaru.svg',
+      warna: ['#1B1456', '#0A2E52', '#0A5FA8'],
+      hariH: 'Selamat Tahun Baru! Semoga tahun ini membawa kerja, usaha, dan rezeki yang lebih baik bagi Wakatobi.',
+      ajakan: 'Awali tahun baru dengan kartu AK-1: daftar atau perpanjang sekarang.' },
     { id: 'koperasi', nama: 'Hari Koperasi Nasional', hari: '07-12', mulai: 7, selesai: 1, logo: 'img/acara-koperasi.svg',
       warna: ['#08432B', '#0B5D3B', '#12804F'],
       hariH: 'Selamat Hari Koperasi Nasional! Koperasi kuat, ekonomi rakyat berdaulat.' },
@@ -44,19 +48,29 @@ window.ACARA_DATA = {
   // Acara yang TANGGALNYA BERUBAH tiap tahun (Ramadan, Idulfitri, Iduladha, festival daerah).
   // Isi setelah tanggalnya ditetapkan; hapus tanda // di depan contoh lalu sesuaikan. Tahun lewat otomatis tidak tampil.
   tahunan: [
-    // { id: 'ramadan-2027', nama: 'Bulan Ramadan 1448 H', hari: '2027-02-08', mulai: 3, selesai: 0, logo: 'img/acara-ramadan.svg',
-    //   warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Marhaban ya Ramadan! Selamat menunaikan ibadah puasa.', ajakan: 'Jam layanan dapat berubah selama Ramadan.' },
-    // { id: 'idulfitri-2027', nama: 'Idulfitri 1448 H', hari: '2027-03-10', mulai: 3, selesai: 3, logo: 'img/acara-lebaran.svg',
-    //   warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Selamat Idulfitri. Mohon maaf lahir dan batin.' },
-    // { id: 'fofine-2027', nama: 'Festival Fofine', hari: '2027-MM-HH', mulai: 7, selesai: 1, logo: 'img/acara-festival.svg',
-    //   warna: ['#0B3A6B', '#0A5FA8', '#0FA3B1'] },
-    // { id: 'wakatobiwave-2027', nama: 'Wakatobi Wave', hari: '2027-MM-HH', mulai: 7, selesai: 1, logo: 'img/acara-festival.svg',
-    //   warna: ['#0B3A6B', '#0A5FA8', '#0FA3B1'] }
+    { id: 'ramadan-2027', nama: 'Bulan Ramadan 1448 H', hari: '2027-02-09', mulai: 3, selesai: 0, logo: 'img/acara-ramadan.svg',
+      warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Marhaban ya Ramadan! Selamat menunaikan ibadah puasa.', ajakan: 'Jam layanan dapat berubah selama Ramadan.' },
+    { id: 'idulfitri-2027', nama: 'Idulfitri 1448 H', hari: '2027-03-10', mulai: 5, selesai: 5, logo: 'img/acara-lebaran.svg',
+      warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Selamat Idulfitri. Mohon maaf lahir dan batin.' }
+    // Festival Fofine & Wakatobi Wave: tambahkan setelah tanggalnya ditetapkan, mis.
+    // { id: 'fofine-2027', nama: 'Festival Fofine', hari: '2027-MM-HH', mulai: 7, selesai: 1, logo: 'img/acara-festival.svg', warna: ['#0B3A6B', '#0A5FA8', '#0FA3B1'] }
   ],
 
   // PENGUMUMAN LAYANAN (kantor tutup, cuti bersama, gangguan sistem, dll). Tampil sebagai strip kuning
   // dengan teks berjalan selama rentang tanggalnya. Boleh lebih dari satu.
   pengumuman: [
-    // { id: 'cuti-natal-2026', mulai: '2026-12-23', selesai: '2026-12-27', teks: 'Layanan tatap muka libur 24–26 Desember 2026. Pendaftaran daring tetap dapat diakses.' }
+    { id: 'libur-tahunbaru-2027', mulai: '2026-12-30', selesai: '2027-01-01', teks: 'Layanan tatap muka libur 1 Januari 2027 (Tahun Baru). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-isramiraj-2027', mulai: '2027-01-03', selesai: '2027-01-05', teks: 'Layanan tatap muka libur 5 Januari 2027 (Isra Mikraj). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-imlek-2027', mulai: '2027-02-03', selesai: '2027-02-06', teks: 'Layanan tatap muka libur 5–6 Februari 2027 (Tahun Baru Imlek dan cuti bersama). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-nyepi-2027', mulai: '2027-03-05', selesai: '2027-03-08', teks: 'Layanan tatap muka libur 8 Maret 2027 (Hari Raya Nyepi). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-idulfitri-2027', mulai: '2027-03-05', selesai: '2027-03-15', teks: 'Layanan tatap muka libur Idulfitri 9–15 Maret 2027 (cuti bersama termasuk). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-jumat-agung-2027', mulai: '2027-03-23', selesai: '2027-03-26', teks: 'Layanan tatap muka libur 25–26 Maret 2027 (Jumat Agung dan cuti bersama). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-buruh-2027', mulai: '2027-04-29', selesai: '2027-05-01', teks: 'Layanan tatap muka libur 1 Mei 2027 (Hari Buruh). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-kenaikan-2027', mulai: '2027-05-04', selesai: '2027-05-06', teks: 'Layanan tatap muka libur 6 Mei 2027 (Kenaikan Yesus Kristus). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-adha-waisak-2027', mulai: '2027-05-14', selesai: '2027-05-20', teks: 'Layanan tatap muka libur 17–20 Mei 2027 (Iduladha, Waisak, dan cuti bersama). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-pancasila-2027', mulai: '2027-05-30', selesai: '2027-06-01', teks: 'Layanan tatap muka libur 1 Juni 2027 (Hari Lahir Pancasila). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-muharram-2027', mulai: '2027-06-04', selesai: '2027-06-06', teks: 'Layanan tatap muka libur 6 Juni 2027 (Tahun Baru Islam). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-maulid-2027', mulai: '2027-08-13', selesai: '2027-08-15', teks: 'Layanan tatap muka libur 15 Agustus 2027 (Maulid Nabi). Pendaftaran daring tetap dapat diakses.' },
+    { id: 'libur-natal-2027', mulai: '2027-12-22', selesai: '2027-12-25', teks: 'Layanan tatap muka libur 24–25 Desember 2027 (Natal dan cuti bersama). Pendaftaran daring tetap dapat diakses.' }
   ]
 };
