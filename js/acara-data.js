@@ -51,8 +51,10 @@ window.ACARA_DATA = {
     { id: 'ramadan-2027', nama: 'Bulan Ramadan 1448 H', hari: '2027-02-09', mulai: 3, selesai: 0, logo: 'img/acara-ramadan.svg',
       warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Marhaban ya Ramadan! Selamat menunaikan ibadah puasa.', ajakan: 'Jam layanan dapat berubah selama Ramadan.' },
     { id: 'idulfitri-2027', nama: 'Idulfitri 1448 H', hari: '2027-03-10', mulai: 5, selesai: 5, logo: 'img/acara-lebaran.svg',
-      warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Selamat Idulfitri. Mohon maaf lahir dan batin.' }
-    // Festival Fofine & Wakatobi Wave: tambahkan setelah tanggalnya ditetapkan, mis.
+      warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Selamat Idulfitri. Mohon maaf lahir dan batin.' },
+    { id: 'iduladha-2027', nama: 'Iduladha 1448 H', hari: '2027-05-17', mulai: 5, selesai: 3, logo: 'img/acara-iduladha.svg',
+      warna: ['#0A3326', '#0F4C3A', '#17805F'], hariH: 'Selamat Iduladha. Semoga berkah dan ikhlas dalam berkurban.' },
+    // Festival Fofine & Wakatobi Wave: tanggal ditetapkan Pemda; tambahkan setelah ada kepastian, mis.
     // { id: 'fofine-2027', nama: 'Festival Fofine', hari: '2027-MM-HH', mulai: 7, selesai: 1, logo: 'img/acara-festival.svg', warna: ['#0B3A6B', '#0A5FA8', '#0FA3B1'] }
   ],
 
