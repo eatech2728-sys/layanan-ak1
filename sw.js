@@ -26,7 +26,7 @@
  * =====================================================================
  */
 
-const CACHE_NAME = 'ak1-wakatobi-v48';
+const CACHE_NAME = 'ak1-wakatobi-v49';
 
 // Sesuaikan daftar ini dengan nama file HTML utama Anda yang
 // sebenarnya di server (path relatif terhadap lokasi sw.js ini).
@@ -40,6 +40,15 @@ const ASSETS_TO_CACHE = [
   './statistik.html',
   './panduan.html',
   './manifest.webmanifest',
+  './pengaduan.html',
+  './css/pengaduan.css',
+  './js/pengaduan.js',
+  './css/fonts.css',
+  './fonts/inter-latin-var.woff2',
+  './fonts/space-grotesk-latin-var.woff2',
+  './fonts/space-mono-latin-400.woff2',
+  './fonts/space-mono-latin-700.woff2',
+  './og-image.jpg',
   './logo-wakatobi.png',
   './background1.jpg',
   './icons/icon-192.png',
