@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kritik, Saran &amp; Pengaduan — Dinas Koperasi, UKM dan Tenaga Kerja Wakatobi</title>
+<meta name="description" content="Sampaikan kritik, saran, pengaduan, atau apresiasi atas layanan Bidang Ketenagakerjaan Kabupaten Wakatobi. Boleh tanpa nama.">
+<meta name="theme-color" content="#0A2E52">
+<link rel="canonical" href="https://eatech2728-sys.github.io/layanan-ak1/pengaduan.html">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/pengaduan.css">
+</head>
+<body>
+<header class="pt-top">
+  <div class="pt-wrap pt-top-in">
+    <a class="pt-brand" href="index.html">Layanan Naker <span>Wakatobi</span></a>
+    <div class="pt-nav"><a class="pt-link" href="index.html">Beranda</a></div>
+  </div>
+</header>
+
+<main class="pt-wrap">
+  <div class="pt-tabs" role="tablist" aria-label="Pilih keperluan">
+    <button type="button" class="pt-tab on" id="tabKirim" role="tab" aria-selected="true" aria-controls="panelKirim">Sampaikan</button>
+    <button type="button" class="pt-tab" id="tabCek" role="tab" aria-selected="false" aria-controls="panelCek">Cek tanggapan</button>
+  </div>
+
+  <section id="panelKirim" class="pt-card" role="tabpanel" aria-labelledby="tabKirim">
+    <p class="pt-eyebrow">Layanan publik</p>
+    <h1>Kritik, Saran &amp; Pengaduan</h1>
+    <p class="pt-sub">Masukan Anda membantu kami memperbaiki pelayanan. Nama dan kontak boleh dikosongkan.</p>
+
+    <form id="formKirim" novalidate autocomplete="off">
+      <label for="pgJenis">Jenis</label>
+      <select id="pgJenis">
+        <option value="Pengaduan">Pengaduan (keluhan atau masalah)</option>
+        <option value="Kritik">Kritik</option>
+        <option value="Saran">Saran</option>
+        <option value="Apresiasi">Apresiasi (pujian)</option>
+      </select>
+
+      <label for="pgLayanan">Layanan yang dimaksud</label>
+      <select id="pgLayanan">
+        <option value="Kartu Kuning (AK-1)">Kartu Kuning (AK-1)</option>
+        <option value="Pendaftaran Pelatihan">Pendaftaran Pelatihan</option>
+        <option value="Layanan Lainnya">Layanan lainnya / umum</option>
+      </select>
+
+      <label for="pgIsi">Isi <span class="pg-hitung" id="pgHitung">0/1500</span></label>
+      <textarea id="pgIsi" rows="6" maxlength="1500" placeholder="Tuliskan dengan jelas: apa yang terjadi, kapan, dan di mana. Mohon tidak mencantumkan NIK atau data pribadi lain di kolom ini."></textarea>
+
+      <fieldset class="pg-fs">
+        <legend>Identitas <span>(opsional)</span></legend>
+        <label for="pgNama">Nama</label>
+        <input id="pgNama" maxlength="60" autocomplete="name" placeholder="Kosongkan bila ingin anonim">
+        <label for="pgKontak">No. WhatsApp atau email</label>
+        <input id="pgKontak" maxlength="80" autocomplete="off" placeholder="Agar kami dapat menghubungi Anda">
+        <p class="pg-cat">Tanpa kontak pun Anda tetap bisa memantau tanggapan lewat nomor tiket.</p>
+      </fieldset>
+
+      <div class="pg-jebak" aria-hidden="true"><label>Jangan diisi <input id="pgJebak" tabindex="-1" autocomplete="off"></label></div>
+
+      <p id="pgPesan" class="pt-err" role="alert" hidden></p>
+      <button id="pgKirim" class="pt-btn" type="submit">Kirim</button>
+    </form>
+
+    <div id="pgSukses" class="pg-sukses" hidden aria-live="polite">
+      <div class="pg-ceklis" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Terima kasih, sudah kami terima</h2>
+      <p class="pt-sub">Simpan nomor tiket ini untuk melihat tanggapan petugas:</p>
+      <p class="pg-tiket" id="pgTiket">-</p>
+      <button type="button" class="pt-btn pt-btn-ghost" id="pgSalin">Salin nomor tiket</button>
+      <button type="button" class="pt-btn" id="pgLagi">Kirim yang lain</button>
+    </div>
+  </section>
+
+  <section id="panelCek" class="pt-card" role="tabpanel" aria-labelledby="tabCek" hidden>
+    <h1>Cek tanggapan</h1>
+    <p class="pt-sub">Masukkan nomor tiket yang Anda terima saat mengirim.</p>
+    <form id="formCek" novalidate autocomplete="off">
+      <label for="pgCekTiket">Nomor tiket</label>
+      <input id="pgCekTiket" maxlength="14" autocapitalize="characters" placeholder="PGD-2701-AB3K">
+      <p id="pgCekPesan" class="pt-err" role="alert" hidden></p>
+      <button id="pgCekBtn" class="pt-btn" type="submit">Cek</button>
+    </form>
+    <div id="pgCekHasil" hidden></div>
+    <div id="pgRiwayat" hidden>
+      <h2>Tiket di perangkat ini</h2>
+      <ul class="pg-riwayat" id="pgRiwayatDaftar"></ul>
+    </div>
+  </section>
+
+  <p class="pt-note">Pengaduan ditangani oleh Dinas Koperasi, UKM dan Tenaga Kerja Kabupaten Wakatobi. Isi yang Anda kirim hanya dibaca petugas dan tidak ditampilkan kepada publik. Untuk hal mendesak, hubungi <a href="https://wa.me/6282197462749" target="_blank" rel="noopener">WhatsApp Admin</a>.</p>
+</main>
+<script src="js/pengaduan.js"></script>
+</body>
+</html>
