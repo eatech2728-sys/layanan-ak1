@@ -25,16 +25,20 @@ window.LAYANAN = {
       { id: 'bidang', gaya: 'utama', item: [
         { id: 'ak1', judul: 'Kartu Kuning (AK-1)', ket: 'Daftar baru, perpanjang, cek status, panduan & statistik',
           href: 'ak1.html', ikon: 'dokumen', warna: 'biru' },
+        { id: 'cekstatus', judul: 'Cek Status & Kartu AK-1', ket: 'Pantau pengajuan dan unduh Kartu AK-1 Digital',
+          href: 'portal.html', ikon: 'cari', warna: 'teal' },
         { id: 'pelatihan', judul: 'Pendaftaran Pelatihan', ket: 'Daftar pelatihan kerja yang dibuka Dinas',
           href: 'https://eatech2728-sys.github.io/Pelatihan/', ikon: 'kerja', warna: 'ungu' },
         { id: 'bpjs', judul: 'BPJS Ketenagakerjaan', ket: 'Informasi dan layanan kepesertaan',
-          href: '#', ikon: 'gedung', warna: 'teal', segera: true }
+          href: '#', ikon: 'gedung', warna: 'teal', segera: true, sembunyi: true }
         // Layanan bidang lain: salin satu baris di atas, ganti id, judul, ket, href, ikon, warna.
       ] },
       { id: 'bantuan', judul: 'Bantuan', gaya: 'ubin', item: [
         { id: 'admin', judul: 'Hubungi Admin', ket: 'Ada pertanyaan tentang layanan? Chat WhatsApp',
           href: 'https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20Bidang%20Ketenagakerjaan',
-          ikon: 'whatsapp', luar: true }
+          ikon: 'whatsapp', luar: true },
+        { id: 'pengaduan', judul: 'Kritik, Saran & Pengaduan', ket: 'Sampaikan masukan atau keluhan layanan, bisa tanpa nama',
+          href: 'pengaduan.html', ikon: 'pesan', baru: true }
       ] }
     ]
   },
@@ -58,7 +62,9 @@ window.LAYANAN = {
           href: 'panduan.html', ikon: 'panduan' },
         { id: 'admin', judul: 'Hubungi Admin', ket: 'Ada kendala atau pertanyaan? Chat WhatsApp',
           href: 'https://wa.me/6282197462749?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20sebelum%20mengisi%20formulir%20AK.1',
-          ikon: 'whatsapp', luar: true }
+          ikon: 'whatsapp', luar: true },
+        { id: 'pengaduan', judul: 'Kritik, Saran & Pengaduan', ket: 'Sampaikan masukan atau keluhan layanan, bisa tanpa nama',
+          href: 'pengaduan.html', ikon: 'pesan', baru: true }
         // Contoh layanan mendatang (hapus // untuk mengaktifkan):
         // { id: 'lowongan', judul: 'Lowongan Kerja', ket: 'Info lowongan di Kabupaten Wakatobi', href: 'lowongan.html', ikon: 'kerja', baru: true },
         // { id: 'pelatihan', judul: 'Pelatihan Kerja', ket: 'Jadwal dan pendaftaran pelatihan', href: '#', ikon: 'dokumen', segera: true },
