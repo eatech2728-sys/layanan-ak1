@@ -1,0 +1,23 @@
+/* Halaman Kritik, Saran & Pengaduan (memakai variabel warna portal.css). */
+main.pt-wrap{padding-top:16px}
+.pg-hitung{float:right;font-weight:500;font-size:12px;color:var(--ink-soft)}
+.pg-fs{margin:18px 0 0;padding:4px 14px 14px;border:1.5px dashed var(--line);border-radius:12px}
+.pg-fs legend{padding:0 6px;font-weight:700;font-size:14px}
+.pg-fs legend span{font-weight:500;color:var(--ink-soft)}
+.pg-cat{margin:10px 0 0;font-size:13px;color:var(--ink-soft)}
+.pg-jebak{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pg-sukses{text-align:center;padding:8px 0 4px}
+.pg-sukses h2{margin:10px 0 6px;font-size:20px}
+.pg-ceklis{width:68px;height:68px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(18,128,92,.15);color:var(--ok);animation:pgMuncul .5s cubic-bezier(.3,1.5,.5,1) both}
+.pg-ceklis svg{width:36px;height:36px}
+@keyframes pgMuncul{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.pg-tiket{margin:10px 0 4px;padding:14px;border-radius:12px;background:var(--chip-bg);font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:24px;letter-spacing:.04em;word-break:break-all;user-select:all}
+.pg-hasil{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pg-tanggapan{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--ok);background:rgba(18,128,92,.09);border-radius:8px;font-size:15px;white-space:pre-wrap}
+.pg-menunggu{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--warn);background:rgba(178,106,0,.09);border-radius:8px;font-size:14.5px}
+#panelCek h2{margin-top:20px}
+.pg-riwayat{list-style:none;margin:0;padding:0}
+.pg-riwayat li{padding:10px 0;border-top:1px solid var(--line)}
+.pg-riwayat button{all:unset;cursor:pointer;color:var(--blue);font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:14px}
+.pg-riwayat span{display:block;color:var(--ink-soft);font-size:13px}
+@media (prefers-reduced-motion:reduce){.pg-ceklis{animation:none}}
