@@ -12,12 +12,29 @@
   var t='navigate';
   try{var n=performance.getEntriesByType('navigation')[0];if(n)t=n.type;}catch(e){}
   if((h==='#menu'&&t!=='reload')||t==='back_forward')window.__tanpaIntro=true;
+  // Animasi pembuka tampil sekali per hari per perangkat (muat ulang manual tetap menampilkannya).
+  try{
+    var hi=new Date().toLocaleDateString('en-CA');
+    if(!window.__tanpaIntro&&t!=='reload'&&localStorage.getItem('ib_hari')===hi)window.__tanpaIntro=true;
+    if(!window.__tanpaIntro)localStorage.setItem('ib_hari',hi);
+  }catch(e){}
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Layanan Ketenagakerjaan Wakatobi — Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</title>
 <meta name="description" content="Portal layanan daring Bidang Ketenagakerjaan, Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi: Kartu Kuning AK-1, pendaftaran pelatihan, dan layanan lainnya.">
 
+<link rel="canonical" href="https://eatech2728-sys.github.io/layanan-ak1/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Layanan Ketenagakerjaan Wakatobi">
+<meta property="og:title" content="Layanan Ketenagakerjaan Wakatobi">
+<meta property="og:description" content="Kartu Kuning AK-1, pendaftaran pelatihan kerja, cek status, dan layanan lain Dinas Koperasi, UKM dan Tenaga Kerja Kabupaten Wakatobi.">
+<meta property="og:url" content="https://eatech2728-sys.github.io/layanan-ak1/">
+<meta property="og:image" content="https://eatech2728-sys.github.io/layanan-ak1/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A2E52" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#06111A" media="(prefers-color-scheme: dark)">
@@ -30,11 +47,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Layanan Naker">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
 <!-- Gaya tampilan dipecah per bagian di folder css/ (urutan jangan diubah) -->
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/feedback.css">
@@ -97,7 +111,7 @@
 <div class="install-banner" id="installBanner">
   <img src="icons/icon-192.png" alt="">
   <span class="install-banner-text">
-    <strong>Pasang Aplikasi AK-1 di HP Anda</strong>
+    <strong>Pasang Aplikasi Layanan Naker di HP Anda</strong>
     <span id="installBannerSub">Akses lebih cepat tanpa buka browser lagi — gratis, tanpa perlu Play Store.</span>
   </span>
   <button type="button" class="install-btn" id="installBtn" onclick="pasangAplikasi()">Pasang</button>
@@ -175,9 +189,9 @@
     <div class="footer-col">
       <h4>Ikuti Kami</h4>
       <div class="footer-social">
-        <a href="https://wa.me/6282197462749" target="_blank">🟢 WhatsApp Admin</a>
-        <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank">📸 Instagram</a>
-        <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank">🔵 Facebook</a>
+        <a href="https://wa.me/6282197462749" target="_blank" rel="noopener">🟢 WhatsApp Admin</a>
+        <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank" rel="noopener">🔵 Facebook</a>
       </div>
     </div>
   </div>
